@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marrakech – Maroc | Présentation Interactive — Aziza Ait Lqadi</title>
+
+  <!-- Google Fonts: Refined Editorial Serif + Clean Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marrakech: {
+              950: '#261214',
+              900: '#3D1C21',
+              800: '#5C2930',
+              700: '#8A3E47',
+              100: '#F9ECEE',
+            },
+            cream: {
+              50: '#FDFBFA',
+              100: '#FAF6F2',
+              200: '#EFE7DE',
+              300: '#E2D5C8',
+            },
+            terracotta: {
+              400: '#E07A5F',
+              500: '#C85A3B',
+              600: '#A14429',
+            },
+            gold: {
+              400: '#E0B252',
+              500: '#C99834',
+              600: '#A17723',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FAF6F2;
+      --surface-limestone: #EFE7DE;
+      --accent-marrakech: #3D1C21;
+      --accent-gold: #C99834;
+      --text-ink: #261214;
+      --text-muted: #6B4D52;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Slide Viewport & Smooth Deck Transitions */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.992);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.65s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(61, 28, 33, 0.25) transparent;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(61, 28, 33, 0.22);
+      border-radius: 999px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Staggered Entrance Animations */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .reveal-delay-1 { transition-delay: 0.1s; }
+    .slide.active .reveal-delay-2 { transition-delay: 0.2s; }
+    .slide.active .reveal-delay-3 { transition-delay: 0.3s; }
+    .slide.active .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Marrakech Editorial Luxury Backgrounds */
+    .editorial-paper {
+      background-color: #FAF6F2;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(201, 152, 52, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(200, 90, 59, 0.06) 0px, transparent 55%);
+    }
+
+    .editorial-dark {
+      background-color: #3D1C21;
+      background-image:
+        radial-gradient(at 80% 20%, rgba(201, 152, 52, 0.18) 0px, transparent 48%),
+        radial-gradient(at 15% 85%, rgba(38, 18, 20, 0.88) 0px, transparent 60%);
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201, 152, 52, 0.95), rgba(201, 152, 52, 0.15));
+    }
+
+    /* Photo Container with Fallback Gradient & Smooth Hover Zoom */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #3D1C21 0%, #8A3E47 55%, #C99834 100%);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    /* Interactive Selector Tab Pills */
+    .selector-pill {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .selector-pill.active {
+      background-color: #3D1C21;
+      color: #FAF6F2;
+      border-color: #3D1C21;
+      box-shadow: 0 10px 24px -8px rgba(61, 28, 33, 0.4);
+    }
+
+    .selector-pill.active .pill-index {
+      color: #E0B252;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-drawer {
+      transform: translateY(105%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notes-drawer.open {
+      transform: translateY(0);
+    }
+
+    @keyframes slowBreath {
+      0%, 100% { transform: scale(1.02); }
+      50% { transform: scale(1.07); }
+    }
+
+    .hero-zoom {
+      animation: slowBreath 22s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/25 selection:text-marrakech-900">
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-marrakech-900/10">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-marrakech-900 via-gold-500 to-terracotta-400 transition-all duration-500 ease-out" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- TOP EDITORIAL HEADER / QUICK-JUMP NAVIGATION -->
+  <header id="topChrome" class="fixed top-1 left-0 right-0 z-40 px-4 sm:px-8 py-3 flex items-center justify-between pointer-events-none transition-colors duration-300">
+    <!-- Brand / Presenter Badge -->
+    <div class="pointer-events-auto flex items-center gap-3 bg-cream-100/90 backdrop-blur-md border border-marrakech-900/10 rounded-full px-3.5 py-1.5 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+      <span class="font-serif font-semibold tracking-wider text-sm text-marrakech-900 uppercase">Marrakech 🇲🇦</span>
+      <span class="hidden md:inline text-marrakech-900/25">|</span>
+      <span class="hidden md:inline text-xs font-medium text-marrakech-900/75">Aziza Ait Lqadi</span>
+    </div>
+
+    <!-- Quick-Jump Navigation Pills -->
+    <nav aria-label="Navigation rapide des diapositives" class="pointer-events-auto hidden lg:flex items-center gap-1 bg-cream-100/90 backdrop-blur-md border border-marrakech-900/10 rounded-full p-1 shadow-sm">
+      <button onclick="goToSlide(0)" data-nav="0" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-marrakech-900 hover:bg-cream-200">01. Intro</button>
+      <button onclick="goToSlide(1)" data-nav="1" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-marrakech-900 hover:bg-cream-200">02. Présentation</button>
+      <button onclick="goToSlide(2)" data-nav="2" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-marrakech-900 hover:bg-cream-200">03. Patrimoine</button>
+      <button onclick="goToSlide(3)" data-nav="3" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-marrakech-900 hover:bg-cream-200">04. Incontournables</button>
+      <button onclick="goToSlide(4)" data-nav="4" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-marrakech-900 hover:bg-cream-200">05. Culture</button>
+      <button onclick="goToSlide(5)" data-nav="5" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-marrakech-900 hover:bg-cream-200">06. Saisons</button>
+      <button onclick="goToSlide(6)" data-nav="6" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-marrakech-900 hover:bg-cream-200">07. Conclusion</button>
+    </nav>
+
+    <!-- Right Utilities: Notes & Fullscreen -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="notesToggleBtn" onclick="toggleNotes()" title="Afficher / Masquer les notes de présentation (N)" class="flex items-center gap-1.5 bg-cream-100/90 hover:bg-cream-200 backdrop-blur-md border border-marrakech-900/10 text-marrakech-900 rounded-full px-3.5 py-1.5 text-xs font-medium shadow-sm transition-all">
+        <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        <span>Notes</span>
+      </button>
+
+      <button id="fullscreenBtn" onclick="toggleFullscreen()" title="Mode Plein Écran (F)" class="flex items-center justify-center bg-cream-100/90 hover:bg-cream-200 backdrop-blur-md border border-marrakech-900/10 text-marrakech-900 rounded-full w-8 h-8 shadow-sm transition-all" aria-label="Plein écran">
+        <svg id="fullscreenIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION DECK VIEWPORT -->
+  <main id="deckViewport" class="deck-viewport">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 01: INTRODUCTION (HERO)                                         -->
+    <!-- ===================================================================== -->
+    <section class="slide active editorial-dark text-cream-100" data-slide="0">
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1597435597476-d17b07b48e36?auto=format&fit=crop&w=1920&q=85"
+          alt="Marrakech au coucher du soleil"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover object-center hero-zoom opacity-60"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-marrakech-950/95 via-marrakech-900/80 to-marrakech-900/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-marrakech-950/90 via-transparent to-marrakech-950/40"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <div class="reveal flex items-center gap-3">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-gold-500/20 text-gold-400 border border-gold-400/30">
+            Maroc 🇲🇦 • Al Haouz
+          </span>
+          <span class="hidden sm:inline-block text-xs tracking-widest uppercase text-cream-200/75">
+            La Ville Ocre
+          </span>
+        </div>
+
+        <div class="my-auto py-8 max-w-3xl">
+          <p class="reveal reveal-delay-1 font-serif italic text-xl sm:text-2xl text-gold-400 mb-2">
+            Perle du Sud & Capitale Touristique · Maroc
+          </p>
+          <h1 class="reveal reveal-delay-2 font-serif font-bold text-6xl sm:text-7xl md:text-8xl tracking-tight text-cream-50 leading-none mb-5">
+            MARRAKECH
+          </h1>
+          <div class="reveal reveal-delay-2 w-24 h-0.5 bg-gold-500 mb-6 rounded-full"></div>
+          <h2 class="reveal reveal-delay-3 text-lg sm:text-2xl font-light text-cream-100/95 leading-relaxed mb-5">
+            Carrefour de civilisations et oasis somptueuse au pied de l'Atlas, Marrakech séduit par la splendeur de ses remparts ocres, ses palais et son effervescence légendaire.
+          </h2>
+          <p class="reveal reveal-delay-3 text-sm sm:text-base text-cream-200/80 max-w-2xl leading-relaxed mb-8">
+            De la place Jemaa el-Fna aux jardins luxuriants de Majorelle, explorez l’histoire impériale, les monuments incontournables et l’art de vivre marrakchi.
+          </p>
+
+          <div class="reveal reveal-delay-4 flex flex-wrap items-center gap-4">
+            <button onclick="nextSlide()" class="group inline-flex items-center gap-3 bg-gold-500 hover:bg-gold-400 text-marrakech-950 font-semibold text-sm px-6 py-3.5 rounded-full shadow-lg shadow-marrakech-950/40 transition-all">
+              <span>Explorer la présentation</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <button onclick="toggleNotes()" class="inline-flex items-center gap-2 bg-cream-50/10 hover:bg-cream-50/20 text-cream-100 border border-cream-100/20 text-sm px-5 py-3.5 rounded-full backdrop-blur-sm transition-all">
+              <span>Ouvrir les notes orales</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-cream-100/15 pt-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Présenté par</p>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-cream-50 tracking-wide">Aziza Ait Lqadi</p>
+          </div>
+          <div class="text-xs text-cream-200/65">
+            Utilisez les flèches <kbd class="px-1.5 py-0.5 rounded bg-cream-100/10 border border-cream-100/20 text-cream-100">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-cream-100/10 border border-cream-100/20 text-cream-100">→</kbd> pour naviguer
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 02: PRÉSENTATION (GÉOGRAPHIE & HISTOIRE)                        -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="1">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal mb-8">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">02 • Géographie & Histoire</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-marrakech-900 leading-tight">
+            Présentation de Marrakech
+          </h2>
+          <p class="text-sm sm:text-base text-marrakech-900/70 max-w-2xl mt-2">
+            Fondée au XIe siècle, la cité ocre s'étend au pied des sommets enneigés de l'Atlas, incarnant la grande tradition impériale du Maroc.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <div class="reveal reveal-delay-1 bg-cream-50 border border-marrakech-900/10 rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-marrakech-900 text-gold-400 flex items-center justify-center font-serif font-bold text-lg">G</div>
+                <h3 class="font-serif font-bold text-2xl text-marrakech-900">Situation & Climat</h3>
+              </div>
+              <p class="text-sm sm:text-base text-marrakech-900/80 leading-relaxed">
+                Située au sud-ouest du Maroc, dans la plaine du Haouz, Marrakech est entourée de vastes palmeraies et fait face aux cimes majestueuses du Haut Atlas. Son climat semi-aride offre un ensoleillement exceptionnel tout au long de l’année.
+              </p>
+            </div>
+
+            <div class="reveal reveal-delay-2 bg-cream-200/75 border border-marrakech-900/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-gold-500 text-marrakech-950 flex items-center justify-center font-serif font-bold text-lg">H</div>
+                <h3 class="font-serif font-bold text-2xl text-marrakech-900">Capitale Impériale</h3>
+              </div>
+              <p class="text-sm sm:text-base text-marrakech-900/80 leading-relaxed">
+                Fondée en 1070 par la dynastie des Almoravides, Marrakech devint rapidement le carrefour politique, économique et culturel de tout l'Occident musulman. Ses remparts en pisé rouge lui ont valu son surnom emblématique de <strong>Ville Ocre</strong>.
+              </p>
+            </div>
+
+            <div class="reveal reveal-delay-3 grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="bg-marrakech-900 text-cream-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">1070</p>
+                <p class="text-[11px] sm:text-xs text-cream-200/80 mt-1 uppercase tracking-wider">Fondation</p>
+              </div>
+              <div class="bg-marrakech-900 text-cream-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">1 M+</p>
+                <p class="text-[11px] sm:text-xs text-cream-200/80 mt-1 uppercase tracking-wider">Habitants</p>
+              </div>
+              <div class="bg-marrakech-900 text-cream-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">UNESCO</p>
+                <p class="text-[11px] sm:text-xs text-cream-200/80 mt-1 uppercase tracking-wider">Patrimoine Mondial</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 reveal reveal-delay-2 flex flex-col">
+            <div class="photo-frame rounded-3xl flex-1 min-h-[280px] lg:min-h-full shadow-md border border-marrakech-900/10">
+              <img
+                src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
+                alt="Architecture et zelliges à Marrakech"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-marrakech-950/85 via-marrakech-950/20 to-transparent flex flex-col justify-end p-6 sm:p-8 text-cream-50">
+                <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1">Perle du Sud</span>
+                <p class="font-serif text-xl sm:text-2xl leading-snug">
+                  « Une cité où chaque ruelle raconte l'histoire des grands bâtisseurs du Maroc. »
+                </p>
+                <p class="text-xs text-cream-200/75 mt-2">— Marrakech, Maroc</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 03: PATRIMOINE HISTORIQUE                                       -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="2">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">03 • Monuments & Architecture</span>
+              <div class="gold-rule w-24"></div>
+            </div>
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-marrakech-900">
+              Patrimoine Historique
+            </h2>
+          </div>
+          <p class="text-sm text-marrakech-900/75 max-w-md">
+            Des minarets élancés aux palais somptueux ornés de stucs sculptés, le patrimoine architectural marrakchi témoigne d'un raffinement séculaire.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <article class="reveal reveal-delay-1 group bg-cream-50 border border-marrakech-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=800&q=80"
+                alt="La Koutoubia à Marrakech"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Chef-d'œuvre Almohade</span>
+                <h3 class="font-serif font-bold text-xl text-marrakech-900 mt-1 mb-2">La Mosquée Koutoubia</h3>
+                <p class="text-xs sm:text-sm text-marrakech-900/75 leading-relaxed">
+                  Symbole spirituel de la ville avec son minaret haut de 77 mètres, modèle architectural de l'art almohade qui a inspiré la Giralda de Séville.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-marrakech-900/10 flex items-center justify-between text-xs text-marrakech-900/60">
+                <span>XIIe siècle</span>
+                <span class="font-semibold text-marrakech-900">Centre Ville</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="reveal reveal-delay-2 group bg-cream-50 border border-marrakech-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80"
+                alt="Le Palais de la Bahia"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Résidence Vizirielle</span>
+                <h3 class="font-serif font-bold text-xl text-marrakech-900 mt-1 mb-2">Le Palais de la Bahia</h3>
+                <p class="text-xs sm:text-sm text-marrakech-900/75 leading-relaxed">
+                  Chef-d'œuvre du XIXe siècle aux superbes cours intérieures, zelliges multicolores et plafonds de cèdre ciselé peints à la main.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-marrakech-900/10 flex items-center justify-between text-xs text-marrakech-900/60">
+                <span>XIXe siècle</span>
+                <span class="font-semibold text-marrakech-900">Quartier Mellah</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="reveal reveal-delay-3 group bg-cream-50 border border-marrakech-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"
+                alt="Le Jardin Majorelle"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Oasis Botanique</span>
+                <h3 class="font-serif font-bold text-xl text-marrakech-900 mt-1 mb-2">Le Jardin Majorelle</h3>
+                <p class="text-xs sm:text-sm text-marrakech-900/75 leading-relaxed">
+                  Créé par le peintre Jacques Majorelle et immortalisé par Yves Saint Laurent, célèbre pour son bleu intense et ses cactus géants.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-marrakech-900/10 flex items-center justify-between text-xs text-marrakech-900/60">
+                <span>Guéliz</span>
+                <span class="font-semibold text-marrakech-900">Art & Nature</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="reveal reveal-delay-4 group bg-cream-50 border border-marrakech-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1578637387939-43c525ef900f?auto=format&fit=crop&w=800&q=80"
+                alt="Place Jemaa el-Fna"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Patrimoine UNESCO</span>
+                <h3 class="font-serif font-bold text-xl text-marrakech-900 mt-1 mb-2">Place Jemaa el-Fna</h3>
+                <p class="text-xs sm:text-sm text-marrakech-900/75 leading-relaxed">
+                  Théâtre vivant à ciel ouvert où conteurs, musiciens et acrobates perpétuent des traditions orales séculaires reconnues mondialement.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-marrakech-900/10 flex items-center justify-between text-xs text-marrakech-900/60">
+                <span>Médina</span>
+                <span class="font-semibold text-marrakech-900">Chef-d'œuvre Immatériel</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 04: LES LIEUX INCONTOURNABLES (INTERACTIVE SELECTOR)            -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="3">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">04 • Exploration & Découverte</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-marrakech-900">
+            Les Lieux Incontournables
+          </h2>
+        </div>
+
+        <!-- Interactive Place Selector Tabs -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Sélecteur des lieux incontournables de Marrakech">
+          <button onclick="selectPlace(0)" data-place-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 01</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Place Jemaa el-Fna</span>
+          </button>
+          <button onclick="selectPlace(1)" data-place-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 02</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Jardin Majorelle</span>
+          </button>
+          <button onclick="selectPlace(2)" data-place-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 03</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Palais de la Bahia</span>
+          </button>
+          <button onclick="selectPlace(3)" data-place-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 04</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Les Souks de la Médina</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Display Showcase -->
+        <div id="placeDisplay" class="reveal reveal-delay-2 bg-cream-50 border border-marrakech-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <div class="lg:col-span-6 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="placeImage"
+              src="https://images.unsplash.com/photo-1578637387939-43c525ef900f?auto=format&fit=crop&w=1200&q=85"
+              alt="Place Jemaa el-Fna"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute top-4 left-4 bg-marrakech-950/80 backdrop-blur-md text-gold-400 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-gold-400/30">
+              <span id="placeBadge">Médina Historique • Patrimoine UNESCO</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-between">
+            <div>
+              <p id="placeSubtitle" class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-1">
+                Cœur Battant & Animation Populaire
+              </p>
+              <h3 id="placeTitle" class="font-serif font-bold text-3xl sm:text-4xl text-marrakech-900 mb-4">
+                La Place Jemaa el-Fna
+              </h3>
+              <p id="placeDescription" class="text-sm sm:text-base text-marrakech-900/80 leading-relaxed mb-6">
+                Véritable théâtre à ciel ouvert, la place Jemaa el-Fna s'anime chaque jour au rythme des musiciens gnaouas, des conteurs traditionnels et des étals de cuisine fumants. C'est l'âme vibrante de Marrakech.
+              </p>
+
+              <div class="space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-marrakech-900/60">Points forts à découvrir :</p>
+                <ul id="placeHighlights" class="space-y-2 text-sm text-marrakech-900">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Spectacles traditionnels et troubadours dès la fin de l'après-midi.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Riche palette de saveurs locales proposées par les stands de restauration.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Proximité immédiate avec l'entrée des souks et la Koutoubia.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-marrakech-900/10 flex items-center justify-between text-xs text-marrakech-900/65">
+              <span id="placeLocation">📍 Médina, Marrakech</span>
+              <span id="placeTip" class="font-medium text-marrakech-900">Vue panoramique magique depuis les terrasses au coucher du soleil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 05: CULTURE ET TRADITIONS (INTERACTIVE 4 PILLARS)               -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="4">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">05 • Rayonnement Culturel</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-marrakech-900">
+            Culture & Traditions Marrakchies
+          </h2>
+        </div>
+
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Piliers culturels de Marrakech">
+          <button onclick="selectCulture(0)" data-culture-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Art de Vivre</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Hospitalité & Thé</span>
+          </button>
+          <button onclick="selectCulture(1)" data-culture-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Gastronomie</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Tajines & Épices</span>
+          </button>
+          <button onclick="selectCulture(2)" data-culture-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Artisanat</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Tapis & Cuir</span>
+          </button>
+          <button onclick="selectCulture(3)" data-culture-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Musique</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Gnaoua & Folklore</span>
+          </button>
+        </div>
+
+        <div id="cultureDisplay" class="reveal reveal-delay-2 bg-marrakech-900 text-cream-100 rounded-3xl overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-400 text-xs font-semibold mb-4">
+                <span id="cultureTag">Tradition & Hospitalité</span>
+              </div>
+              <h3 id="cultureTitle" class="font-serif font-bold text-3xl sm:text-4xl text-cream-50 mb-4">
+                L’Art de l’Hospitalité & le Thé à la Menthe
+              </h3>
+              <p id="cultureDescription" class="text-sm sm:text-base text-cream-200/85 leading-relaxed mb-6">
+                Symbole suprême de l’accueil marocain, le thé à la menthe (communément appelé « at-tāy ») est préparé et servi avec un art gestuel précis. Il incarne la générosité et la chaleur humaine qui caractérisent si bien Marrakech.
+              </p>
+
+              <div id="cultureCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="bg-cream-50/10 border border-cream-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-gold-400">Le Rituel du Thé</p>
+                  <p class="text-xs text-cream-200/80 mt-1 leading-relaxed">Versé de haut pour créer une fine mousse parfumée, signe de respect envers l'hôte.</p>
+                </div>
+                <div class="bg-cream-50/10 border border-cream-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-gold-400">Riads & Maisons d'Hôtes</p>
+                  <p class="text-xs text-cream-200/80 mt-1 leading-relaxed">Havres de paix intimistes au cœur de l'effervescence de la médina.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-cream-100/15 flex items-center justify-between text-xs text-cream-200/70">
+              <span id="cultureFooterLeft">🌿 Une tradition séculaire transmise avec passion</span>
+              <span id="cultureFooterRight" class="text-gold-400 font-semibold">Marrakech • Art de Vivre</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="cultureImage"
+              src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=85"
+              alt="Thé à la menthe traditionnel"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-marrakech-950/75 via-transparent to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 06: LES SAISONS & AMBIANCES (INTERACTIVE 4 SEASONS)             -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="5">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">06 • Climat & Atmosphères</span>
+              <div class="gold-rule w-24"></div>
+            </div>
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-marrakech-900">
+              Les Saisons & Ambiances
+            </h2>
+          </div>
+          <p class="text-sm text-marrakech-900/75 max-w-md">
+            Chaque saison dévoile un visage singulier de Marrakech, entre floraisons printanières et douces soirées étoilées.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Sélecteur des saisons de Marrakech">
+          <button onclick="selectSeason(0)" data-season-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Mars — Mai</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Printemps • Doux</span>
+          </button>
+          <button onclick="selectSeason(1)" data-season-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Juin — Août</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Été • Solaire</span>
+          </button>
+          <button onclick="selectSeason(2)" data-season-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Sept. — Nov.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Automne • Doré</span>
+          </button>
+          <button onclick="selectSeason(3)" data-season-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-marrakech-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Déc. — Fév.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Hiver • Lumineux</span>
+          </button>
+        </div>
+
+        <div id="seasonDisplay" class="reveal reveal-delay-2 bg-cream-50 border border-marrakech-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <div class="lg:col-span-5 photo-frame min-h-[240px] sm:min-h-[330px]">
+            <img
+              id="seasonImage"
+              src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=85"
+              alt="Printemps à Marrakech"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute bottom-4 left-4 right-4 bg-cream-100/95 backdrop-blur-md rounded-2xl p-4 border border-marrakech-900/10 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-marrakech-900/60 font-semibold">Température moyenne</p>
+                <p id="seasonTemp" class="font-serif font-bold text-2xl text-marrakech-900">22°C — 28°C</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-wider text-marrakech-900/60 font-semibold">Ambiance</p>
+                <p id="seasonMoodBadge" class="text-xs font-bold text-gold-600">Jardins fleuris & clarté</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span id="seasonEyebrow" class="text-xs font-bold uppercase tracking-widest text-gold-600">Saison 01 • Douceur Printanière</span>
+              <h3 id="seasonTitle" class="font-serif font-bold text-3xl sm:text-4xl text-marrakech-900 mt-1 mb-4">
+                Printemps : Jardins en Fleurs & Climat Idéal
+              </h3>
+              <p id="seasonDescription" class="text-sm sm:text-base text-marrakech-900/80 leading-relaxed mb-6">
+                Le printemps est la saison idéale pour découvrir Marrakech. Les orangers embaument l'air des riads, les parcs et jardins explosent de couleurs, et les sommets enneigés de l'Atlas offrent un contraste visuel saisissant.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-cream-200/75 rounded-2xl p-4 border border-marrakech-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-marrakech-900 mb-1">Expérience recommandée</p>
+                  <p id="seasonActivity" class="text-sm text-marrakech-900/80">Visite des jardins historiques (Majorelle, Ménara) et randonnée dans l'Ourika.</p>
+                </div>
+                <div class="bg-cream-200/75 rounded-2xl p-4 border border-marrakech-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-marrakech-900 mb-1">Atmosphère visuelle</p>
+                  <p id="seasonPalette" class="text-sm text-marrakech-900/80">Ciel limpide, contrastes ocres et verts éclatants.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-marrakech-900/10 flex items-center justify-between text-xs text-marrakech-900/65">
+              <span>Climat ensoleillé</span>
+              <span id="seasonIdealFor" class="font-semibold text-marrakech-900">Idéal pour : Découvertes & Balades</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 07: CONCLUSION & DEDICATION TO AZIZA AIT LQADI                  -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-dark text-cream-100" data-slide="6">
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1597435597476-d17b07b48e36?auto=format&fit=crop&w=1920&q=80"
+          alt="Marrakech illuminée"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-marrakech-950/90 via-marrakech-900/92 to-marrakech-950/95"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-6xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <div class="reveal text-center">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-[0.22em] uppercase bg-gold-500/20 text-gold-400 border border-gold-400/30">
+            07 • Conclusion & Synthèse
+          </span>
+        </div>
+
+        <div class="my-auto py-6 text-center max-w-4xl mx-auto">
+          <h2 class="reveal reveal-delay-1 font-serif font-bold text-4xl sm:text-6xl text-cream-50 leading-tight mb-5">
+            « Marrakech, une émotion inoubliable… »
+          </h2>
+          <p class="reveal reveal-delay-2 text-base sm:text-xl text-cream-200/85 font-light leading-relaxed max-w-2xl mx-auto mb-8">
+            Entre héritage impérial, effervescence des souks et douceur des riads, la ville ocre laisse à chaque visiteur un souvenir impérissable au cœur du Maroc.
+          </p>
+
+          <div class="reveal reveal-delay-3 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-10">
+            <div class="bg-cream-50/10 backdrop-blur-sm border border-cream-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">01. Histoire</p>
+              <p class="font-serif font-semibold text-xl text-cream-50">Cité Impériale</p>
+              <p class="text-xs text-cream-200/75 mt-1.5 leading-relaxed">Remparts séculaires et monuments majestueux.</p>
+            </div>
+            <div class="bg-cream-50/10 backdrop-blur-sm border border-cream-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">02. Culture</p>
+              <p class="font-serif font-semibold text-xl text-cream-50">Art de Vivre</p>
+              <p class="text-xs text-cream-200/75 mt-1.5 leading-relaxed">Hospitalité légendaire et traditions artisanales.</p>
+            </div>
+            <div class="bg-cream-50/10 backdrop-blur-sm border border-cream-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">03. Magie</p>
+              <p class="font-serif font-semibold text-xl text-cream-50">Jemaa el-Fna</p>
+              <p class="text-xs text-cream-200/75 mt-1.5 leading-relaxed">Un spectacle vivant unique au monde.</p>
+            </div>
+          </div>
+
+          <!-- Dedicated Signature Card for AZIZA AIT LQADI -->
+          <div class="reveal reveal-delay-4 inline-block w-full max-w-xl bg-gradient-to-r from-cream-50/10 via-gold-500/20 to-cream-50/10 border border-gold-400/45 rounded-3xl px-8 py-6 shadow-xl">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold mb-1">
+              Merci pour votre attention
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-cream-200/90 mb-1">
+              Présentation réalisée et présentée par
+            </p>
+            <p class="font-serif font-bold text-3xl sm:text-4xl text-cream-50 tracking-wider uppercase">
+              Aziza Ait Lqadi
+            </p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <button onclick="goToSlide(0)" class="inline-flex items-center gap-2 bg-cream-50/15 hover:bg-cream-50/25 text-cream-100 text-xs font-semibold px-4 py-2 rounded-full border border-cream-100/20 transition-all">
+                <span>↺ Revoir depuis le début</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center text-xs text-cream-200/50">
+          Marrakech — La Ville Ocre · Maroc • Présentation par Aziza Ait Lqadi
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM PRESENTATION CONTROLS BAR -->
+  <footer class="fixed bottom-4 left-0 right-0 z-40 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
+    <div class="pointer-events-auto bg-cream-100/90 backdrop-blur-md border border-marrakech-900/10 rounded-full px-4 py-2 shadow-sm flex items-center gap-2">
+      <span id="slideCounter" class="font-serif font-bold text-base text-marrakech-900 tracking-wider">01 / 07</span>
+      <span id="slideShortTitle" class="hidden sm:inline text-xs text-marrakech-900/65 border-l border-marrakech-900/15 pl-2">Introduction</span>
+    </div>
+
+    <div id="dotsContainer" class="pointer-events-auto flex items-center gap-2 bg-cream-100/90 backdrop-blur-md border border-marrakech-900/10 rounded-full px-3.5 py-2 shadow-sm" aria-label="Indicateurs de diapositives">
+      <button onclick="goToSlide(0)" aria-label="Diapositive 1" class="dot-btn w-2.5 h-2.5 rounded-full bg-marrakech-900 transition-all"></button>
+      <button onclick="goToSlide(1)" aria-label="Diapositive 2" class="dot-btn w-2 h-2 rounded-full bg-marrakech-900/25 hover:bg-marrakech-900/50 transition-all"></button>
+      <button onclick="goToSlide(2)" aria-label="Diapositive 3" class="dot-btn w-2 h-2 rounded-full bg-marrakech-900/25 hover:bg-marrakech-900/50 transition-all"></button>
+      <button onclick="goToSlide(3)" aria-label="Diapositive 4" class="dot-btn w-2 h-2 rounded-full bg-marrakech-900/25 hover:bg-marrakech-900/50 transition-all"></button>
+      <button onclick="goToSlide(4)" aria-label="Diapositive 5" class="dot-btn w-2 h-2 rounded-full bg-marrakech-900/25 hover:bg-marrakech-900/50 transition-all"></button>
+      <button onclick="goToSlide(5)" aria-label="Diapositive 6" class="dot-btn w-2 h-2 rounded-full bg-marrakech-900/25 hover:bg-marrakech-900/50 transition-all"></button>
+      <button onclick="goToSlide(6)" aria-label="Diapositive 7" class="dot-btn w-2 h-2 rounded-full bg-marrakech-900/25 hover:bg-marrakech-900/50 transition-all"></button>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="prevBtn" onclick="prevSlide()" aria-label="Diapositive précédente" class="w-10 h-10 rounded-full bg-cream-100/90 hover:bg-cream-200 disabled:opacity-40 disabled:pointer-events-none backdrop-blur-md border border-marrakech-900/10 text-marrakech-900 flex items-center justify-center shadow-sm transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      <button id="nextBtn" onclick="nextSlide()" aria-label="Diapositive suivante" class="w-10 h-10 rounded-full bg-marrakech-900 hover:bg-marrakech-800 disabled:opacity-40 disabled:pointer-events-none text-cream-50 flex items-center justify-center shadow-md transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PRESENTER NOTES DRAWER -->
+  <aside id="notesDrawer" aria-label="Notes de présentation" class="notes-drawer fixed bottom-0 left-0 right-0 z-50 bg-marrakech-950/95 backdrop-blur-xl text-cream-100 border-t border-gold-400/30 shadow-2xl px-6 sm:px-12 py-5">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div class="flex-1">
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Notes de présentation • Aziza Ait Lqadi</span>
+          <span id="notesSlideLabel" class="text-xs text-cream-200/60">— Diapositive 01</span>
+        </div>
+        <p id="notesText" class="text-sm sm:text-base text-cream-100/90 leading-relaxed">
+          Bonjour à toutes et à tous. Aujourd’hui, j’ai le plaisir de vous présenter Marrakech, la splendide Ville Ocre du Maroc.
+        </p>
+      </div>
+      <button onclick="toggleNotes()" class="self-end sm:self-start shrink-0 px-3.5 py-1.5 rounded-full bg-cream-50/10 hover:bg-cream-50/20 text-xs font-semibold text-cream-100 border border-cream-100/15 transition-all">
+        Fermer ✕
+      </button>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    const slideMetadata = [
+      {
+        title: "Introduction",
+        note: "Bonjour à toutes et à tous. Aujourd’hui, j’ai le plaisir de vous présenter Marrakech, la splendide Ville Ocre du Maroc, présentée par Aziza Ait Lqadi."
+      },
+      {
+        title: "Présentation",
+        note: "Située dans la plaine du Haouz au pied de l'Atlas, Marrakech a été fondée en 1070 par les Almoravides et demeure l'une des plus prestigieuses villes impériales du Maroc."
+      },
+      {
+        title: "Patrimoine historique",
+        note: "Le patrimoine architectural de Marrakech est remarquable : la mosquée Koutoubia et son minaret almohade, le somptueux Palais de la Bahia, le Jardin Majorelle et la place Jemaa el-Fna."
+      },
+      {
+        title: "Lieux incontournables",
+        note: "Explorons quatre lieux emblématiques : la place Jemaa el-Fna, le Jardin Majorelle, le Palais de la Bahia et les souks traditionnels de la médina."
+      },
+      {
+        title: "Culture et traditions",
+        note: "La culture marrakchie s'illustre à travers l'art de l'hospitalité, le célèbre rituel du thé à la menthe, la gastronomie aux épices et l'artisanat d'exception."
+      },
+      {
+        title: "Les saisons & Ambiances",
+        note: "Le climat de Marrakech offre un printemps fleuri et doux, un été solaire, un automne aux teintes dorées et un hiver lumineux."
+      },
+      {
+        title: "Conclusion",
+        note: "En conclusion, Marrakech est une émotion intemporelle. Merci pour votre attention !"
+      }
+    ];
+
+    const placesData = [
+      {
+        badge: "Médina Historique • Patrimoine UNESCO",
+        subtitle: "Cœur Battant & Animation Populaire",
+        title: "La Place Jemaa el-Fna",
+        description: "Véritable théâtre à ciel ouvert, la place Jemaa el-Fna s'anime chaque jour au rythme des musiciens gnaouas, des conteurs traditionnels et des étals de cuisine fumants. C'est l'âme vibrante de Marrakech.",
+        image: "https://images.unsplash.com/photo-1578637387939-43c525ef900f?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Spectacles traditionnels et troubadours dès la fin de l'après-midi.",
+          "Riche palette de saveurs locales proposées par les stands de restauration.",
+          "Proximité immédiate avec l'entrée des souks et la Koutoubia."
+        ],
+        location: "📍 Médina, Marrakech",
+        tip: "Vue panoramique magique depuis les terrasses au coucher du soleil"
+      },
+      {
+        badge: "Guéliz • Oasis Botanique & Art",
+        subtitle: "Bleu Majorelle & Cactus Exotiques",
+        title: "Le Jardin Majorelle",
+        description: "Conçu par le peintre Jacques Majorelle et restauré par Yves Saint Laurent, ce jardin botanique unique séduit par son bleu intense, ses bassins de nénuphars et ses collections de plantes du monde entier.",
+        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Harmonie unique entre le bleu cobalt et le vert luxuriant des cactus et palmiers.",
+          "Musée Berbère abritant une collection remarquable d'objets d'art traditionnel.",
+          "Un havre de paix et de fraîcheur au cœur de la ville moderne."
+        ],
+        location: "📍 Rue Yves Saint Laurent, Marrakech",
+        tip: "Visite matinale conseillée pour profiter de la quiénéscence des lieux"
+      },
+      {
+        badge: "Quartier du Mellah • Architecture Palacio-Moresque",
+        subtitle: "Résidence Vizirielle & Zelliges",
+        title: "Le Palais de la Bahia",
+        description: "Construit à la fin du XIXe siècle pour le grand vizir Ba Ahmed, ce palais somptueux déploie un labyrinthe de cours intérieures, de salons décorés de stucs et de plafonds de cèdre sculpté.",
+        image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Immenses cours carrelées de zelliges et fontaines en marbre.",
+          "Plafonds peints et bois de cèdre ciselés par les meilleurs maîtres artisans.",
+          "Témoignage exceptionnel de l'architecture résidentielle marocaine."
+        ],
+        location: "📍 Avenue Bahia, Marrakech",
+        tip: "Prendre le temps d'admirer les détails des plafonds en bois sculpté"
+      },
+      {
+        badge: "Médina • Artisanat & Épices",
+        subtitle: "Labyrinthe Coloré & Souks",
+        title: "Les Souks de la Médina",
+        description: "Véritable dédale de ruelles couvertes, les souks de Marrakech regroupent les corporations d'artisans : épices odorantes, lanternes en cuivre ciselé, babouches chatoyantes et tapis berbères.",
+        image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Organisation par souks spécialisés (souk des teinturiers, des forgerons, du cuir).",
+          "Parfums enivrants d'épices, de safran et de bois de cèdre.",
+          "Savoir-faire ancestral transmis de génération en génération."
+        ],
+        location: "📍 Nord de la Place Jemaa el-Fna",
+        tip: "Idéal pour l'achat d'objets d'artisanat authentique"
+      }
+    ];
+
+    const cultureData = [
+      {
+        tag: "Tradition & Hospitalité",
+        title: "L’Art de l’Hospitalité & le Thé à la Menthe",
+        description: "Symbole suprême de l’accueil marocain, le thé à la menthe (communément appelé « at-tāy ») est préparé et servi avec un art gestuel précis. Il incarne la générosité et la chaleur humaine qui caractérisent si bien Marrakech.",
+        cards: [
+          {
+            title: "Le Rituel du Thé",
+            text: "Versé de haut pour créer une fine mousse parfumée, signe de respect envers l'hôte."
+          },
+          {
+            title: "Riads & Maisons d'Hôtes",
+            text: "Havres de paix intimistes au cœur de l'effervescence de la médina."
+          }
+        ],
+        footerLeft: "🌿 Une tradition séculaire transmise avec passion",
+        footerRight: "Marrakech • Art de Vivre",
+        image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Gastronomie Marocaine Raffinée",
+        title: "Tajines Parfumés, Couscous & Pâtisseries",
+        description: "La cuisine marrakchie est un festival de saveurs et d'épices subtiles. Du tajine d'agneau aux pruneaux au couscous royal en passant par les cornes de gazelle, chaque plat est une fête pour les papilles.",
+        cards: [
+          {
+            title: "Épices & Saveurs",
+            text: "Cumin, safran, curcuma et cannelle subliment chaque recette traditionnelle."
+          },
+          {
+            title: "Pâtisserie Orientale",
+            text: "Miels, amandes et fleur d'oranger pour accompagner le thé."
+          }
+        ],
+        footerLeft: "🍲 Un patrimoine culinaire mondialement célébré",
+        footerRight: "Gastronomie Marocaine",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Savoir-Faire Ancestral",
+        title: "Artisanat d'Exception : Tapis, Cuir & Poterie",
+        description: "Les artisans de Marrakech façonnent la matière avec un talent infini. Tapis berbères aux symboles protecteurs, cuirs délicatement ciselés et poteries vernissées témoignent d'un génie créatif inépuisable.",
+        cards: [
+          {
+            title: "Tapis Berbères",
+            text: "Pièces uniques tissées à la main racontant des histoires familiales."
+          },
+          {
+            title: "Maroquinerie & Cuivre",
+            text: "Lanternes ajourées et sacs en cuir travaillés dans les tanneries traditionnelles."
+          }
+        ],
+        footerLeft: "🧵 Maîtres artisans et traditions préservées",
+        footerRight: "Artisanat d'Art",
+        image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Patrimoine Musical Immatériel",
+        title: "Musique Gnaoua & Rythmes Folkloriques",
+        description: "La musique à Marrakech résonne au son des crotales en métal (qraqeb) et des guembri des confréries Gnaoua, mêlant spiritualité, transe rythmique et mélodies envoûtantes.",
+        cards: [
+          {
+            title: "Confrérie Gnaoua",
+            text: "Rythmes hypnotiques inscrits au patrimoine immatériel de l'UNESCO."
+          },
+          {
+            title: "Folklore de l'Atlas",
+            text: "Danses traditionnelles Ahidous et chants rythmés des montagnes."
+          }
+        ],
+        footerLeft: "🎵 Une vibration culturelle unique au monde",
+        footerRight: "Musique & Traditions",
+        image: "https://images.unsplash.com/photo-1578637387939-43c525ef900f?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    const seasonsData = [
+      {
+        eyebrow: "Saison 01 • Douceur Printanière",
+        title: "Printemps : Jardins en Fleurs & Climat Idéal",
+        description: "Le printemps est la saison idéale pour découvrir Marrakech. Les orangers embaument l'air des riads, les parcs et jardins explosent de couleurs, et les sommets enneigés de l'Atlas offrent un contraste visuel saisissant.",
+        temp: "22°C — 28°C",
+        moodBadge: "Jardins fleuris & clarté",
+        activity: "Visite des jardins historiques (Majorelle, Ménara) et randonnée dans l'Ourika.",
+        palette: "Ciel limpide, contrastes ocres et verts éclatants.",
+        idealFor: "Idéal pour : Découvertes & Balades",
+        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 02 • Soleil & Chaleur",
+        title: "Été : Oasis Ombragées & Soirées Étoilées",
+        description: "L'été à Marrakech est chaud et ensoleillé. Les journées se vivent à l'ombre des patios frais et des piscines des riads, avant de s'illuminer à la fraîcheur tombée de la nuit.",
+        temp: "32°C — 40°C+",
+        moodBadge: "Patios ombragés & fraîcheur",
+        activity: "Détente au bord de l'eau, siestes dans les riads et veillées sur les terrasses.",
+        palette: "Lumière dorée intense, ciels azur et nuits étoilées.",
+        idealFor: "Idéal pour : Détente & Riads",
+        image: "https://images.unsplash.com/photo-1597435597476-d17b07b48e36?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 03 • Lumière Dorée",
+        title: "Automne : Douceur Retrouvée & Paysages Cuivrés",
+        description: "L'automne apporte une fraîcheur bienvenue. La lumière dorée de fin de journée sublime les façades ocres de la médina et rend les balades dans la palmeraie particulièrement magiques.",
+        temp: "20°C — 27°C",
+        moodBadge: "Lumière dorée & sérénité",
+        activity: "Promenade en calèche dans la palmeraie et découverte des souks.",
+        palette: "Teintes chaudes, ocres cuivrés et ciels clairs.",
+        idealFor: "Idéal pour : Photographie & Visites",
+        image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 04 • Clarté Hivernale",
+        title: "Hiver : Ciels Azur & Sommets Enneigés",
+        description: "Les hivers marrakchis offrent des journées lumineuses au ciel bleu azur parfait, avec des températures très douces en journée et des vues imprenables sur le Haut Atlas enneigé.",
+        temp: "12°C — 20°C",
+        moodBadge: "Atlas enneigé & soleil doux",
+        activity: "Excursion vers les vallées de l'Atlas et soirées au coin du feu dans les riads.",
+        palette: "Neige sur l'Atlas, soleil éclatant et clarté hivernale.",
+        idealFor: "Idéal pour : Randonnées & Évasion",
+        image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const navPills = document.querySelectorAll('.nav-pill');
+    const dotBtns = document.querySelectorAll('.dot-btn');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideShortTitle = document.getElementById('slideShortTitle');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const notesSlideLabel = document.getElementById('notesSlideLabel');
+
+    function updateUI() {
+      slides.forEach((slide, index) => {
+        if (index === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      navPills.forEach((pill, index) => {
+        if (index === currentSlide) {
+          pill.classList.add('bg-marrakech-900', 'text-cream-50', 'shadow-sm');
+          pill.classList.remove('text-marrakech-900', 'hover:bg-cream-200');
+        } else {
+          pill.classList.remove('bg-marrakech-900', 'text-cream-50', 'shadow-sm');
+          pill.classList.add('text-marrakech-900', 'hover:bg-cream-200');
+        }
+      });
+
+      dotBtns.forEach((dot, index) => {
+        if (index === currentSlide) {
+          dot.classList.add('w-6', 'bg-marrakech-900');
+          dot.classList.remove('w-2', 'bg-marrakech-900/25');
+        } else {
+          dot.classList.remove('w-6', 'bg-marrakech-900');
+          dot.classList.add('w-2', 'bg-marrakech-900/25');
+        }
+      });
+
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      const formattedCurrent = String(currentSlide + 1).padStart(2, '0');
+      const formattedTotal = String(totalSlides).padStart(2, '0');
+      slideCounter.textContent = `${formattedCurrent} / ${formattedTotal}`;
+      slideShortTitle.textContent = slideMetadata[currentSlide].title;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      notesSlideLabel.textContent = `— Diapositive ${formattedCurrent} (${slideMetadata[currentSlide].title})`;
+      notesText.textContent = slideMetadata[currentSlide].note;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      updateUI();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function selectPlace(index) {
+      const data = placesData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-place-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('placeDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('placeImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('placeBadge').textContent = data.badge;
+        document.getElementById('placeSubtitle').textContent = data.subtitle;
+        document.getElementById('placeTitle').textContent = data.title;
+        document.getElementById('placeDescription').textContent = data.description;
+        document.getElementById('placeLocation').textContent = data.location;
+        document.getElementById('placeTip').textContent = data.tip;
+
+        const listEl = document.getElementById('placeHighlights');
+        listEl.innerHTML = data.highlights
+          .map(
+            (item) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span>${item}</span>
+            </li>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectCulture(index) {
+      const data = cultureData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-culture-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('cultureDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('cultureImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('cultureTag').textContent = data.tag;
+        document.getElementById('cultureTitle').textContent = data.title;
+        document.getElementById('cultureDescription').textContent = data.description;
+        document.getElementById('cultureFooterLeft').textContent = data.footerLeft;
+        document.getElementById('cultureFooterRight').textContent = data.footerRight;
+
+        const cardsEl = document.getElementById('cultureCards');
+        cardsEl.innerHTML = data.cards
+          .map(
+            (c) => `
+            <div class="bg-cream-50/10 border border-cream-100/15 rounded-2xl p-4">
+              <p class="font-serif font-bold text-lg text-gold-400">${c.title}</p>
+              <p class="text-xs text-cream-200/80 mt-1 leading-relaxed">${c.text}</p>
+            </div>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectSeason(index) {
+      const data = seasonsData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-season-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('seasonDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('seasonImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('seasonEyebrow').textContent = data.eyebrow;
+        document.getElementById('seasonTitle').textContent = data.title;
+        document.getElementById('seasonDescription').textContent = data.description;
+        document.getElementById('seasonTemp').textContent = data.temp;
+        document.getElementById('seasonMoodBadge').textContent = data.moodBadge;
+        document.getElementById('seasonActivity').textContent = data.activity;
+        document.getElementById('seasonPalette').textContent = data.palette;
+        document.getElementById('seasonIdealFor').textContent = data.idealFor;
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function toggleNotes() {
+      notesDrawer.classList.toggle('open');
+      const btn = document.getElementById('notesToggleBtn');
+      const isOpen = notesDrawer.classList.contains('open');
+      btn.classList.toggle('ring-2', isOpen);
+      btn.classList.toggle('ring-gold-500', isOpen);
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {}
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape' && notesDrawer.classList.contains('open')) {
+        notesDrawer.classList.remove('open');
+      }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const viewport = document.getElementById('deckViewport');
+
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchend',
+      (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const touchEndY = e.changedTouches[0].screenY;
+        const diffX = touchStartX - touchEndX;
+        const diffY = touchStartY - touchEndY;
+
+        if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+          if (diffX > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    updateUI();
+  </script>
+</body>
+</html>
