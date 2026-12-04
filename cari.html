@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madrid – Espagne | Présentation Interactive — Soufiane Cari</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            madrid: {
+              950: '#3B0A10',
+              900: '#58121A',
+              800: '#7A1C24',
+              700: '#992630',
+              100: '#F9ECEE',
+            },
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF7F2',
+              200: '#EFEAE1',
+              300: '#DFD6C7',
+            },
+            royalgold: {
+              300: '#E5C680',
+              400: '#D4AE60',
+              500: '#C59B48',
+              600: '#9E782D',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF7F2;
+      --surface-parchment: #EFEAE1;
+      --accent-crimson: #7A1C24;
+      --accent-gold: #C59B48;
+      --text-ink: #241315;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Fullscreen Deck Viewport */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.995);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.6s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(122, 28, 36, 0.25) transparent;
+    }
+
+    .slide::-webkit-scrollbar { width: 5px; }
+    .slide::-webkit-scrollbar-thumb { background: rgba(122, 28, 36, 0.25); border-radius: 999px; }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Staggered Reveal Animations */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .reveal-delay-1 { transition-delay: 0.08s; }
+    .slide.active .reveal-delay-2 { transition-delay: 0.16s; }
+    .slide.active .reveal-delay-3 { transition-delay: 0.24s; }
+    .slide.active .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* Editorial Background Surfaces */
+    .editorial-paper {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(at 10% 15%, rgba(122, 28, 36, 0.05) 0px, transparent 50%),
+        radial-gradient(at 90% 85%, rgba(197, 155, 72, 0.08) 0px, transparent 55%);
+    }
+
+    .editorial-dark {
+      background-color: #3B0A10;
+      background-image:
+        radial-gradient(at 80% 20%, rgba(197, 155, 72, 0.18) 0px, transparent 48%),
+        radial-gradient(at 15% 88%, rgba(59, 10, 16, 0.94) 0px, transparent 60%);
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(122, 28, 36, 0.8), rgba(197, 155, 72, 0.35));
+    }
+
+    /* Real Photo Frame with Royal Gradient Fallback */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #3B0A10 0%, #7A1C24 55%, #C59B48 100%);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    /* Interactive Selector Tabs */
+    .selector-pill {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .selector-pill.active {
+      background-color: #7A1C24;
+      color: #FDFBF7;
+      border-color: #7A1C24;
+      box-shadow: 0 10px 24px -8px rgba(122, 28, 36, 0.45);
+    }
+
+    .selector-pill.active .pill-tag {
+      color: #E5C680;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-drawer {
+      transform: translateY(105%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .notes-drawer.open {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-madrid-800/20 selection:text-madrid-900">
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-madrid-800/15">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-madrid-900 via-madrid-800 to-royalgold-500 transition-all duration-500 ease-out" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- TOP HEADER & QUICK-JUMP PILLS -->
+  <header class="fixed top-1 left-0 right-0 z-40 px-4 sm:px-8 py-3 flex items-center justify-between pointer-events-none">
+    <!-- Brand & Presenter Pill -->
+    <div class="pointer-events-auto flex items-center gap-2.5 bg-ivory-50/92 backdrop-blur-md border border-madrid-800/15 rounded-full px-3.5 py-1.5 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-madrid-800"></span>
+      <span class="font-serif font-bold tracking-wider text-sm text-madrid-900 uppercase">Madrid 🇪🇸</span>
+      <span class="hidden md:inline text-madrid-800/25">|</span>
+      <span class="hidden md:inline text-xs font-semibold text-madrid-900/75">Soufiane Cari</span>
+    </div>
+
+    <!-- Quick-Jump Navigation Pills (7 Slides) -->
+    <nav class="pointer-events-auto hidden xl:flex items-center gap-1 bg-ivory-50/92 backdrop-blur-md border border-madrid-800/15 rounded-full p-1 shadow-sm" aria-label="Navigation des diapositives">
+      <button onclick="goToSlide(0)" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-madrid-900 hover:bg-ivory-200">01. Intro</button>
+      <button onclick="goToSlide(1)" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-madrid-900 hover:bg-ivory-200">02. Présentation</button>
+      <button onclick="goToSlide(2)" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-madrid-900 hover:bg-ivory-200">03. Patrimoine</button>
+      <button onclick="goToSlide(3)" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-madrid-900 hover:bg-ivory-200">04. Lieux</button>
+      <button onclick="goToSlide(4)" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-madrid-900 hover:bg-ivory-200">05. Culture</button>
+      <button onclick="goToSlide(5)" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-madrid-900 hover:bg-ivory-200">06. Saisons</button>
+      <button onclick="goToSlide(6)" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-madrid-900 hover:bg-ivory-200">07. Conclusion</button>
+    </nav>
+
+    <!-- Utility Buttons: Notes & Fullscreen -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button onclick="toggleNotes()" title="Notes du présentateur (N)" class="flex items-center gap-1.5 bg-ivory-50/92 hover:bg-ivory-200 backdrop-blur-md border border-madrid-800/15 text-madrid-900 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-sm transition-all">
+        <svg class="w-3.5 h-3.5 text-madrid-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+        <span>Notes</span>
+      </button>
+      <button onclick="toggleFullscreen()" title="Plein écran (F)" class="flex items-center justify-center bg-ivory-50/92 hover:bg-ivory-200 backdrop-blur-md border border-madrid-800/15 text-madrid-900 rounded-full w-8 h-8 shadow-sm transition-all" aria-label="Plein écran">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN 7-SLIDE DECK -->
+  <main id="deckViewport" class="deck-viewport">
+
+    <!-- =========================================================
+         SLIDE 01: INTRODUCTION (HERO)
+    ========================================================== -->
+    <section class="slide active editorial-dark text-ivory-50" data-slide="0">
+      <div class="absolute inset-0 overflow-hidden photo-frame">
+        <img
+          src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1920&q=85"
+          alt="Édifice Metropolis et la Gran Vía de Madrid à l'heure dorée"
+          class="w-full h-full object-cover opacity-60 scale-105"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-madrid-950/95 via-madrid-950/75 to-madrid-900/35"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <!-- Top Pill -->
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-madrid-800/50 text-royalgold-300 border border-royalgold-400/40 backdrop-blur-sm">
+            <span>Espagne 🇪🇸</span>
+            <span>•</span>
+            <span>Communauté de Madrid</span>
+          </span>
+        </div>
+
+        <!-- Center Editorial Title -->
+        <div class="my-auto max-w-3xl py-6">
+          <p class="reveal reveal-delay-1 font-serif italic text-xl sm:text-2xl text-royalgold-300 mb-2">
+            Capitale Royale &amp; Cœur Battant de l'Espagne 🇪🇸
+          </p>
+          <h1 class="reveal reveal-delay-2 font-serif font-bold text-6xl sm:text-7xl md:text-8xl tracking-tight text-ivory-50 leading-none mb-5">
+            MADRID
+          </h1>
+          <div class="reveal reveal-delay-2 w-24 h-0.5 bg-gradient-to-r from-royalgold-400 to-madrid-700 mb-6"></div>
+          <p class="reveal reveal-delay-3 text-base sm:text-xl text-ivory-100/90 font-light leading-relaxed max-w-2xl mb-8">
+            Carrefour d’histoire royale, de grands musées universels et de convivialité solaire, Madrid déploie ses avenues majestueuses au centre de la péninsule Ibérique.
+          </p>
+          <div class="reveal reveal-delay-4 flex flex-wrap items-center gap-4">
+            <button onclick="nextSlide()" class="inline-flex items-center gap-3 bg-madrid-800 hover:bg-madrid-700 text-ivory-50 border border-royalgold-400/40 font-semibold text-sm px-6 py-3.5 rounded-full shadow-lg transition-all">
+              <span>Explorer la capitale</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Presenter Badge -->
+        <div class="reveal reveal-delay-4 flex flex-wrap items-end justify-between gap-4 border-t border-ivory-50/15 pt-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-royalgold-400 font-semibold">Présenté par</p>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50 tracking-wide">Soufiane Cari</p>
+          </div>
+          <div class="text-xs text-ivory-100/65 flex items-center gap-2">
+            <span>Navigation :</span>
+            <kbd class="px-2 py-0.5 bg-white/10 border border-white/15 rounded text-[11px]">←</kbd>
+            <kbd class="px-2 py-0.5 bg-white/10 border border-white/15 rounded text-[11px]">→</kbd>
+            <kbd class="px-2 py-0.5 bg-white/10 border border-white/15 rounded text-[11px]">Espace</kbd>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 02: PRÉSENTATION (GÉOGRAPHIE & HISTOIRE)
+    ========================================================== -->
+    <section class="slide editorial-paper" data-slide="1">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Heading -->
+        <div class="reveal mb-7">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-madrid-800">02 • Présentation</span>
+            <div class="gold-rule w-28"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-madrid-950">Au Centre Géographique &amp; Historique de l'Espagne</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Left Info & Key Figures -->
+          <div class="lg:col-span-7 reveal reveal-delay-1 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-ivory-50 border border-madrid-800/12 rounded-3xl p-6 shadow-sm">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-madrid-800 mb-1.5">Géographie</span>
+                <h3 class="font-serif font-bold text-2xl text-madrid-950 mb-2">Le plateau de la Meseta</h3>
+                <p class="text-sm text-madrid-950/80 leading-relaxed">
+                  Située exactement au centre de la péninsule Ibérique, sur le vaste plateau de la Meseta, Madrid est traversée par le fleuve <strong>Manzanares</strong> et dominée par la Sierra de Guadarrama.
+                </p>
+              </div>
+              <div class="bg-ivory-50 border border-madrid-800/12 rounded-3xl p-6 shadow-sm">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-madrid-800 mb-1.5">Histoire Royale</span>
+                <h3 class="font-serif font-bold text-2xl text-madrid-950 mb-2">De Mayrit à la Couronne</h3>
+                <p class="text-sm text-madrid-950/80 leading-relaxed">
+                  Née de la forteresse arabe <em>Mayrit</em> au IXe siècle, elle connaît un destin royal décisif en <strong>1561</strong> lorsque le roi <strong>Philippe II</strong> y installe la cour et en fait la capitale de l’Espagne.
+                </p>
+              </div>
+            </div>
+
+            <!-- 3 Key Statistics -->
+            <div class="grid grid-cols-3 gap-3.5 pt-1">
+              <div class="bg-madrid-900 text-ivory-50 rounded-2xl p-4 sm:p-5 text-center shadow-sm border border-royalgold-500/25">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-royalgold-300">+3,3 M</p>
+                <p class="text-[11px] uppercase tracking-wider text-ivory-200/85 mt-1">Habitants (1re ville)</p>
+              </div>
+              <div class="bg-madrid-900 text-ivory-50 rounded-2xl p-4 sm:p-5 text-center shadow-sm border border-royalgold-500/25">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-royalgold-300">650 m</p>
+                <p class="text-[11px] uppercase tracking-wider text-ivory-200/85 mt-1">Plus haute capitale d'UE</p>
+              </div>
+              <div class="bg-madrid-900 text-ivory-50 rounded-2xl p-4 sm:p-5 text-center shadow-sm border border-royalgold-500/25">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-royalgold-300">1561</p>
+                <p class="text-[11px] uppercase tracking-wider text-ivory-200/85 mt-1">Capitale sous Philippe II</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Real Photo -->
+          <div class="lg:col-span-5 reveal reveal-delay-2">
+            <div class="photo-frame rounded-3xl h-[320px] sm:h-[360px] shadow-md border border-madrid-800/15">
+              <img
+                src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1000&q=85"
+                alt="Panorama des toits et monuments de Madrid"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-madrid-950/90 via-madrid-950/45 to-transparent p-5">
+                <p class="text-xs font-semibold uppercase tracking-widest text-royalgold-300">Point Zéro d’Espagne</p>
+                <p class="font-serif text-lg text-ivory-50">Le cœur géographique et politique du royaume</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 03: PATRIMOINE HISTORIQUE
+    ========================================================== -->
+    <section class="slide editorial-paper" data-slide="2">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Heading -->
+        <div class="reveal mb-7">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-madrid-800">03 • Patrimoine Historique</span>
+            <div class="gold-rule w-28"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-madrid-950">Monuments &amp; Architecture Majestueuse</h2>
+        </div>
+
+        <!-- 4 Architectural Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Monument 1 -->
+          <article class="reveal reveal-delay-1 bg-ivory-50 border border-madrid-800/12 rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <div class="photo-frame h-36">
+              <img src="https://images.unsplash.com/photo-1558370781-d6196949e317?auto=format&fit=crop&w=700&q=85" alt="Palais Royal de Madrid" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-madrid-800">XVIIIe Siècle</span>
+              <h3 class="font-serif font-bold text-2xl text-madrid-950 mt-0.5 mb-2">Palais Royal de Madrid</h3>
+              <p class="text-xs sm:text-sm text-madrid-950/75 leading-relaxed">
+                Plus vaste palais royal d’Europe occidentale par sa superficie, chef-d’œuvre baroque et néoclassique abritant plus de 3 400 pièces somptueuses.
+              </p>
+            </div>
+          </article>
+
+          <!-- Monument 2 -->
+          <article class="reveal reveal-delay-2 bg-ivory-50 border border-madrid-800/12 rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <div class="photo-frame h-36">
+              <img src="https://images.unsplash.com/photo-1574556462575-eb106a5865a0?auto=format&fit=crop&w=700&q=85" alt="Plaza Mayor de Madrid" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-madrid-800">Madrid des Habsbourg</span>
+              <h3 class="font-serif font-bold text-2xl text-madrid-950 mt-0.5 mb-2">La Plaza Mayor</h3>
+              <p class="text-xs sm:text-sm text-madrid-950/75 leading-relaxed">
+                Place rectangulaire emblématique entourée d’arcades rouges et de la Casa de la Panadería, théâtre des grandes fêtes royales depuis 1619.
+              </p>
+            </div>
+          </article>
+
+          <!-- Monument 3 -->
+          <article class="reveal reveal-delay-3 bg-ivory-50 border border-madrid-800/12 rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <div class="photo-frame h-36">
+              <img src="https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=700&q=85" alt="Puerta de Alcalá Madrid" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-madrid-800">Style Néoclassique</span>
+              <h3 class="font-serif font-bold text-2xl text-madrid-950 mt-0.5 mb-2">La Puerta de Alcalá</h3>
+              <p class="text-xs sm:text-sm text-madrid-950/75 leading-relaxed">
+                Érigée en 1778 sous le règne de Charles III, cette porte monumentale en granit à cinq arcs symbolise le raffinement des Lumières espagnoles.
+              </p>
+            </div>
+          </article>
+
+          <!-- Monument 4 -->
+          <article class="reveal reveal-delay-4 bg-madrid-900 text-ivory-50 border border-royalgold-500/30 rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <div class="photo-frame h-36">
+              <img src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?auto=format&fit=crop&w=700&q=85" alt="Musée du Prado et Triangle d'Or de l'Art" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-royalgold-300">Patrimoine UNESCO</span>
+              <h3 class="font-serif font-bold text-2xl text-ivory-50 mt-0.5 mb-2">Triangle d'Or de l'Art</h3>
+              <p class="text-xs sm:text-sm text-ivory-100/80 leading-relaxed">
+                Le Paseo del Prado réunit trois institutions mondiales : le <strong>Musée du Prado</strong>, le <strong>Reina Sofía</strong> et le <strong>Thyssen-Bornemisza</strong>.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 04: LES LIEUX INCONTOURNABLES (INTERACTIVE 4-TAB)
+    ========================================================== -->
+    <section class="slide editorial-paper" data-slide="3">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Heading -->
+        <div class="reveal mb-5">
+          <div class="flex items-center gap-3 mb-1.5">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-madrid-800">04 • Les Lieux Incontournables</span>
+            <div class="gold-rule w-28"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-madrid-950">Quatre Escales Emblématiques</h2>
+        </div>
+
+        <!-- 4 Selector Pills -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <button onclick="selectPlace(0)" data-place-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Lieu 01</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Palais Royal &amp; Almudena</span>
+          </button>
+          <button onclick="selectPlace(1)" data-place-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Lieu 02</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Parc du Retiro</span>
+          </button>
+          <button onclick="selectPlace(2)" data-place-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Lieu 03</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Plaza Mayor &amp; Sol</span>
+          </button>
+          <button onclick="selectPlace(3)" data-place-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Lieu 04</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Gran Vía &amp; Salamanca</span>
+          </button>
+        </div>
+
+        <!-- Showcase Card -->
+        <div class="reveal reveal-delay-2 bg-ivory-50 border border-madrid-800/12 rounded-3xl p-5 sm:p-7 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 photo-frame rounded-2xl h-[230px] sm:h-[290px]">
+            <img
+              id="placeImg"
+              src="https://images.unsplash.com/photo-1558370781-d6196949e317?auto=format&fit=crop&w=1100&q=85"
+              alt="Palais Royal et Cathédrale de l'Almudena"
+              onerror="this.style.display='none'"
+            />
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <span id="placeTag" class="inline-block text-xs font-bold uppercase tracking-widest text-madrid-800 mb-1">Résidence Officielle • Place de l'Armería</span>
+              <h3 id="placeTitle" class="font-serif font-bold text-3xl sm:text-4xl text-madrid-950 mb-3">Palais Royal &amp; Cathédrale de l'Almudena</h3>
+              <p id="placeDesc" class="text-sm sm:text-base text-madrid-950/80 leading-relaxed mb-5">
+                Face à face sur la majestueuse Plaza de la Armería, le Palais Royal et la Cathédrale de l’Almudena forment un ensemble architectural grandiose entouré des jardins de Sabatini et du Campo del Moro.
+              </p>
+            </div>
+            <div id="placeHighlights" class="flex flex-wrap gap-2 pt-3 border-t border-madrid-800/12">
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">👑 Salle du Trône</span>
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">🌿 Jardins de Sabatini</span>
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">⛪ Coupole panoramique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 05: CULTURE ET TRADITIONS (INTERACTIVE 4-TAB)
+    ========================================================== -->
+    <section class="slide editorial-paper" data-slide="4">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Heading -->
+        <div class="reveal mb-5">
+          <div class="flex items-center gap-3 mb-1.5">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-madrid-800">05 • Culture et Traditions</span>
+            <div class="gold-rule w-28"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-madrid-950">L’Âme Artistique &amp; Populaire de Madrid</h2>
+        </div>
+
+        <!-- 4 Culture Selector Tabs -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <button onclick="selectCulture(0)" data-culture-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Pilier 01</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Art &amp; Grands Musées</span>
+          </button>
+          <button onclick="selectCulture(1)" data-culture-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Pilier 02</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Gastronomie &amp; Tapas</span>
+          </button>
+          <button onclick="selectCulture(2)" data-culture-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Pilier 03</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Flamenco &amp; Scène</span>
+          </button>
+          <button onclick="selectCulture(3)" data-culture-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Pilier 04</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Football &amp; Terrazas</span>
+          </button>
+        </div>
+
+        <!-- Showcase Card -->
+        <div class="reveal reveal-delay-2 bg-ivory-50 border border-madrid-800/12 rounded-3xl p-5 sm:p-7 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 photo-frame rounded-2xl h-[230px] sm:h-[290px]">
+            <img
+              id="cultureImg"
+              src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?auto=format&fit=crop&w=1100&q=85"
+              alt="Musée du Prado Madrid"
+              onerror="this.style.display='none'"
+            />
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <span id="cultureTag" class="inline-block text-xs font-bold uppercase tracking-widest text-madrid-800 mb-1">Patrimoine Pictural Mondial</span>
+              <h3 id="cultureTitle" class="font-serif font-bold text-3xl sm:text-4xl text-madrid-950 mb-3">Art &amp; Grands Musées</h3>
+              <p id="cultureDesc" class="text-sm sm:text-base text-madrid-950/80 leading-relaxed mb-5">
+                Du <em>Siècle d’Or</em> de Velázquez et Goya au Musée du Prado jusqu’à l’icône pacifiste <em>Guernica</em> de Pablo Picasso au Musée Reina Sofía, Madrid est l’une des plus grandes capitales artistiques du monde.
+              </p>
+            </div>
+            <div id="cultureHighlights" class="flex flex-wrap gap-2 pt-3 border-t border-madrid-800/12">
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">🎨 Les Ménines (Velázquez)</span>
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">🖼️ Guernica (Picasso)</span>
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">🏛️ Musée Thyssen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 06: LES SAISONS / CLIMAT & AMBIANCE (INTERACTIVE 4-TAB)
+    ========================================================== -->
+    <section class="slide editorial-paper" data-slide="5">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Heading -->
+        <div class="reveal mb-5">
+          <div class="flex items-center gap-3 mb-1.5">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-madrid-800">06 • Les Saisons, Climat &amp; Ambiance</span>
+            <div class="gold-rule w-28"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-madrid-950">Madrid au Fil des Quatre Saisons</h2>
+        </div>
+
+        <!-- 4 Season Selector Pills -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <button onclick="selectSeason(0)" data-season-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Mars – Mai</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">🌸 Printemps</span>
+          </button>
+          <button onclick="selectSeason(1)" data-season-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Juin – Août</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">☀️ Été</span>
+          </button>
+          <button onclick="selectSeason(2)" data-season-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Sept – Nov</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">🍂 Automne</span>
+          </button>
+          <button onclick="selectSeason(3)" data-season-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-madrid-800/15 bg-ivory-50">
+            <span class="pill-tag block text-[11px] font-bold uppercase tracking-wider text-madrid-800">Déc – Fév</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">❄️ Hiver</span>
+          </button>
+        </div>
+
+        <!-- Showcase Card -->
+        <div class="reveal reveal-delay-2 bg-ivory-50 border border-madrid-800/12 rounded-3xl p-5 sm:p-7 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 photo-frame rounded-2xl h-[230px] sm:h-[290px]">
+            <img
+              id="seasonImg"
+              src="https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1100&q=85"
+              alt="Printemps à Madrid"
+              onerror="this.style.display='none'"
+            />
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <span id="seasonTag" class="inline-block text-xs font-bold uppercase tracking-widest text-madrid-800 mb-1">Douceur Solaire • 18°C à 24°C</span>
+              <h3 id="seasonTitle" class="font-serif font-bold text-3xl sm:text-4xl text-madrid-950 mb-3">Printemps : Floraison &amp; Fêtes de San Isidro</h3>
+              <p id="seasonDesc" class="text-sm sm:text-base text-madrid-950/80 leading-relaxed mb-5">
+                La saison idéale pour explorer la ville à pied : les amandiers fleurissent à la <em>Quinta de los Molinos</em> et Madrid célèbre en mai les fêtes traditionnelles de son saint patron, <strong>San Isidro</strong>, en costumes de <em>Chulapos</em>.
+              </p>
+            </div>
+            <div id="seasonHighlights" class="flex flex-wrap gap-2 pt-3 border-t border-madrid-800/12">
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">🌸 Quinta de los Molinos</span>
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">🎉 Fêtes de San Isidro (Mai)</span>
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">☀️ Ciel bleu lumineux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 07: CONCLUSION & DÉDICACE
+    ========================================================== -->
+    <section class="slide editorial-dark text-ivory-50" data-slide="6">
+      <div class="absolute inset-0 overflow-hidden photo-frame">
+        <img
+          src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1920&q=85"
+          alt="Madrid illuminée au crépuscule"
+          class="w-full h-full object-cover opacity-35"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-madrid-950/92 via-madrid-900/88 to-madrid-950/96"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-5xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between text-center">
+        <!-- Top Pill -->
+        <div class="reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-madrid-800/60 text-royalgold-300 border border-royalgold-400/40">
+            07 • Conclusion
+          </span>
+        </div>
+
+        <!-- Center Closing Message & Dedication -->
+        <div class="my-auto py-6 max-w-3xl mx-auto">
+          <h2 class="reveal reveal-delay-1 font-serif font-bold text-4xl sm:text-6xl text-ivory-50 mb-5 leading-tight">
+            Madrid : Majestueuse, Chaleureuse et Éternelle
+          </h2>
+          <p class="reveal reveal-delay-2 text-base sm:text-xl text-ivory-100/85 font-light leading-relaxed mb-9">
+            Des fastes de son patrimoine royal aux trésors de ses musées, en passant par l’énergie conviviale de ses places et de ses traditions, Madrid incarne l’hospitalité et l’élégance de l’Espagne.
+          </p>
+
+          <!-- Prominent Dedication Card -->
+          <div class="reveal reveal-delay-3 inline-block bg-ivory-50/10 backdrop-blur-md border border-royalgold-400/50 rounded-3xl px-8 sm:px-12 py-6 shadow-2xl">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-royalgold-300 font-semibold mb-1.5">
+              Présentation réalisée et présentée par
+            </p>
+            <p class="font-serif font-bold text-3xl sm:text-4xl text-ivory-50 tracking-wider uppercase">
+              Soufiane Cari
+            </p>
+            <div class="mt-5 flex items-center justify-center gap-3">
+              <button onclick="goToSlide(0)" class="inline-flex items-center gap-2 text-xs font-semibold text-ivory-50 bg-madrid-800 hover:bg-madrid-700 border border-royalgold-400/40 px-5 py-2.5 rounded-full shadow transition-all">
+                <span>↺ Revenir au début</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-xs text-ivory-100/55">
+          Madrid — Espagne 🇪🇸 · Merci de votre attention · Soufiane Cari
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION CONTROLS -->
+  <footer class="fixed bottom-4 left-0 right-0 z-40 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
+    <!-- Slide Counter -->
+    <div class="pointer-events-auto bg-ivory-50/92 backdrop-blur-md border border-madrid-800/15 rounded-full px-4 py-2 shadow-sm flex items-center gap-2.5">
+      <span id="slideCounter" class="font-serif font-bold text-base text-madrid-900">01 / 07</span>
+      <span id="slideShortTitle" class="hidden sm:inline text-xs font-medium text-madrid-950/65 border-l border-madrid-800/15 pl-2.5">Introduction</span>
+    </div>
+
+    <!-- Dot Indicators (7 Slides) -->
+    <div class="pointer-events-auto hidden md:flex items-center gap-2 bg-ivory-50/92 backdrop-blur-md border border-madrid-800/15 rounded-full px-3.5 py-2 shadow-sm">
+      <button onclick="goToSlide(0)" class="dot-btn w-6 h-2 rounded-full bg-madrid-800 transition-all" aria-label="Diapositive 1"></button>
+      <button onclick="goToSlide(1)" class="dot-btn w-2 h-2 rounded-full bg-madrid-800/25 hover:bg-madrid-800/50 transition-all" aria-label="Diapositive 2"></button>
+      <button onclick="goToSlide(2)" class="dot-btn w-2 h-2 rounded-full bg-madrid-800/25 hover:bg-madrid-800/50 transition-all" aria-label="Diapositive 3"></button>
+      <button onclick="goToSlide(3)" class="dot-btn w-2 h-2 rounded-full bg-madrid-800/25 hover:bg-madrid-800/50 transition-all" aria-label="Diapositive 4"></button>
+      <button onclick="goToSlide(4)" class="dot-btn w-2 h-2 rounded-full bg-madrid-800/25 hover:bg-madrid-800/50 transition-all" aria-label="Diapositive 5"></button>
+      <button onclick="goToSlide(5)" class="dot-btn w-2 h-2 rounded-full bg-madrid-800/25 hover:bg-madrid-800/50 transition-all" aria-label="Diapositive 6"></button>
+      <button onclick="goToSlide(6)" class="dot-btn w-2 h-2 rounded-full bg-madrid-800/25 hover:bg-madrid-800/50 transition-all" aria-label="Diapositive 7"></button>
+    </div>
+
+    <!-- Prev / Next Arrows -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="prevBtn" onclick="prevSlide()" aria-label="Diapositive précédente" class="w-10 h-10 rounded-full bg-ivory-50/92 hover:bg-ivory-200 disabled:opacity-40 border border-madrid-800/15 text-madrid-900 flex items-center justify-center shadow-sm transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <button id="nextBtn" onclick="nextSlide()" aria-label="Diapositive suivante" class="w-10 h-10 rounded-full bg-madrid-800 hover:bg-madrid-700 disabled:opacity-40 text-ivory-50 flex items-center justify-center shadow-md transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PRESENTER NOTES DRAWER -->
+  <aside id="notesDrawer" class="notes-drawer fixed bottom-0 left-0 right-0 z-50 bg-madrid-950/96 backdrop-blur-xl text-ivory-50 border-t border-royalgold-400/40 px-6 sm:px-12 py-5 shadow-2xl">
+    <div class="max-w-5xl mx-auto flex items-start justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2 h-2 rounded-full bg-royalgold-400"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-royalgold-300">Notes du présentateur • Soufiane Cari</span>
+        </div>
+        <p id="notesText" class="text-sm sm:text-base text-ivory-100/90 leading-relaxed">
+          Bonjour à tous. Aujourd’hui, je vais vous présenter Madrid, capitale royale et cœur battant de l’Espagne.
+        </p>
+      </div>
+      <button onclick="toggleNotes()" class="shrink-0 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-ivory-50 transition-all">
+        Fermer ✕
+      </button>
+    </div>
+  </aside>
+
+  <!-- INTERACTIVE DECK JAVASCRIPT -->
+  <script>
+    const slidesMeta = [
+      {
+        title: "Introduction",
+        note: "Bonjour à tous. Aujourd’hui, je vais vous présenter Madrid, capitale royale et cœur battant de l’Espagne."
+      },
+      {
+        title: "Présentation",
+        note: "Située au centre de la péninsule Ibérique sur le plateau de la Meseta, Madrid est née de la forteresse arabe Mayrit au IXe siècle avant d'être choisie comme capitale par Philippe II en 1561. Avec plus de 3,3 millions d'habitants et 650 mètres d'altitude, c'est la plus haute capitale de l'Union européenne."
+      },
+      {
+        title: "Patrimoine historique",
+        note: "Le patrimoine madrilène reflète sa grandeur royale : le Palais Royal, la Plaza Mayor du XVIIe siècle, la Puerta de Alcalá néoclassique et le célèbre Triangle d'Or de l'Art classé à l'UNESCO."
+      },
+      {
+        title: "Les lieux incontournables",
+        note: "Découvrez les quatre escales incontournables de Madrid : l'ensemble Palais Royal et Cathédrale de l'Almudena, le Parc du Retiro, les places historiques Plaza Mayor et Puerta del Sol, ainsi que la Gran Vía."
+      },
+      {
+        title: "Culture et traditions",
+        note: "Madrid rayonne à travers ses grands musées comme le Prado, sa gastronomie conviviale des tapas, l'art du flamenco et la ferveur autour du Real Madrid."
+      },
+      {
+        title: "Les saisons & Ambiance",
+        note: "Chaque saison offre un visage différent à Madrid : les fêtes de San Isidro au printemps, les soirées sur les rooftops en été, les couleurs dorées du Retiro en automne et les illuminations de Noël en hiver."
+      },
+      {
+        title: "Conclusion",
+        note: "En conclusion, Madrid allie harmonieusement grandeur historique, richesse culturelle et art de vivre chaleureux. Merci pour votre attention !"
+      }
+    ];
+
+    const placesData = [
+      {
+        tag: "Résidence Officielle • Place de l'Armería",
+        title: "Palais Royal & Cathédrale de l'Almudena",
+        desc: "Face à face sur la majestueuse Plaza de la Armería, le Palais Royal et la Cathédrale de l’Almudena forment un ensemble architectural grandiose entouré des jardins de Sabatini et du Campo del Moro.",
+        img: "https://images.unsplash.com/photo-1558370781-d6196949e317?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["👑 Salle du Trône", "🌿 Jardins de Sabatini", "⛪ Coupole panoramique"]
+      },
+      {
+        tag: "Poumon Vert • Paysage de la Lumière (UNESCO)",
+        title: "Parc du Retiro & Palais de Cristal",
+        desc: "Ancien jardin royal de 125 hectares ouvert au public, le Parc du Retiro séduit par son grand bassin bordé du monument d’Alphonse XII, ses roseraies et l’élégant Palais de Cristal en verre et fer forgé.",
+        img: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["💎 Palais de Cristal", "🚣 Grand Bassin", "🌳 15 000 arbres historiques"]
+      },
+      {
+        tag: "Cœur Historique • Kilomètre Zéro",
+        title: "Plaza Mayor & Puerta del Sol",
+        desc: "À quelques pas l’une de l’autre, la Plaza Mayor à l’architecture harmonieuse des Habsbourg et la Puerta del Sol — point de départ de toutes les routes d’Espagne et siège de la statue de l’Ours et de l’Arbousier — animent le centre-ville.",
+        img: "https://images.unsplash.com/photo-1574556462575-eb106a5865a0?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["🐻 L'Ours et l'Arbousier", "🧭 Kilomètre Zéro", "🏛️ Arcades historiques"]
+      },
+      {
+        tag: "Artère Monumentale & Élégance",
+        title: "Gran Vía & Quartier de Salamanca",
+        desc: "Surnommée le « Broadway madrilène », la Gran Vía aligne coupoles Beaux-Arts, théâtres et cinémas, tandis que le quartier voisin de Salamanca incarne le raffinement des boulevards arborés et de la haute couture.",
+        img: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["🎭 Théâtres & Comédies musicales", "🏛️ Édifice Metropolis", "✨ Boutiques de prestige"]
+      }
+    ];
+
+    const cultureData = [
+      {
+        tag: "Patrimoine Pictural Mondial",
+        title: "Art & Grands Musées",
+        desc: "Du Siècle d’Or de Velázquez et Goya au Musée du Prado jusqu’à l’icône pacifiste Guernica de Pablo Picasso au Musée Reina Sofía, Madrid est l’une des plus grandes capitales artistiques du monde.",
+        img: "https://images.unsplash.com/photo-1580137189272-c9379f8864fd?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["🎨 Les Ménines (Velázquez)", "🖼️ Guernica (Picasso)", "🏛️ Musée Thyssen-Bornemisza"]
+      },
+      {
+        tag: "Traditions Culinaires Madrilènes",
+        title: "Gastronomie & Tapas",
+        desc: "La cuisine madrilène célèbre la convivialité : le traditionnel Cocido madrileño, le célèbre bocadillo de calamares autour de la Plaza Mayor, les tapas du marché San Miguel et les churros con chocolate à la chocolaterie San Ginés.",
+        img: "https://images.unsplash.com/photo-1515443961218-a51367888e4b?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["🍲 Cocido madrileño", "🍫 Churros de San Ginés", "🥖 Bocadillo de calamares"]
+      },
+      {
+        tag: "Musique, Danse & Spectacle",
+        title: "Flamenco & Arts de la Scène",
+        desc: "Capitale mondiale du flamenco avec ses tablaos historiques (comme le Corral de la Morería), Madrid fait également rayonner la Zarzuela (opéra lyrique espagnol) et les grands spectacles de la Gran Vía.",
+        img: "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["💃 Tablaos historiques", "🎶 La Zarzuela", "🎭 Scènes de la Gran Vía"]
+      },
+      {
+        tag: "Ferveur Populaire & Convivialité",
+        title: "Passion du Football & Art de Vivre",
+        desc: "Portée par la légende du Real Madrid au stade Santiago Bernabéu, la capitale vibre aussi au rythme de ses terrazas ensoleillées où habitants et visiteurs se retrouvent jusqu’au bout de la nuit.",
+        img: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["⚽ Real Madrid & Bernabéu", "☀️ Culture des Terrazas", "🤝 Hospitalité madrilène"]
+      }
+    ];
+
+    const seasonsData = [
+      {
+        tag: "Douceur Solaire • 18°C à 24°C",
+        title: "Printemps : Floraison & Fêtes de San Isidro",
+        desc: "La saison idéale pour flâner : les amandiers fleurissent à la Quinta de los Molinos et Madrid célèbre en mai les fêtes traditionnelles de son saint patron, San Isidro, au son du chotis et en costumes de Chulapos.",
+        img: "https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["🌸 Quinta de los Molinos", "🎉 Fêtes de San Isidro (Mai)", "☀️ Ciel bleu lumineux"]
+      },
+      {
+        tag: "Chaleur Sèche & Nuits Vibrantes • 30°C à 36°C",
+        title: "Été : Rooftops & Verbenas d'Août",
+        desc: "Sous le soleil intense de la Meseta, la vie madrilène s’épanouit dès le coucher du soleil sur les toits-terrasses panoramiques, les cinémas en plein air et les fêtes populaires (Verbenas) de La Paloma.",
+        img: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["🌇 Rooftops panoramiques", "🎬 Cinémas en plein air", "🏮 Verbenas d'août"]
+      },
+      {
+        tag: "Lumière Dorée & Culture • 14°C à 22°C",
+        title: "Automne : Feuillages d'Or & Saison Culturelle",
+        desc: "Les allées du Parc du Retiro et du Paseo del Prado se parent d’ocre et d’or, accompagnant la rentrée des grands théâtres, des expositions d’art et des balades littéraires dans le Barrio de las Letras.",
+        img: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["🍂 Couleurs du Retiro", "🎭 Rentrée théâtrale", "📚 Barrio de las Letras"]
+      },
+      {
+        tag: "Air Vif & Magie des Fêtes • 4°C à 12°C",
+        title: "Hiver : Illuminations & Marchés de Noël",
+        desc: "Malgré l’air frais de la sierra, Madrid rayonne de mille feux grâce aux célèbres illuminations de Noël de la Gran Vía, au marché traditionnel de la Plaza Mayor et aux douze grains de raisin du Nouvel An à la Puerta del Sol.",
+        img: "https://images.unsplash.com/photo-1574556462575-eb106a5865a0?auto=format&fit=crop&w=1100&q=85",
+        highlights: ["✨ Illuminations Gran Vía", "🎄 Marché Plaza Mayor", "🍇 Réveillon Puerta del Sol"]
+      }
+    ];
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const navPills = document.querySelectorAll('.nav-pill');
+    const dotBtns = document.querySelectorAll('.dot-btn');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideShortTitle = document.getElementById('slideShortTitle');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+
+    function updateUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+        if (idx === currentSlide) slide.scrollTop = 0;
+      });
+
+      navPills.forEach((pill, idx) => {
+        const isActive = idx === currentSlide;
+        pill.classList.toggle('bg-madrid-800', isActive);
+        pill.classList.toggle('text-ivory-50', isActive);
+        pill.classList.toggle('text-madrid-900', !isActive);
+      });
+
+      dotBtns.forEach((dot, idx) => {
+        const isActive = idx === currentSlide;
+        dot.classList.toggle('w-6', isActive);
+        dot.classList.toggle('w-2', !isActive);
+        dot.classList.toggle('bg-madrid-800', isActive);
+        dot.classList.toggle('bg-madrid-800/25', !isActive);
+      });
+
+      const pct = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${pct}%`;
+
+      slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      slideShortTitle.textContent = slidesMeta[currentSlide].title;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+      notesText.textContent = slidesMeta[currentSlide].note;
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateUI();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function updateInteractivePanel(prefix, dataList, index) {
+      const data = dataList[index];
+      if (!data) return;
+
+      document.querySelectorAll(`[data-${prefix}-tab]`).forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const imgEl = document.getElementById(`${prefix}Img`);
+      imgEl.style.display = 'block';
+      imgEl.src = data.img;
+      imgEl.alt = data.title;
+
+      document.getElementById(`${prefix}Tag`).textContent = data.tag;
+      document.getElementById(`${prefix}Title`).textContent = data.title;
+      document.getElementById(`${prefix}Desc`).textContent = data.desc;
+
+      document.getElementById(`${prefix}Highlights`).innerHTML = data.highlights
+        .map(item => `<span class="px-3 py-1 rounded-full bg-ivory-200 text-madrid-950 text-xs font-semibold">${item}</span>`)
+        .join('');
+    }
+
+    function selectPlace(index) {
+      updateInteractivePanel('place', placesData, index);
+    }
+
+    function selectCulture(index) {
+      updateInteractivePanel('culture', cultureData, index);
+    }
+
+    function selectSeason(index) {
+      updateInteractivePanel('season', seasonsData, index);
+    }
+
+    function toggleNotes() {
+      notesDrawer.classList.toggle('open');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) {
+        e.preventDefault();
+        nextSlide();
+      } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const viewport = document.getElementById('deckViewport');
+
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialize
+    updateUI();
+  </script>
+</body>
+</html>
