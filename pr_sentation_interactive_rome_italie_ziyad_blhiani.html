@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rome – Italie | Présentation Interactive — Ziyad Blhiani</title>
+
+  <!-- Google Fonts: Refined Editorial Serif + Clean Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roman: {
+              950: '#1C1215',
+              900: '#2A1B20',
+              800: '#3D262F',
+              700: '#5C3844',
+              100: '#F5ECEE',
+            },
+            cream: {
+              50: '#FDFBFA',
+              100: '#FAF6F2',
+              200: '#EFE7DE',
+              300: '#E2D5C8',
+            },
+            gold: {
+              400: '#D4B26F',
+              500: '#C29B48',
+              600: '#9E782E',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FAF6F2;
+      --surface-limestone: #EFE7DE;
+      --accent-roman: #2A1B20;
+      --accent-gold: #C29B48;
+      --text-ink: #1C1215;
+      --text-muted: #5C4A50;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Slide Viewport & Smooth Deck Transitions */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.992);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.65s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(42, 27, 32, 0.25) transparent;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(42, 27, 32, 0.22);
+      border-radius: 999px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Staggered Entrance Animations */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .reveal-delay-1 { transition-delay: 0.1s; }
+    .slide.active .reveal-delay-2 { transition-delay: 0.2s; }
+    .slide.active .reveal-delay-3 { transition-delay: 0.3s; }
+    .slide.active .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Roman Editorial Luxury Backgrounds */
+    .editorial-paper {
+      background-color: #FAF6F2;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(194, 155, 72, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(42, 27, 32, 0.06) 0px, transparent 55%);
+    }
+
+    .editorial-dark {
+      background-color: #2A1B20;
+      background-image:
+        radial-gradient(at 80% 20%, rgba(194, 155, 72, 0.18) 0px, transparent 48%),
+        radial-gradient(at 15% 85%, rgba(28, 18, 21, 0.88) 0px, transparent 60%);
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(194, 155, 72, 0.95), rgba(194, 155, 72, 0.15));
+    }
+
+    /* Photo Container with Fallback Gradient & Smooth Hover Zoom */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2A1B20 0%, #5C3844 55%, #C29B48 100%);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    /* Interactive Selector Tab Pills */
+    .selector-pill {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .selector-pill.active {
+      background-color: #2A1B20;
+      color: #FAF6F2;
+      border-color: #2A1B20;
+      box-shadow: 0 10px 24px -8px rgba(42, 27, 32, 0.4);
+    }
+
+    .selector-pill.active .pill-index {
+      color: #D4B26F;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-drawer {
+      transform: translateY(105%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notes-drawer.open {
+      transform: translateY(0);
+    }
+
+    @keyframes slowBreath {
+      0%, 100% { transform: scale(1.02); }
+      50% { transform: scale(1.07); }
+    }
+
+    .hero-zoom {
+      animation: slowBreath 22s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/25 selection:text-roman-900">
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-roman-900/10">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-roman-900 via-gold-500 to-gold-400 transition-all duration-500 ease-out" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- TOP EDITORIAL HEADER / QUICK-JUMP NAVIGATION -->
+  <header id="topChrome" class="fixed top-1 left-0 right-0 z-40 px-4 sm:px-8 py-3 flex items-center justify-between pointer-events-none transition-colors duration-300">
+    <!-- Brand / Presenter Badge -->
+    <div class="pointer-events-auto flex items-center gap-3 bg-cream-100/90 backdrop-blur-md border border-roman-900/10 rounded-full px-3.5 py-1.5 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+      <span class="font-serif font-semibold tracking-wider text-sm text-roman-900 uppercase">Rome 🇮🇹</span>
+      <span class="hidden md:inline text-roman-900/25">|</span>
+      <span class="hidden md:inline text-xs font-medium text-roman-900/75">Ziyad Blhiani</span>
+    </div>
+
+    <!-- Quick-Jump Navigation Pills -->
+    <nav aria-label="Navigation rapide des diapositives" class="pointer-events-auto hidden lg:flex items-center gap-1 bg-cream-100/90 backdrop-blur-md border border-roman-900/10 rounded-full p-1 shadow-sm">
+      <button onclick="goToSlide(0)" data-nav="0" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-roman-900 hover:bg-cream-200">01. Intro</button>
+      <button onclick="goToSlide(1)" data-nav="1" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-roman-900 hover:bg-cream-200">02. Présentation</button>
+      <button onclick="goToSlide(2)" data-nav="2" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-roman-900 hover:bg-cream-200">03. Patrimoine</button>
+      <button onclick="goToSlide(3)" data-nav="3" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-roman-900 hover:bg-cream-200">04. Incontournables</button>
+      <button onclick="goToSlide(4)" data-nav="4" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-roman-900 hover:bg-cream-200">05. Culture</button>
+      <button onclick="goToSlide(5)" data-nav="5" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-roman-900 hover:bg-cream-200">06. Saisons</button>
+      <button onclick="goToSlide(6)" data-nav="6" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-roman-900 hover:bg-cream-200">07. Conclusion</button>
+    </nav>
+
+    <!-- Right Utilities: Notes & Fullscreen -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="notesToggleBtn" onclick="toggleNotes()" title="Afficher / Masquer les notes de présentation (N)" class="flex items-center gap-1.5 bg-cream-100/90 hover:bg-cream-200 backdrop-blur-md border border-roman-900/10 text-roman-900 rounded-full px-3.5 py-1.5 text-xs font-medium shadow-sm transition-all">
+        <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        <span>Notes</span>
+      </button>
+
+      <button id="fullscreenBtn" onclick="toggleFullscreen()" title="Mode Plein Écran (F)" class="flex items-center justify-center bg-cream-100/90 hover:bg-cream-200 backdrop-blur-md border border-roman-900/10 text-roman-900 rounded-full w-8 h-8 shadow-sm transition-all" aria-label="Plein écran">
+        <svg id="fullscreenIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION DECK VIEWPORT -->
+  <main id="deckViewport" class="deck-viewport">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 01: INTRODUCTION (HERO)                                         -->
+    <!-- ===================================================================== -->
+    <section class="slide active editorial-dark text-cream-100" data-slide="0">
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1920&q=85"
+          alt="Le Colisée de Rome au coucher du soleil"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover object-center hero-zoom opacity-60"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-roman-950/95 via-roman-900/80 to-roman-900/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-roman-950/90 via-transparent to-roman-950/40"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <div class="reveal flex items-center gap-3">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-gold-500/20 text-gold-400 border border-gold-400/30">
+            Italie 🇮🇹 • Latium
+          </span>
+          <span class="hidden sm:inline-block text-xs tracking-widest uppercase text-cream-200/75">
+            La Ville Éternelle
+          </span>
+        </div>
+
+        <div class="my-auto py-8 max-w-3xl">
+          <p class="reveal reveal-delay-1 font-serif italic text-xl sm:text-2xl text-gold-400 mb-2">
+            Capitale de l’Histoire & de l’Art · Italie
+          </p>
+          <h1 class="reveal reveal-delay-2 font-serif font-bold text-6xl sm:text-7xl md:text-8xl tracking-tight text-cream-50 leading-none mb-5">
+            ROME
+          </h1>
+          <div class="reveal reveal-delay-2 w-24 h-0.5 bg-gold-500 mb-6 rounded-full"></div>
+          <h2 class="reveal reveal-delay-3 text-lg sm:text-2xl font-light text-cream-100/95 leading-relaxed mb-5">
+            Berceau de la civilisation occidentale, Rome fascine par la grandeur de ses vestiges antiques, ses places baroques et son art de vivre unique au monde.
+          </h2>
+          <p class="reveal reveal-delay-3 text-sm sm:text-base text-cream-200/80 max-w-2xl leading-relaxed mb-8">
+            Du Colisée légendaire aux rives du Tibre, explorez l’histoire millénaire, les monuments incontournables et la culture de la Ville Éternelle.
+          </p>
+
+          <div class="reveal reveal-delay-4 flex flex-wrap items-center gap-4">
+            <button onclick="nextSlide()" class="group inline-flex items-center gap-3 bg-gold-500 hover:bg-gold-400 text-roman-950 font-semibold text-sm px-6 py-3.5 rounded-full shadow-lg shadow-roman-950/40 transition-all">
+              <span>Explorer la présentation</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <button onclick="toggleNotes()" class="inline-flex items-center gap-2 bg-cream-50/10 hover:bg-cream-50/20 text-cream-100 border border-cream-100/20 text-sm px-5 py-3.5 rounded-full backdrop-blur-sm transition-all">
+              <span>Ouvrir les notes orales</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-cream-100/15 pt-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Présenté par</p>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-cream-50 tracking-wide">Ziyad Blhiani</p>
+          </div>
+          <div class="text-xs text-cream-200/65">
+            Utilisez les flèches <kbd class="px-1.5 py-0.5 rounded bg-cream-100/10 border border-cream-100/20 text-cream-100">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-cream-100/10 border border-cream-100/20 text-cream-100">→</kbd> pour naviguer
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 02: PRÉSENTATION (GÉOGRAPHIE & HISTOIRE)                        -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="1">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal mb-8">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">02 • Géographie & Histoire</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-roman-900 leading-tight">
+            Présentation de Rome
+          </h2>
+          <p class="text-sm sm:text-base text-roman-900/70 max-w-2xl mt-2">
+            La capitale de l’Italie, bâtie sur sept collines le long du Tibre, témoigne de près de trois mille ans d’histoire humaine.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <div class="reveal reveal-delay-1 bg-cream-50 border border-roman-900/10 rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-roman-900 text-gold-400 flex items-center justify-center font-serif font-bold text-lg">G</div>
+                <h3 class="font-serif font-bold text-2xl text-roman-900">Situation & Le Tibre</h3>
+              </div>
+              <p class="text-sm sm:text-base text-roman-900/80 leading-relaxed">
+                Située dans la région du <strong>Latium</strong> au centre de la péninsule italienne, Rome est traversée par le fleuve <strong>Tibre</strong>. Elle est traditionnellement bâtie sur <strong>sept collines historiques</strong> (le Palatin, l’Aventin, le Capitolin, etc.) et abrite en son cœur l’État souverain du <strong>Vatican</strong>.
+              </p>
+            </div>
+
+            <div class="reveal reveal-delay-2 bg-cream-200/75 border border-roman-900/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-gold-500 text-roman-950 flex items-center justify-center font-serif font-bold text-lg">H</div>
+                <h3 class="font-serif font-bold text-2xl text-roman-900">La Ville Éternelle</h3>
+              </div>
+              <p class="text-sm sm:text-base text-roman-900/80 leading-relaxed">
+                Fondée en -753 selon la légende par Romulus et Rémus, Rome fut tour à tour le centre de la République romaine, puis de l’Empire romain qui domina tout le bassin méditerranéen. Surnommée la <strong>Ville Éternelle</strong>, elle demeure un phare universel de la culture, de l’art et de la spiritualité.
+              </p>
+            </div>
+
+            <div class="reveal reveal-delay-3 grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="bg-roman-900 text-cream-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">7</p>
+                <p class="text-[11px] sm:text-xs text-cream-200/80 mt-1 uppercase tracking-wider">Collines Historiques</p>
+              </div>
+              <div class="bg-roman-900 text-cream-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">2,8 M</p>
+                <p class="text-[11px] sm:text-xs text-cream-200/80 mt-1 uppercase tracking-wider">Habitants</p>
+              </div>
+              <div class="bg-roman-900 text-cream-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">2750+</p>
+                <p class="text-[11px] sm:text-xs text-cream-200/80 mt-1 uppercase tracking-wider">Ans d’Histoire</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 reveal reveal-delay-2 flex flex-col">
+            <div class="photo-frame rounded-3xl flex-1 min-h-[280px] lg:min-h-full shadow-md border border-roman-900/10">
+              <img
+                src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85"
+                alt="Architecture classique et toits de Rome"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-roman-950/85 via-roman-950/20 to-transparent flex flex-col justify-end p-6 sm:p-8 text-cream-50">
+                <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1">Capitale Italienne</span>
+                <p class="font-serif text-xl sm:text-2xl leading-snug">
+                  « Rome n’a pas été construite en un jour, et chaque pierre y murmure les siècles passés. »
+                </p>
+                <p class="text-xs text-cream-200/75 mt-2">— Le Latium, Italie</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 03: PATRIMOINE HISTORIQUE                                       -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="2">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">03 • Monuments & Vestiges</span>
+              <div class="gold-rule w-24"></div>
+            </div>
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-roman-900">
+              Patrimoine Historique
+            </h2>
+          </div>
+          <p class="text-sm text-roman-900/75 max-w-md">
+            Des arènes impériales aux basiliques de la Renaissance, le patrimoine romain s’étend sur plus de deux millénaires d’architecture magistrale.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <article class="reveal reveal-delay-1 group bg-cream-50 border border-roman-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80"
+                alt="Le Colisée de Rome"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Amphithéâtre Flavien</span>
+                <h3 class="font-serif font-bold text-xl text-roman-900 mt-1 mb-2">Le Colisée</h3>
+                <p class="text-xs sm:text-sm text-roman-900/75 leading-relaxed">
+                  Symbole suprême de la puissance romaine, cet immense amphithéâtre pouvait accueillir plus de 50 000 spectateurs pour des spectacles grandioses.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-roman-900/10 flex items-center justify-between text-xs text-roman-900/60">
+                <span>Antiquité</span>
+                <span class="font-semibold text-roman-900">I<sup>er</sup> siècle</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="reveal reveal-delay-2 group bg-cream-50 border border-roman-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1543854589-46153027b5e4?auto=format&fit=crop&w=800&q=80"
+                alt="Le Panthéon de Rome"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Dôme & Oculus</span>
+                <h3 class="font-serif font-bold text-xl text-roman-900 mt-1 mb-2">Le Panthéon</h3>
+                <p class="text-xs sm:text-sm text-roman-900/75 leading-relaxed">
+                  Ancien temple dédié à toutes les divinités romaines, célèbre pour sa coupole en béton non armé percée d’un oculus central spectaculaire.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-roman-900/10 flex items-center justify-between text-xs text-roman-900/60">
+                <span>Piazza della Rotonda</span>
+                <span class="font-semibold text-roman-900">125 ap. J.-C.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="reveal reveal-delay-3 group bg-cream-50 border border-roman-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1531572753322-ad063cecc140?auto=format&fit=crop&w=800&q=80"
+                alt="Le Forum Romain"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Cœur Politique</span>
+                <h3 class="font-serif font-bold text-xl text-roman-900 mt-1 mb-2">Le Forum Romain</h3>
+                <p class="text-xs sm:text-sm text-roman-900/75 leading-relaxed">
+                  Place publique centrale de la Rome antique, entourée des ruines d’édifices administratifs et religieux qui dictaient le destin du monde.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-roman-900/10 flex items-center justify-between text-xs text-roman-900/60">
+                <span>Entre Capitolin & Palatin</span>
+                <span class="font-semibold text-roman-900">Vestiges Antiques</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="reveal reveal-delay-4 group bg-cream-50 border border-roman-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-44 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1543429776-2782fc8e1acd?auto=format&fit=crop&w=800&q=80"
+                alt="La Basilique Saint-Pierre au Vatican"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">État du Vatican</span>
+                <h3 class="font-serif font-bold text-xl text-roman-900 mt-1 mb-2">Saint-Pierre & Vatican</h3>
+                <p class="text-xs sm:text-sm text-roman-900/75 leading-relaxed">
+                  Chef-d’œuvre de la Renaissance et du Baroque, la basilique Saint-Pierre et ses musées abritent les plus grands trésors artistiques de la chrétienté.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-roman-900/10 flex items-center justify-between text-xs text-roman-900/60">
+                <span>Cité du Vatican</span>
+                <span class="font-semibold text-roman-900">Michel-Ange & Le Bernin</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 04: LES LIEUX INCONTOURNABLES (INTERACTIVE SELECTOR)            -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="3">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">04 • Exploration & Découverte</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-roman-900">
+            Les Lieux Incontournables
+          </h2>
+        </div>
+
+        <!-- Interactive Place Selector Tabs -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Sélecteur des lieux incontournables de Rome">
+          <button onclick="selectPlace(0)" data-place-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 01</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Le Colisée Impérial</span>
+          </button>
+          <button onclick="selectPlace(1)" data-place-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 02</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">La Fontaine de Trevi</span>
+          </button>
+          <button onclick="selectPlace(2)" data-place-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 03</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Vatican & Saint-Pierre</span>
+          </button>
+          <button onclick="selectPlace(3)" data-place-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Étape 04</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Le Panthéon de Rome</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Display Showcase -->
+        <div id="placeDisplay" class="reveal reveal-delay-2 bg-cream-50 border border-roman-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <div class="lg:col-span-6 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="placeImage"
+              src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=85"
+              alt="Le Colisée de Rome"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute top-4 left-4 bg-roman-950/80 backdrop-blur-md text-gold-400 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-gold-400/30">
+              <span id="placeBadge">Centre Historique • Rome Antique</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-between">
+            <div>
+              <p id="placeSubtitle" class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-1">
+                Amphithéâtre & Symbole de l’Antiquité
+              </p>
+              <h3 id="placeTitle" class="font-serif font-bold text-3xl sm:text-4xl text-roman-900 mb-4">
+                Le Colisée Impérial
+              </h3>
+              <p id="placeDescription" class="text-sm sm:text-base text-roman-900/80 leading-relaxed mb-6">
+                Construit au Ier siècle sous les empereurs Flaviens, le Colisée demeure le plus grand amphithéâtre jamais bâti dans l’Empire romain. Ses arcades monumentales et son arène souterraine racontent les fastes et les drames de la Rome antique.
+              </p>
+
+              <div class="space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-roman-900/60">Points forts à découvrir :</p>
+                <ul id="placeHighlights" class="space-y-2 text-sm text-roman-900">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Structure monumentale en travertin et briques s’élevant sur quatre niveaux.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Hypogée souterrain sophistiqué où patientaient gladiateurs et animaux sauvages.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Proximité immédiate avec l’Arc de Constantin et le Forum Romain.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-roman-900/10 flex items-center justify-between text-xs text-roman-900/65">
+              <span id="placeLocation">📍 Piazza del Colosseo, Rome</span>
+              <span id="placeTip" class="font-medium text-roman-900">Vue spectaculaire illuminée à la tombée de la nuit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 05: CULTURE ET TRADITIONS (INTERACTIVE 4 PILLARS)               -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="4">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">05 • Rayonnement Culturel</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-roman-900">
+            Culture & Traditions Romaines
+          </h2>
+        </div>
+
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Piliers culturels de Rome">
+          <button onclick="selectCulture(0)" data-culture-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Art de Vivre</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">La Dolce Vita</span>
+          </button>
+          <button onclick="selectCulture(1)" data-culture-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Gastronomie</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Pasta & Gelato</span>
+          </button>
+          <button onclick="selectCulture(2)" data-culture-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Beaux-Arts</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Renaissance & Baroque</span>
+          </button>
+          <button onclick="selectCulture(3)" data-culture-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Ambiance</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Piazzas & Fontaines</span>
+          </button>
+        </div>
+
+        <div id="cultureDisplay" class="reveal reveal-delay-2 bg-roman-900 text-cream-100 rounded-3xl overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-400 text-xs font-semibold mb-4">
+                <span id="cultureTag">Art de Vivre à l’Italienne</span>
+              </div>
+              <h3 id="cultureTitle" class="font-serif font-bold text-3xl sm:text-4xl text-cream-50 mb-4">
+                La Dolce Vita & l’Esprit Romain
+              </h3>
+              <p id="cultureDescription" class="text-sm sm:text-base text-cream-200/85 leading-relaxed mb-6">
+                L’art de vivre romain, immortalisé par le cinéma italien, s’exprime dans la convivialité des terrasses ensoleillées, la flânerie le long des fontaines baroques et le plaisir simple de partager un café ou un gelato en bonne compagnie.
+              </p>
+
+              <div id="cultureCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="bg-cream-50/10 border border-cream-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-gold-400">Piazzas & Fontaines</p>
+                  <p class="text-xs text-cream-200/80 mt-1 leading-relaxed">Place Navone, Campo de' Fiori et la fontaine de Trevi au cœur de la vie romaine.</p>
+                </div>
+                <div class="bg-cream-50/10 border border-cream-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-gold-400">Élégance intemporelle</p>
+                  <p class="text-xs text-cream-200/80 mt-1 leading-relaxed">De la Via Condotti aux ruelles pittoresques de Trastevere.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-cream-100/15 flex items-center justify-between text-xs text-cream-200/70">
+              <span id="cultureFooterLeft">☕ Un art de vivre chaleureux et accueillant</span>
+              <span id="cultureFooterRight" class="text-gold-400 font-semibold">Rome • Capitale Culturelle</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="cultureImage"
+              src="https://images.unsplash.com/photo-1514896856501-6fce2e015d69?auto=format&fit=crop&w=1000&q=85"
+              alt="Terrasse animée et ambiance romaine"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-roman-950/75 via-transparent to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 06: LES SAISONS & AMBIANCES (INTERACTIVE 4 SEASONS)             -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="5">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">06 • Climat & Atmosphères</span>
+              <div class="gold-rule w-24"></div>
+            </div>
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-roman-900">
+              Les Saisons & Ambiances
+            </h2>
+          </div>
+          <p class="text-sm text-roman-900/75 max-w-md">
+            Le climat méditerranéen de Rome baigne ses monuments d’une lumière dorée unique à chaque période de l’année.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Sélecteur des saisons de Rome">
+          <button onclick="selectSeason(0)" data-season-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Mars — Mai</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Printemps • Romain</span>
+          </button>
+          <button onclick="selectSeason(1)" data-season-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Juin — Août</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Été • Solaire</span>
+          </button>
+          <button onclick="selectSeason(2)" data-season-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Sept. — Nov.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Automne • Doré</span>
+          </button>
+          <button onclick="selectSeason(3)" data-season-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-roman-900/15 bg-cream-50 hover:bg-cream-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Déc. — Fév.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Hiver • Romantique</span>
+          </button>
+        </div>
+
+        <div id="seasonDisplay" class="reveal reveal-delay-2 bg-cream-50 border border-roman-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <div class="lg:col-span-5 photo-frame min-h-[240px] sm:min-h-[330px]">
+            <img
+              id="seasonImage"
+              src="https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=1000&q=85"
+              alt="Printemps à Rome"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute bottom-4 left-4 right-4 bg-cream-100/95 backdrop-blur-md rounded-2xl p-4 border border-roman-900/10 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-roman-900/60 font-semibold">Température moyenne</p>
+                <p id="seasonTemp" class="font-serif font-bold text-2xl text-roman-900">15°C — 22°C</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-wider text-roman-900/60 font-semibold">Ambiance</p>
+                <p id="seasonMoodBadge" class="text-xs font-bold text-gold-600">Jardins fleuris & terrasses</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span id="seasonEyebrow" class="text-xs font-bold uppercase tracking-widest text-gold-600">Saison 01 • Douceur Romaine</span>
+              <h3 id="seasonTitle" class="font-serif font-bold text-3xl sm:text-4xl text-roman-900 mt-1 mb-4">
+                Printemps : Jardins en Fleurs & Climat Idéal
+              </h3>
+              <p id="seasonDescription" class="text-sm sm:text-base text-roman-900/80 leading-relaxed mb-6">
+                Le printemps est l’une des plus belles périodes pour visiter Rome. Les parcs de la Villa Borghese s’illuminent de verdure, les températures sont parfaites pour marcher dans les rues antiques et profiter des gelati en terrasse.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-cream-200/75 rounded-2xl p-4 border border-roman-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-roman-900 mb-1">Expérience recommandée</p>
+                  <p id="seasonActivity" class="text-sm text-roman-900/80">Promenade à vélo dans les jardins de la Villa Borghese et découverte du Palatin.</p>
+                </div>
+                <div class="bg-cream-200/75 rounded-2xl p-4 border border-roman-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-roman-900 mb-1">Atmosphère visuelle</p>
+                  <p id="seasonPalette" class="text-sm text-roman-900/80">Ciel bleu azur, façades ocres et soleil printanier éclatant.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-roman-900/10 flex items-center justify-between text-xs text-roman-900/65">
+              <span>Climat méditerranéen</span>
+              <span id="seasonIdealFor" class="font-semibold text-roman-900">Idéal pour : Visites & Promenades</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 07: CONCLUSION & DEDICATION TO ZIYAD BLHIANI                    -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-dark text-cream-100" data-slide="6">
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1920&q=80"
+          alt="Rome illuminée"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-roman-950/90 via-roman-900/92 to-roman-950/95"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-6xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <div class="reveal text-center">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-[0.22em] uppercase bg-gold-500/20 text-gold-400 border border-gold-400/30">
+            07 • Conclusion & Synthèse
+          </span>
+        </div>
+
+        <div class="my-auto py-6 text-center max-w-4xl mx-auto">
+          <h2 class="reveal reveal-delay-1 font-serif font-bold text-4xl sm:text-6xl text-cream-50 leading-tight mb-5">
+            « Roma aeterna est… »
+          </h2>
+          <p class="reveal reveal-delay-2 text-base sm:text-xl text-cream-200/85 font-light leading-relaxed max-w-2xl mx-auto mb-8">
+            Capitale de l’histoire, des arts et de la civilisation, Rome continue d’enchanter les voyageurs du monde entier par la splendeur intemporelle de son patrimoine et la chaleur de son âme.
+          </p>
+
+          <div class="reveal reveal-delay-3 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-10">
+            <div class="bg-cream-50/10 backdrop-blur-sm border border-cream-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">01. Antiquité</p>
+              <p class="font-serif font-semibold text-xl text-cream-50">Vestiges Majestueux</p>
+              <p class="text-xs text-cream-200/75 mt-1.5 leading-relaxed">Du Colisée au Panthéon, les témoins de l’Empire romain.</p>
+            </div>
+            <div class="bg-cream-50/10 backdrop-blur-sm border border-cream-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">02. Art & Foi</p>
+              <p class="font-serif font-semibold text-xl text-cream-50">Vatican & Baroque</p>
+              <p class="text-xs text-cream-200/75 mt-1.5 leading-relaxed">Chefs-d’œuvre de la Renaissance et places somptueuses.</p>
+            </div>
+            <div class="bg-cream-50/10 backdrop-blur-sm border border-cream-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">03. Dolce Vita</p>
+              <p class="font-serif font-semibold text-xl text-cream-50">Art de Vivre</p>
+              <p class="text-xs text-cream-200/75 mt-1.5 leading-relaxed">Gastronomie italienne et convivialité au cœur des piazzas.</p>
+            </div>
+          </div>
+
+          <!-- Dedicated Signature Card for ZIYAD BLHIANI -->
+          <div class="reveal reveal-delay-4 inline-block w-full max-w-xl bg-gradient-to-r from-cream-50/10 via-gold-500/20 to-cream-50/10 border border-gold-400/45 rounded-3xl px-8 py-6 shadow-xl">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold mb-1">
+              Merci pour votre attention
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-cream-200/90 mb-1">
+              Présentation réalisée et présentée par
+            </p>
+            <p class="font-serif font-bold text-3xl sm:text-4xl text-cream-50 tracking-wider uppercase">
+              Ziyad Blhiani
+            </p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <button onclick="goToSlide(0)" class="inline-flex items-center gap-2 bg-cream-50/15 hover:bg-cream-50/25 text-cream-100 text-xs font-semibold px-4 py-2 rounded-full border border-cream-100/20 transition-all">
+                <span>↺ Revoir depuis le début</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center text-xs text-cream-200/50">
+          Rome — La Ville Éternelle · Italie • Présentation par Ziyad Blhiani
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM PRESENTATION CONTROLS BAR -->
+  <footer class="fixed bottom-4 left-0 right-0 z-40 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
+    <div class="pointer-events-auto bg-cream-100/90 backdrop-blur-md border border-roman-900/10 rounded-full px-4 py-2 shadow-sm flex items-center gap-2">
+      <span id="slideCounter" class="font-serif font-bold text-base text-roman-900 tracking-wider">01 / 07</span>
+      <span id="slideShortTitle" class="hidden sm:inline text-xs text-roman-900/65 border-l border-roman-900/15 pl-2">Introduction</span>
+    </div>
+
+    <div id="dotsContainer" class="pointer-events-auto flex items-center gap-2 bg-cream-100/90 backdrop-blur-md border border-roman-900/10 rounded-full px-3.5 py-2 shadow-sm" aria-label="Indicateurs de diapositives">
+      <button onclick="goToSlide(0)" aria-label="Diapositive 1" class="dot-btn w-2.5 h-2.5 rounded-full bg-roman-900 transition-all"></button>
+      <button onclick="goToSlide(1)" aria-label="Diapositive 2" class="dot-btn w-2 h-2 rounded-full bg-roman-900/25 hover:bg-roman-900/50 transition-all"></button>
+      <button onclick="goToSlide(2)" aria-label="Diapositive 3" class="dot-btn w-2 h-2 rounded-full bg-roman-900/25 hover:bg-roman-900/50 transition-all"></button>
+      <button onclick="goToSlide(3)" aria-label="Diapositive 4" class="dot-btn w-2 h-2 rounded-full bg-roman-900/25 hover:bg-roman-900/50 transition-all"></button>
+      <button onclick="goToSlide(4)" aria-label="Diapositive 5" class="dot-btn w-2 h-2 rounded-full bg-roman-900/25 hover:bg-roman-900/50 transition-all"></button>
+      <button onclick="goToSlide(5)" aria-label="Diapositive 6" class="dot-btn w-2 h-2 rounded-full bg-roman-900/25 hover:bg-roman-900/50 transition-all"></button>
+      <button onclick="goToSlide(6)" aria-label="Diapositive 7" class="dot-btn w-2 h-2 rounded-full bg-roman-900/25 hover:bg-roman-900/50 transition-all"></button>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="prevBtn" onclick="prevSlide()" aria-label="Diapositive précédente" class="w-10 h-10 rounded-full bg-cream-100/90 hover:bg-cream-200 disabled:opacity-40 disabled:pointer-events-none backdrop-blur-md border border-roman-900/10 text-roman-900 flex items-center justify-center shadow-sm transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      <button id="nextBtn" onclick="nextSlide()" aria-label="Diapositive suivante" class="w-10 h-10 rounded-full bg-roman-900 hover:bg-roman-800 disabled:opacity-40 disabled:pointer-events-none text-cream-50 flex items-center justify-center shadow-md transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PRESENTER NOTES DRAWER -->
+  <aside id="notesDrawer" aria-label="Notes de présentation" class="notes-drawer fixed bottom-0 left-0 right-0 z-50 bg-roman-950/95 backdrop-blur-xl text-cream-100 border-t border-gold-400/30 shadow-2xl px-6 sm:px-12 py-5">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div class="flex-1">
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Notes de présentation • Ziyad Blhiani</span>
+          <span id="notesSlideLabel" class="text-xs text-cream-200/60">— Diapositive 01</span>
+        </div>
+        <p id="notesText" class="text-sm sm:text-base text-cream-100/90 leading-relaxed">
+          Bonjour à toutes et à tous. Aujourd’hui, j’ai le plaisir de vous présenter Rome, la capitale de l’Italie, universellement connue sous le nom de la Ville Éternelle.
+        </p>
+      </div>
+      <button onclick="toggleNotes()" class="self-end sm:self-start shrink-0 px-3.5 py-1.5 rounded-full bg-cream-50/10 hover:bg-cream-50/20 text-xs font-semibold text-cream-100 border border-cream-100/15 transition-all">
+        Fermer ✕
+      </button>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    const slideMetadata = [
+      {
+        title: "Introduction",
+        note: "Bonjour à toutes et à tous. Aujourd’hui, j’ai le plaisir de vous présenter Rome, la capitale de l’Italie, universellement connue sous le nom de la Ville Éternelle."
+      },
+      {
+        title: "Présentation",
+        note: "Bâtie sur sept collines le long du fleuve Tibre dans la région du Latium, Rome incarne près de trois mille ans d'histoire, de la Rome antique à la capitale moderne de l'Italie."
+      },
+      {
+        title: "Patrimoine historique",
+        note: "Le patrimoine de Rome est exceptionnel : le Colisée, le Panthéon avec son oculus, le Forum Romain et la majestueuse basilique Saint-Pierre au Vatican."
+      },
+      {
+        title: "Lieux incontournables",
+        note: "Découvrons quatre lieux emblématiques : le Colisée impérial, la célèbre Fontaine de Trevi, l'État du Vatican et le Panthéon."
+      },
+      {
+        title: "Culture et traditions",
+        note: "La culture romaine s'articule autour de la Dolce Vita, de la gastronomie italienne, des chefs-d'œuvre de la Renaissance et de la vie animée des piazzas."
+      },
+      {
+        title: "Les saisons & Ambiances",
+        note: "Le climat méditerranéen offre un printemps fleuri, un été solaire, un automne doré et un hiver romantique."
+      },
+      {
+        title: "Conclusion",
+        note: "En conclusion, Rome demeure la Ville Éternelle par excellence. Merci pour votre attention !"
+      }
+    ];
+
+    const placesData = [
+      {
+        badge: "Centre Historique • Rome Antique",
+        subtitle: "Amphithéâtre & Symbole de l’Antiquité",
+        title: "Le Colisée Impérial",
+        description: "Construit au Ier siècle sous les empereurs Flaviens, le Colisée demeure le plus grand amphithéâtre jamais bâti dans l’Empire romain. Ses arcades monumentales et son arène souterraine racontent les fastes et les drames de la Rome antique.",
+        image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Structure monumentale en travertin et briques s’élevant sur quatre niveaux.",
+          "Hypogée souterrain sophistiqué où patientaient gladiateurs et animaux sauvages.",
+          "Proximité immédiate avec l’Arc de Constantin et le Forum Romain."
+        ],
+        location: "📍 Piazza del Colosseo, Rome",
+        tip: "Vue spectaculaire illuminée à la tombée de la nuit"
+      },
+      {
+        badge: "Quartier de Trevi • Art Baroque",
+        subtitle: "Fontaine Monumentale & Tradition",
+        title: "La Fontaine de Trevi",
+        description: "Chef-d’œuvre du baroque tardif sculpté dans la pierre contre le palais Poli, la fontaine de Trevi est célèbre dans le monde entier. La tradition veut que l’on y jette une pièce de monnaie pour s’assurer de retourner un jour à Rome.",
+        image: "https://images.unsplash.com/photo-1531572753322-ad063cecc140?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Majestueuse mise en scène de dieux marins menés par Neptune sur son char.",
+          "Tradition séculaire du jet de pièce garantissant le retour dans la Ville Éternelle.",
+          "Ambiance féerique et nocturne au cœur des ruelles romaines."
+        ],
+        location: "📍 Piazza di Trevi, Rome",
+        tip: "À admirer de nuit pour une atmosphère magique"
+      },
+      {
+        badge: "Cité du Vatican • Spiritualité & Art",
+        subtitle: "Basilique Saint-Pierre & Musées",
+        title: "Vatican & Saint-Pierre",
+        description: "Enclave souveraine au cœur de Rome, le Vatican abrite la plus grande basilique de la chrétienté ainsi que des musées renfermant les fresques immortelles de Michel-Ange dans la chapelle Sixtine.",
+        image: "https://images.unsplash.com/photo-1543429776-2782fc8e1acd?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Coupole monumentale de Michel-Ange dominant la place Saint-Pierre.",
+          "Fresques inestimables de la chapelle Sixtine et des chambres de Raphaël.",
+          "Immense place ovale entourée des colonnades du Bernin."
+        ],
+        location: "📍 Cité du Vatican",
+        tip: "Arriver tôt le matin pour admirer la place Saint-Pierre au calme"
+      },
+      {
+        badge: "Piazza della Rotonda • Architecture Antique",
+        subtitle: "Coupole & Oculus Central",
+        title: "Le Panthéon de Rome",
+        description: "Miracle d’ingénierie antique, le Panthéon est le bâtiment romain le mieux conservé au monde. Sa coupole en béton non armé et son oculus ouvert sur le ciel continuent d’émerger comme des sommets de l’architecture universelle.",
+        image: "https://images.unsplash.com/photo-1543854589-46153027b5e4?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Coupole monumentale formant une sphère parfaite de 43 mètres de diamètre.",
+          "Oculus central de 9 mètres laissant pénétrer la lumière naturelle et la pluie.",
+          "Tombeaux de personnalités historiques dont le peintre Raphaël."
+        ],
+        location: "📍 Piazza della Rotonda, Rome",
+        tip: "Expérience unique lors d'une éclaircie ou d'une averse"
+      }
+    ];
+
+    const cultureData = [
+      {
+        tag: "Art de Vivre à l’Italienne",
+        title: "La Dolce Vita & l’Esprit Romain",
+        description: "L’art de vivre romain, immortalisé par le cinéma italien, s’exprime dans la convivialité des terrasses ensoleillées, la flânerie le long des fontaines baroques et le plaisir simple de partager un café ou un gelato en bonne compagnie.",
+        cards: [
+          {
+            title: "Piazzas & Fontaines",
+            text: "Place Navone, Campo de' Fiori et la fontaine de Trevi au cœur de la vie romaine."
+          },
+          {
+            title: "Élégance intemporelle",
+            text: "De la Via Condotti aux ruelles pittoresques de Trastevere."
+          }
+        ],
+        footerLeft: "☕ Un art de vivre chaleureux et accueillant",
+        footerRight: "Rome • Capitale Culturelle",
+        image: "https://images.unsplash.com/photo-1514896856501-6fce2e015d69?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Gastronomie Italienne Authentique",
+        title: "Pasta, Pizza & Gelato Artisanal",
+        description: "La cuisine romaine est célèbre pour ses recettes traditionnelles généreuses : carbonara authentique, cacio e pepe, supplì croustillants et glaces artisanales dégustées face aux monuments de la ville.",
+        cards: [
+          {
+            title: "Spécialités Romaines",
+            text: "Pâtes traditionnelles et produits du terroir du Latium."
+          },
+          {
+            title: "Gelateria Artisanale",
+            text: "Glaces aux parfums naturels à savourer le long des promenades."
+          }
+        ],
+        footerLeft: "🍝 Savoir-faire culinaire mondialement reconnu",
+        footerRight: "Gastronomie Italienne",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Héritage Artistique Universel",
+        title: "Renaissance & Art Baroque",
+        description: "De Michel-Ange au Caravage en passant par Le Bernin et Borromini, Rome a été le foyer des plus grands génies artistiques de l'histoire, transformant chaque église et palais en musée à ciel ouvert.",
+        cards: [
+          {
+            title: "Églises & Palais Baroques",
+            text: "Des chefs-d'œuvre picturaux et architecturaux dans chaque quartier."
+          },
+          {
+            title: "Génie de la Renaissance",
+            text: "Sculptures et peintures immortelles visibles dans les musées et basiliques."
+          }
+        ],
+        footerLeft: "🎨 Capitale mondiale des beaux-arts",
+        footerRight: "Histoire de l'Art",
+        image: "https://images.unsplash.com/photo-1543429776-2782fc8e1acd?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Animation des Quartiers Historiques",
+        title: "Trastevere & Vie Nocturne Romaine",
+        description: "À la tombée de la nuit, le quartier historique de Trastevere s'anime avec ses façades aux teintes chaudes, ses lanternes suspendues et ses trattorias familiales où résonnent les rires et la musique.",
+        cards: [
+          {
+            title: "Le Quartier de Trastevere",
+            text: "Ruelles pavées pittoresques et ambiance bohème authentique."
+          },
+          {
+            title: "Ambiance Nocturne",
+            text: "Promenades le long du Tibre et vues illuminées sur les ponts romains."
+          }
+        ],
+        footerLeft: "🌙 Une ville vibrante de jour comme de nuit",
+        footerRight: "Trastevere • Rome",
+        image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    const seasonsData = [
+      {
+        eyebrow: "Saison 01 • Douceur Romaine",
+        title: "Printemps : Jardins en Fleurs & Climat Idéal",
+        description: "Le printemps est l’une des plus belles périodes pour visiter Rome. Les parcs de la Villa Borghese s’illuminent de verdure, les températures sont parfaites pour marcher dans les rues antiques et profiter des gelati en terrasse.",
+        temp: "15°C — 22°C",
+        moodBadge: "Jardins fleuris & terrasses",
+        activity: "Promenade à vélo dans les jardins de la Villa Borghese et découverte du Palatin.",
+        palette: "Ciel bleu azur, façades ocres et soleil printanier éclatant.",
+        idealFor: "Idéal pour : Visites & Promenades",
+        image: "https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 02 • Soleil Méditerranéen",
+        title: "Été : Soirées Douces sous les Étoiles",
+        description: "L'été romain offre des couchers de soleil flamboyants sur les toits de la ville. Les soirées sont rythmées par les festivals en plein air et la fraîcheur des fontaines éclairées.",
+        temp: "25°C — 32°C",
+        moodBadge: "Couchers de soleil dorés",
+        activity: "Flânerie nocturne sur les ponts du Tibre et dîner en terrasse dans le centre historique.",
+        palette: "Lumière ambrée, ciels étoilés et ambiance nocturne animée.",
+        idealFor: "Idéal pour : Soirées & Festivals",
+        image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 03 • Palette Romantique",
+        title: "Automne : Couleurs Cuivrées & Lumière Douce",
+        description: "En automne, les parcs romains se parent de teintes dorées et cuivrées. La lumière caresse les monuments antiques avec une poésie incomparable, idéale pour les amateurs de photographie.",
+        temp: "16°C — 23°C",
+        moodBadge: "Feuillages dorés & poésie",
+        activity: "Visite culturelle des musées du Vatican et promenade romantique sur l'Aventin.",
+        palette: "Teintes ocres, marrons dorés et lumière tamisée.",
+        idealFor: "Idéal pour : Photographie & Musées",
+        image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 04 • Charme Hivernal",
+        title: "Hiver : Places Illuminées & Cafés Chaleureux",
+        description: "L'hiver à Rome est doux. Les places historiques se parent de décorations de Noël chaleureuses, et les salons de thé traditionnels accueillent les visiteurs pour un chocolat chaud réconfortant.",
+        temp: "8°C — 14°C",
+        moodBadge: "Décorations de Noël & douceur",
+        activity: "Découverte des marchés de Noël de la Piazza Navona et dégustation de douceurs.",
+        palette: "Lumières chaleureuses, ciels clairs et ambiance intime.",
+        idealFor: "Idéal pour : Découvertes paisibles",
+        image: "https://images.unsplash.com/photo-1543854589-46153027b5e4?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const navPills = document.querySelectorAll('.nav-pill');
+    const dotBtns = document.querySelectorAll('.dot-btn');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideShortTitle = document.getElementById('slideShortTitle');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const notesSlideLabel = document.getElementById('notesSlideLabel');
+
+    function updateUI() {
+      slides.forEach((slide, index) => {
+        if (index === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      navPills.forEach((pill, index) => {
+        if (index === currentSlide) {
+          pill.classList.add('bg-roman-900', 'text-cream-50', 'shadow-sm');
+          pill.classList.remove('text-roman-900', 'hover:bg-cream-200');
+        } else {
+          pill.classList.remove('bg-roman-900', 'text-cream-50', 'shadow-sm');
+          pill.classList.add('text-roman-900', 'hover:bg-cream-200');
+        }
+      });
+
+      dotBtns.forEach((dot, index) => {
+        if (index === currentSlide) {
+          dot.classList.add('w-6', 'bg-roman-900');
+          dot.classList.remove('w-2', 'bg-roman-900/25');
+        } else {
+          dot.classList.remove('w-6', 'bg-roman-900');
+          dot.classList.add('w-2', 'bg-roman-900/25');
+        }
+      });
+
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      const formattedCurrent = String(currentSlide + 1).padStart(2, '0');
+      const formattedTotal = String(totalSlides).padStart(2, '0');
+      slideCounter.textContent = `${formattedCurrent} / ${formattedTotal}`;
+      slideShortTitle.textContent = slideMetadata[currentSlide].title;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      notesSlideLabel.textContent = `— Diapositive ${formattedCurrent} (${slideMetadata[currentSlide].title})`;
+      notesText.textContent = slideMetadata[currentSlide].note;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      updateUI();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function selectPlace(index) {
+      const data = placesData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-place-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('placeDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('placeImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('placeBadge').textContent = data.badge;
+        document.getElementById('placeSubtitle').textContent = data.subtitle;
+        document.getElementById('placeTitle').textContent = data.title;
+        document.getElementById('placeDescription').textContent = data.description;
+        document.getElementById('placeLocation').textContent = data.location;
+        document.getElementById('placeTip').textContent = data.tip;
+
+        const listEl = document.getElementById('placeHighlights');
+        listEl.innerHTML = data.highlights
+          .map(
+            (item) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span>${item}</span>
+            </li>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectCulture(index) {
+      const data = cultureData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-culture-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('cultureDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('cultureImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('cultureTag').textContent = data.tag;
+        document.getElementById('cultureTitle').textContent = data.title;
+        document.getElementById('cultureDescription').textContent = data.description;
+        document.getElementById('cultureFooterLeft').textContent = data.footerLeft;
+        document.getElementById('cultureFooterRight').textContent = data.footerRight;
+
+        const cardsEl = document.getElementById('cultureCards');
+        cardsEl.innerHTML = data.cards
+          .map(
+            (c) => `
+            <div class="bg-cream-50/10 border border-cream-100/15 rounded-2xl p-4">
+              <p class="font-serif font-bold text-lg text-gold-400">${c.title}</p>
+              <p class="text-xs text-cream-200/80 mt-1 leading-relaxed">${c.text}</p>
+            </div>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectSeason(index) {
+      const data = seasonsData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-season-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('seasonDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('seasonImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('seasonEyebrow').textContent = data.eyebrow;
+        document.getElementById('seasonTitle').textContent = data.title;
+        document.getElementById('seasonDescription').textContent = data.description;
+        document.getElementById('seasonTemp').textContent = data.temp;
+        document.getElementById('seasonMoodBadge').textContent = data.moodBadge;
+        document.getElementById('seasonActivity').textContent = data.activity;
+        document.getElementById('seasonPalette').textContent = data.palette;
+        document.getElementById('seasonIdealFor').textContent = data.idealFor;
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function toggleNotes() {
+      notesDrawer.classList.toggle('open');
+      const btn = document.getElementById('notesToggleBtn');
+      const isOpen = notesDrawer.classList.contains('open');
+      btn.classList.toggle('ring-2', isOpen);
+      btn.classList.toggle('ring-gold-500', isOpen);
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {}
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape' && notesDrawer.classList.contains('open')) {
+        notesDrawer.classList.remove('open');
+      }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const viewport = document.getElementById('deckViewport');
+
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchend',
+      (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const touchEndY = e.changedTouches[0].screenY;
+        const diffX = touchStartX - touchEndX;
+        const diffY = touchStartY - touchEndY;
+
+        if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+          if (diffX > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    updateUI();
+  </script>
+</body>
+</html>

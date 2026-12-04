@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Jadida — Présentation Interactive | Malak Kalalli</title>
+
+  <!-- Google Fonts: Refined Editorial Serif + Clean Modern Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            atlantic: {
+              950: '#0E202E',
+              900: '#163044',
+              800: '#1F425D',
+              700: '#2A5778',
+              100: '#E6EEF4',
+            },
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF7F2',
+              200: '#EFEAE1',
+              300: '#E2D9C9',
+            },
+            gold: {
+              400: '#D4AF63',
+              500: '#C59B48',
+              600: '#A67E32',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF7F2;
+      --surface-sand: #EFEAE1;
+      --accent-navy: #163044;
+      --accent-gold: #C59B48;
+      --text-ink: #1B242C;
+      --text-muted: #5A6570;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Slide Transition System */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.992);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.65s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(22, 48, 68, 0.25) transparent;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(22, 48, 68, 0.22);
+      border-radius: 999px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Staggered Entrance Animations on Active Slide */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .reveal-delay-1 { transition-delay: 0.1s; }
+    .slide.active .reveal-delay-2 { transition-delay: 0.2s; }
+    .slide.active .reveal-delay-3 { transition-delay: 0.3s; }
+    .slide.active .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Luxury Editorial Frame & Subtle Grain Texture */
+    .editorial-paper {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(197, 155, 72, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(22, 48, 68, 0.06) 0px, transparent 55%);
+    }
+
+    .editorial-dark {
+      background-color: #163044;
+      background-image:
+        radial-gradient(at 80% 20%, rgba(197, 155, 72, 0.16) 0px, transparent 48%),
+        radial-gradient(at 15% 85%, rgba(14, 32, 46, 0.85) 0px, transparent 60%);
+    }
+
+    /* Decorative Architectural Arch / Hairline Border */
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(197, 155, 72, 0.9), rgba(197, 155, 72, 0.15));
+    }
+
+    /* Image Fallback Gradient & Smooth Zoom */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #163044 0%, #2A5778 55%, #C59B48 100%);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    /* Interactive Tab Pill Active State */
+    .selector-pill {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .selector-pill.active {
+      background-color: #163044;
+      color: #FAF7F2;
+      border-color: #163044;
+      box-shadow: 0 10px 24px -8px rgba(22, 48, 68, 0.38);
+    }
+
+    .selector-pill.active .pill-index {
+      color: #D4AF63;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-drawer {
+      transform: translateY(105%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notes-drawer.open {
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Slow Pan */
+    @keyframes slowBreath {
+      0%, 100% { transform: scale(1.02); }
+      50% { transform: scale(1.07); }
+    }
+
+    .hero-zoom {
+      animation: slowBreath 22s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/25 selection:text-atlantic-900">
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-atlantic-900/10">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-atlantic-900 via-gold-500 to-gold-400 transition-all duration-500 ease-out" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- TOP EDITORIAL HEADER / QUICK-JUMP NAVIGATION -->
+  <header id="topChrome" class="fixed top-1 left-0 right-0 z-40 px-4 sm:px-8 py-3 flex items-center justify-between pointer-events-none transition-colors duration-300">
+    <!-- Brand / Presenter Badge -->
+    <div class="pointer-events-auto flex items-center gap-3 bg-ivory-100/90 backdrop-blur-md border border-atlantic-900/10 rounded-full px-3.5 py-1.5 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+      <span class="font-serif font-semibold tracking-wider text-sm text-atlantic-900 uppercase">El Jadida</span>
+      <span class="hidden md:inline text-atlantic-900/25">|</span>
+      <span class="hidden md:inline text-xs font-medium text-atlantic-900/70">Malak Kalalli</span>
+    </div>
+
+    <!-- Quick-Jump Navigation Pills (Desktop & Tablet) -->
+    <nav aria-label="Navigation rapide des diapositives" class="pointer-events-auto hidden lg:flex items-center gap-1 bg-ivory-100/90 backdrop-blur-md border border-atlantic-900/10 rounded-full p-1 shadow-sm">
+      <button onclick="goToSlide(0)" data-nav="0" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-atlantic-900 hover:bg-ivory-200">01. Intro</button>
+      <button onclick="goToSlide(1)" data-nav="1" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-atlantic-900 hover:bg-ivory-200">02. Présentation</button>
+      <button onclick="goToSlide(2)" data-nav="2" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-atlantic-900 hover:bg-ivory-200">03. Patrimoine</button>
+      <button onclick="goToSlide(3)" data-nav="3" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-atlantic-900 hover:bg-ivory-200">04. Incontournables</button>
+      <button onclick="goToSlide(4)" data-nav="4" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-atlantic-900 hover:bg-ivory-200">05. Culture</button>
+      <button onclick="goToSlide(5)" data-nav="5" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-atlantic-900 hover:bg-ivory-200">06. Saisons</button>
+      <button onclick="goToSlide(6)" data-nav="6" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-atlantic-900 hover:bg-ivory-200">07. Conclusion</button>
+    </nav>
+
+    <!-- Right Utilities: Notes & Fullscreen -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="notesToggleBtn" onclick="toggleNotes()" title="Afficher / Masquer les notes de présentation (N)" class="flex items-center gap-1.5 bg-ivory-100/90 hover:bg-ivory-200 backdrop-blur-md border border-atlantic-900/10 text-atlantic-900 rounded-full px-3.5 py-1.5 text-xs font-medium shadow-sm transition-all">
+        <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        <span>Notes</span>
+      </button>
+
+      <button id="fullscreenBtn" onclick="toggleFullscreen()" title="Mode Plein Écran (F)" class="flex items-center justify-center bg-ivory-100/90 hover:bg-ivory-200 backdrop-blur-md border border-atlantic-900/10 text-atlantic-900 rounded-full w-8 h-8 shadow-sm transition-all" aria-label="Plein écran">
+        <svg id="fullscreenIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION DECK VIEWPORT -->
+  <main id="deckViewport" class="deck-viewport">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 01: INTRODUCTION (HERO)                                         -->
+    <!-- ===================================================================== -->
+    <section class="slide active editorial-dark text-ivory-100" data-slide="0">
+      <!-- Full-bleed Hero Background Image -->
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1920&q=85"
+          alt="Remparts historiques et littoral atlantique d'El Jadida"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover object-center hero-zoom opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-atlantic-950/95 via-atlantic-900/80 to-atlantic-900/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-atlantic-950/90 via-transparent to-atlantic-950/40"></div>
+      </div>
+
+      <!-- Content Container -->
+      <div class="relative z-10 min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <!-- Top Editorial Tag -->
+        <div class="reveal flex items-center gap-3">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-gold-500/20 text-gold-400 border border-gold-400/30">
+            Royaume du Maroc • Côte Atlantique
+          </span>
+          <span class="hidden sm:inline-block text-xs tracking-widest uppercase text-ivory-200/70">
+            Patrimoine Mondial de l'UNESCO
+          </span>
+        </div>
+
+        <!-- Center Display Title & Hook -->
+        <div class="my-auto py-8 max-w-3xl">
+          <p class="reveal reveal-delay-1 font-serif italic text-xl sm:text-2xl text-gold-400 mb-2">
+            Ancienne Mazagan, perle de la région Doukkala
+          </p>
+          <h1 class="reveal reveal-delay-2 font-serif font-bold text-6xl sm:text-7xl md:text-8xl tracking-tight text-ivory-50 leading-none mb-5">
+            EL JADIDA
+          </h1>
+          <div class="reveal reveal-delay-2 w-24 h-0.5 bg-gold-500 mb-6 rounded-full"></div>
+          <h2 class="reveal reveal-delay-3 text-lg sm:text-2xl font-light text-ivory-100/95 leading-relaxed mb-5">
+            L’Étoile de l’Atlantique : entre héritage architectural luso-marocain, citadelle fortifiée et douceur océane.
+          </h2>
+          <p class="reveal reveal-delay-3 text-sm sm:text-base text-ivory-200/80 max-w-2xl leading-relaxed mb-8">
+            Plongez au cœur d’une cité maritime fascinante où les remparts du XVI<sup>e</sup> siècle dialoguent avec l’hospitalité marocaine, les plages dorées et une culture vivante tournée vers l’océan.
+          </p>
+
+          <div class="reveal reveal-delay-4 flex flex-wrap items-center gap-4">
+            <button onclick="nextSlide()" class="group inline-flex items-center gap-3 bg-gold-500 hover:bg-gold-400 text-atlantic-950 font-semibold text-sm px-6 py-3.5 rounded-full shadow-lg shadow-atlantic-950/40 transition-all">
+              <span>Commencer la découverte</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <button onclick="toggleNotes()" class="inline-flex items-center gap-2 bg-ivory-50/10 hover:bg-ivory-50/20 text-ivory-100 border border-ivory-100/20 text-sm px-5 py-3.5 rounded-full backdrop-blur-sm transition-all">
+              <span>Ouvrir les notes orales</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Presenter Credit Card -->
+        <div class="reveal reveal-delay-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-ivory-100/15 pt-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Présentation réalisée et présentée par</p>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-ivory-50 tracking-wide">Malak Kalalli</p>
+          </div>
+          <div class="text-xs text-ivory-200/65">
+            Utilisez les flèches <kbd class="px-1.5 py-0.5 rounded bg-ivory-100/10 border border-ivory-100/20 text-ivory-100">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-ivory-100/10 border border-ivory-100/20 text-ivory-100">→</kbd> ou glissez sur mobile pour naviguer
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 02: PRÉSENTATION (GÉOGRAPHIE, HISTOIRE & CHIFFRES CLÉS)         -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="1">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Section Eyebrow & Heading -->
+        <div class="reveal mb-8">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">02 • Identité & Histoire</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-atlantic-900 leading-tight">
+            Présentation d’El Jadida
+          </h2>
+          <p class="text-sm sm:text-base text-atlantic-900/70 max-w-2xl mt-2">
+            Carrefour stratégique sur la côte atlantique marocaine, façonnée par cinq siècles d’échanges entre l’Europe et l’Afrique du Nord.
+          </p>
+        </div>
+
+        <!-- Main Grid: Narrative + Visual & Key Stats -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left Column: Geography & Historical Timeline -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <!-- Geography Card -->
+            <div class="reveal reveal-delay-1 bg-ivory-50 border border-atlantic-900/10 rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-atlantic-900 text-gold-400 flex items-center justify-center font-serif font-bold text-lg">G</div>
+                <h3 class="font-serif font-bold text-2xl text-atlantic-900">Situation Géographique</h3>
+              </div>
+              <p class="text-sm sm:text-base text-atlantic-900/80 leading-relaxed">
+                Située sur le littoral atlantique dans la région de <strong>Casablanca-Settat</strong>, à environ <strong>96 km au sud-ouest de Casablanca</strong>, El Jadida est la capitale historique de la plaine fertile des <strong>Doukkala</strong>. Son ouverture naturelle sur l’océan lui confère un climat tempéré et une vocation maritime ancestrale.
+              </p>
+            </div>
+
+            <!-- History & Significance Card -->
+            <div class="reveal reveal-delay-2 bg-ivory-200/70 border border-atlantic-900/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-gold-500 text-atlantic-950 flex items-center justify-center font-serif font-bold text-lg">H</div>
+                <h3 class="font-serif font-bold text-2xl text-atlantic-900">De Mazagan à « La Nouvelle »</h3>
+              </div>
+              <div class="space-y-3 text-sm sm:text-base text-atlantic-900/80 leading-relaxed">
+                <p>
+                  <strong>1514 — Fondation portugaise :</strong> Les navigateurs portugais édifient une cité fortifiée baptisée <em>Mazagan</em>, conçue selon les principes de l’architecture militaire de la Renaissance.
+                </p>
+                <p>
+                  <strong>1769 — Reconquête et renaissance :</strong> Le Sultan alaouite <strong>Sidi Mohammed Ben Abdellah</strong> libère la ville, la restaure et la renomme <strong>El Jadida</strong> (<em>« La Nouvelle »</em>), symbole de coexistence et d’ouverture.
+                </p>
+              </div>
+            </div>
+
+            <!-- 3 Key Stat Pills -->
+            <div class="reveal reveal-delay-3 grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="bg-atlantic-900 text-ivory-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">1514</p>
+                <p class="text-[11px] sm:text-xs text-ivory-200/80 mt-1 uppercase tracking-wider">Édification de Mazagan</p>
+              </div>
+              <div class="bg-atlantic-900 text-ivory-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">2004</p>
+                <p class="text-[11px] sm:text-xs text-ivory-200/80 mt-1 uppercase tracking-wider">Inscrite à l’UNESCO</p>
+              </div>
+              <div class="bg-atlantic-900 text-ivory-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">96 km</p>
+                <p class="text-[11px] sm:text-xs text-ivory-200/80 mt-1 uppercase tracking-wider">Au sud de Casablanca</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Architectural Visual -->
+          <div class="lg:col-span-5 reveal reveal-delay-2 flex flex-col">
+            <div class="photo-frame rounded-3xl flex-1 min-h-[280px] lg:min-h-full shadow-md border border-atlantic-900/10">
+              <img
+                src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
+                alt="Architecture côtière et murailles historiques du Maroc"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-atlantic-950/85 via-atlantic-950/20 to-transparent flex flex-col justify-end p-6 sm:p-8 text-ivory-50">
+                <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1">Portée Historique</span>
+                <p class="font-serif text-xl sm:text-2xl leading-snug">
+                  « Un témoignage exceptionnel de la rencontre entre les cultures européenne et marocaine du XVI<sup>e</sup> au XVIII<sup>e</sup> siècle. »
+                </p>
+                <p class="text-xs text-ivory-200/75 mt-2">— Comité du Patrimoine Mondial, UNESCO</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 03: PATRIMOINE HISTORIQUE                                       -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="2">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header -->
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">03 • Joyaux Architecturaux</span>
+              <div class="gold-rule w-24"></div>
+            </div>
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-atlantic-900">
+              Patrimoine Historique
+            </h2>
+          </div>
+          <p class="text-sm text-atlantic-900/75 max-w-md">
+            Classée au patrimoine mondial de l’UNESCO, l’ancienne cité fortifiée de Mazagan conserve des monuments uniques en Afrique du Nord.
+          </p>
+        </div>
+
+        <!-- 4 Architectural Landmark Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: La Cité Portugaise -->
+          <article class="reveal reveal-delay-1 group bg-ivory-50 border border-atlantic-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row">
+            <div class="photo-frame sm:w-2/5 h-48 sm:h-auto shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80"
+                alt="La Cité Portugaise fortifiée"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-6 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Urbanisme Renaissance</span>
+                <h3 class="font-serif font-bold text-2xl text-atlantic-900 mt-1 mb-2">La Cité Portugaise</h3>
+                <p class="text-sm text-atlantic-900/75 leading-relaxed">
+                  Conçue en forme d’étoile selon les règles de l’architecture militaire italienne, cette enceinte abrite ruelles pavées, anciennes demeures, églises, synagogues et mosquées.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-atlantic-900/10 flex items-center justify-between text-xs text-atlantic-900/60">
+                <span>Quartier historique</span>
+                <span class="font-semibold text-atlantic-900">XVI<sup>e</sup> siècle</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: La Citerne Portugaise -->
+          <article class="reveal reveal-delay-2 group bg-ivory-50 border border-atlantic-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row">
+            <div class="photo-frame sm:w-2/5 h-48 sm:h-auto shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80"
+                alt="Voûtes et reflets de la Citerne Portugaise"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-6 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Chef-d’œuvre souterrain</span>
+                <h3 class="font-serif font-bold text-2xl text-atlantic-900 mt-1 mb-2">La Citerne Portugaise</h3>
+                <p class="text-sm text-atlantic-900/75 leading-relaxed">
+                  Salle hypostyle souterraine soutenue par 25 colonnes et piliers gothiques-manuélins. Le mince film d’eau au sol crée un miroir magique sous un oculus central.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-atlantic-900/10 flex items-center justify-between text-xs text-atlantic-900/60">
+                <span>Décor d’Orson Welles (Othello)</span>
+                <span class="font-semibold text-atlantic-900">1 156 m²</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Les Remparts & Bastions -->
+          <article class="reveal reveal-delay-3 group bg-ivory-50 border border-atlantic-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row">
+            <div class="photo-frame sm:w-2/5 h-48 sm:h-auto shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                alt="Bastions et canons face à l'océan Atlantique"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-6 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Défense Maritime</span>
+                <h3 class="font-serif font-bold text-2xl text-atlantic-900 mt-1 mb-2">Remparts & Bastions</h3>
+                <p class="text-sm text-atlantic-900/75 leading-relaxed">
+                  Dominés par le <strong>Bastion de l’Ange</strong> et le <strong>Bastion Saint-Sébastien</strong>, les épais remparts de pierre ocre portent encore leurs anciens canons tournés vers l’Atlantique.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-atlantic-900/10 flex items-center justify-between text-xs text-atlantic-900/60">
+                <span>4 bastions d’angle</span>
+                <span class="font-semibold text-atlantic-900">Vue à 360°</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: L'Église de l'Assomption & Phare de Sidi Bouafi -->
+          <article class="reveal reveal-delay-4 group bg-ivory-50 border border-atlantic-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row">
+            <div class="photo-frame sm:w-2/5 h-48 sm:h-auto shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1505832018823-50331d70d237?auto=format&fit=crop&w=900&q=80"
+                alt="Phare côtier et patrimoine religieux d'El Jadida"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-6 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Repères Emblématiques</span>
+                <h3 class="font-serif font-bold text-2xl text-atlantic-900 mt-1 mb-2">Phare de Sidi Bouafi & Église</h3>
+                <p class="text-sm text-atlantic-900/75 leading-relaxed">
+                  L’<strong>Église de l’Assomption</strong> témoigne du passé manuélin de la cité, tandis que le <strong>Phare de Sidi Bouafi</strong> (1916), haut de 46 mètres, veille sur les navigateurs.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-atlantic-900/10 flex items-center justify-between text-xs text-atlantic-900/60">
+                <span>Patrimoine spirituel & maritime</span>
+                <span class="font-semibold text-atlantic-900">Repères phares</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 04: LES LIEUX INCONTOURNABLES (INTERACTIVE SELECTOR)            -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="3">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header -->
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">04 • Exploration & Découverte</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-atlantic-900">
+            Les Lieux Incontournables
+          </h2>
+        </div>
+
+        <!-- Interactive Place Selector Tabs -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Sélecteur des lieux incontournables">
+          <button onclick="selectPlace(0)" data-place-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Lieu 01</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">La Citerne Portugaise</span>
+          </button>
+          <button onclick="selectPlace(1)" data-place-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Lieu 02</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Les Remparts de Mazagan</span>
+          </button>
+          <button onclick="selectPlace(2)" data-place-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Lieu 03</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Plage de Sidi Bouzid</span>
+          </button>
+          <button onclick="selectPlace(3)" data-place-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Lieu 04</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">La Lagune de Oualidia</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Display Showcase -->
+        <div id="placeDisplay" class="reveal reveal-delay-2 bg-ivory-50 border border-atlantic-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <!-- Image Column -->
+          <div class="lg:col-span-6 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="placeImage"
+              src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1200&q=85"
+              alt="La Citerne Portugaise d'El Jadida"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute top-4 left-4 bg-atlantic-950/80 backdrop-blur-md text-gold-400 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-gold-400/30">
+              <span id="placeBadge">Monument Classé UNESCO</span>
+            </div>
+          </div>
+
+          <!-- Narrative & Highlights Column -->
+          <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <p id="placeSubtitle" class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-1">
+                Cœur de la Cité Portugaise
+              </p>
+              <h3 id="placeTitle" class="font-serif font-bold text-3xl sm:text-4xl text-atlantic-900 mb-4">
+                La Citerne Portugaise
+              </h3>
+              <p id="placeDescription" class="text-sm sm:text-base text-atlantic-900/80 leading-relaxed mb-6">
+                Ancienne salle d’armes reconvertie en réserve d’eau au XVI<sup>e</sup> siècle, la Citerne Portugaise fascine par son atmosphère mystique. La lumière du jour pénètre par une ouverture circulaire au plafond et se reflète dans l’eau calme, créant une symétrie architecturale saisissante.
+              </p>
+
+              <!-- 3 Key Highlights -->
+              <div class="space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-atlantic-900/60">Points forts à retenir :</p>
+                <ul id="placeHighlights" class="space-y-2 text-sm text-atlantic-900">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Jeu de miroirs unique entre les 25 colonnes gothiques et le bassin d’eau.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Lieu de tournage mythique du film <em>Othello</em> d’Orson Welles (Palme d’Or 1952).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Acoustique et fraîcheur remarquables tout au long de l’année.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-atlantic-900/10 flex items-center justify-between text-xs text-atlantic-900/65">
+              <span id="placeLocation">📍 Centre historique, El Jadida</span>
+              <span id="placeTip" class="font-medium text-atlantic-900">Idéal le matin pour la lumière zénithale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 05: CULTURE ET TRADITIONS (INTERACTIVE PILLARS)                 -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="4">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header -->
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">05 • Âme des Doukkala</span>
+            <div class="gold-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-atlantic-900">
+            Culture et Traditions
+          </h2>
+        </div>
+
+        <!-- 4 Cultural Pillar Selector Buttons -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Piliers culturels d'El Jadida">
+          <button onclick="selectCulture(0)" data-culture-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Traditions</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Moussem & Tbourida</span>
+          </button>
+          <button onclick="selectCulture(1)" data-culture-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Savoir-Faire</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Artisanat & Arts</span>
+          </button>
+          <button onclick="selectCulture(2)" data-culture-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Saveurs</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Gastronomie Marine</span>
+          </button>
+          <button onclick="selectCulture(3)" data-culture-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Art de Vivre</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Festivals & Hospitalité</span>
+          </button>
+        </div>
+
+        <!-- Culture Content Card -->
+        <div id="cultureDisplay" class="reveal reveal-delay-2 bg-atlantic-900 text-ivory-100 rounded-3xl overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <!-- Left Editorial Content -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-400 text-xs font-semibold mb-4">
+                <span id="cultureTag">Patrimoine Immatériel</span>
+              </div>
+              <h3 id="cultureTitle" class="font-serif font-bold text-3xl sm:text-4xl text-ivory-50 mb-4">
+                Le Moussem de Moulay Abdellah Amghar
+              </h3>
+              <p id="cultureDescription" class="text-sm sm:text-base text-ivory-200/85 leading-relaxed mb-6">
+                À quelques kilomètres au sud d’El Jadida se tient chaque été l’un des plus grands rassemblements culturels et spirituels du Maroc. Des milliers de cavaliers venus de tout le Royaume font vibrer la terre lors des fantasias (Tbourida), accompagnés de démonstrations ancestrales de fauconnerie des tribus Doukkala.
+              </p>
+
+              <!-- Cultural Highlights Grid -->
+              <div id="cultureCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="bg-ivory-50/10 border border-ivory-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-gold-400">La Tbourida (Fantasia)</p>
+                  <p class="text-xs text-ivory-200/80 mt-1 leading-relaxed">Charges équestres synchronisées et salves de baroud célébrant l’art équestre marocain.</p>
+                </div>
+                <div class="bg-ivory-50/10 border border-ivory-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-gold-400">Fauconnerie des Doukkala</p>
+                  <p class="text-xs text-ivory-200/80 mt-1 leading-relaxed">Art séculaire de dressage transmis de génération en génération par les tribus locales.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-ivory-100/15 flex items-center justify-between text-xs text-ivory-200/70">
+              <span id="cultureFooterLeft">✨ Inscrit au patrimoine culturel immatériel (UNESCO)</span>
+              <span id="cultureFooterRight" class="text-gold-400 font-semibold">Région Doukkala-Abda</span>
+            </div>
+          </div>
+
+          <!-- Right Visual Frame -->
+          <div class="lg:col-span-5 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="cultureImage"
+              src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=85"
+              alt="Traditions équestres et patrimoine culturel marocain"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-atlantic-950/75 via-transparent to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 06: LES SAISONS / CLIMAT & AMBIANCE                             -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="5">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header -->
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">06 • Climat & Atmosphères</span>
+              <div class="gold-rule w-24"></div>
+            </div>
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-atlantic-900">
+              Les Saisons & Ambiances
+            </h2>
+          </div>
+          <p class="text-sm text-atlantic-900/75 max-w-md">
+            Tempérée par les alizés de l’Atlantique, El Jadida offre quatre visages singuliers tout au long de l’année.
+          </p>
+        </div>
+
+        <!-- 4 Seasonal Mood Selector Buttons -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Sélecteur des saisons d'El Jadida">
+          <button onclick="selectSeason(0)" data-season-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Mars — Mai</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Printemps • Douceur</span>
+          </button>
+          <button onclick="selectSeason(1)" data-season-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Juin — Août</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Été • Balnéaire</span>
+          </button>
+          <button onclick="selectSeason(2)" data-season-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Sept. — Nov.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Automne • Lumière d’Or</span>
+          </button>
+          <button onclick="selectSeason(3)" data-season-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-atlantic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-gold-600">Déc. — Fév.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Hiver • Quiétude</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Seasonal Showcase -->
+        <div id="seasonDisplay" class="reveal reveal-delay-2 bg-ivory-50 border border-atlantic-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <!-- Photo Side -->
+          <div class="lg:col-span-5 photo-frame min-h-[240px] sm:min-h-[330px]">
+            <img
+              id="seasonImage"
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+              alt="Printemps lumineux sur la côte d'El Jadida"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute bottom-4 left-4 right-4 bg-ivory-100/95 backdrop-blur-md rounded-2xl p-4 border border-atlantic-900/10 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-atlantic-900/60 font-semibold">Température moyenne</p>
+                <p id="seasonTemp" class="font-serif font-bold text-2xl text-atlantic-900">19°C — 23°C</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-wider text-atlantic-900/60 font-semibold">Ambiance</p>
+                <p id="seasonMoodBadge" class="text-xs font-bold text-gold-600">Brise fleurie & clarté</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative & Activities Side -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span id="seasonEyebrow" class="text-xs font-bold uppercase tracking-widest text-gold-600">Saison 01 • Renouveau Atlantique</span>
+              <h3 id="seasonTitle" class="font-serif font-bold text-3xl sm:text-4xl text-atlantic-900 mt-1 mb-4">
+                Printemps : Douceur & Lumière Cristalline
+              </h3>
+              <p id="seasonDescription" class="text-sm sm:text-base text-atlantic-900/80 leading-relaxed mb-6">
+                Au printemps, la plaine des Doukkala verdoie et la brise océanique apporte une fraîcheur idéale. C’est la saison privilégiée pour flâner sur les remparts de Mazagan, explorer la Citerne Portugaise sans affluence et profiter des terrasses face à l’océan.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-ivory-200/75 rounded-2xl p-4 border border-atlantic-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-atlantic-900 mb-1">Expérience recommandée</p>
+                  <p id="seasonActivity" class="text-sm text-atlantic-900/80">Promenade architecturale dans la Cité Portugaise et dégustation de thé à la menthe sur les bastions.</p>
+                </div>
+                <div class="bg-ivory-200/75 rounded-2xl p-4 border border-atlantic-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-atlantic-900 mb-1">Atmosphère visuelle</p>
+                  <p id="seasonPalette" class="text-sm text-atlantic-900/80">Pierre ocre baignée de soleil doux, ciel azur limpide et océan turquoise calme.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-atlantic-900/10 flex items-center justify-between text-xs text-atlantic-900/65">
+              <span>Climat océanique tempéré</span>
+              <span id="seasonIdealFor" class="font-semibold text-atlantic-900">Idéal pour : Culture & Photographie</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 07: CONCLUSION & DÉDICACE À MALAK KALALLI                       -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-dark text-ivory-100" data-slide="6">
+      <!-- Subtle Background Texture -->
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80"
+          alt="Horizon atlantique au coucher du soleil"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-atlantic-950/90 via-atlantic-900/92 to-atlantic-950/95"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-6xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <!-- Top Eyebrow -->
+        <div class="reveal text-center">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-[0.22em] uppercase bg-gold-500/20 text-gold-400 border border-gold-400/30">
+            07 • Synthèse & Conclusion
+          </span>
+        </div>
+
+        <!-- Center Closing Statement & Takeaways -->
+        <div class="my-auto py-6 text-center max-w-4xl mx-auto">
+          <h2 class="reveal reveal-delay-1 font-serif font-bold text-4xl sm:text-6xl text-ivory-50 leading-tight mb-5">
+            El Jadida, un pont vivant entre les siècles et l’océan
+          </h2>
+          <p class="reveal reveal-delay-2 text-base sm:text-lg text-ivory-200/85 leading-relaxed max-w-2xl mx-auto mb-8">
+            Plus qu’une cité historique, El Jadida incarne l’harmonie rare entre mémoire monumentale, vitalité culturelle des Doukkala et ouverture sur l’Atlantique. Une destination intemporelle qui continue d’inspirer voyageurs, artistes et historiens.
+          </p>
+
+          <!-- 3 Pillar Summary Cards -->
+          <div class="reveal reveal-delay-3 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-10">
+            <div class="bg-ivory-50/10 backdrop-blur-sm border border-ivory-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">01. Histoire</p>
+              <p class="font-serif font-semibold text-xl text-ivory-50">Un héritage UNESCO</p>
+              <p class="text-xs text-ivory-200/75 mt-1.5 leading-relaxed">La Cité Portugaise et sa Citerne témoignent d’un dialogue architectural unique au monde.</p>
+            </div>
+            <div class="bg-ivory-50/10 backdrop-blur-sm border border-ivory-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">02. Nature</p>
+              <p class="font-serif font-semibold text-xl text-ivory-50">L’appel de l’Atlantique</p>
+              <p class="text-xs text-ivory-200/75 mt-1.5 leading-relaxed">De Sidi Bouzid à la lagune de Oualidia, un littoral préservé d’une beauté saisissante.</p>
+            </div>
+            <div class="bg-ivory-50/10 backdrop-blur-sm border border-ivory-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">03. Culture</p>
+              <p class="font-serif font-semibold text-xl text-ivory-50">Fierté des Doukkala</p>
+              <p class="text-xs text-ivory-200/75 mt-1.5 leading-relaxed">Tbourida, artisanat, gastronomie marine et hospitalité chaleureuse à chaque saison.</p>
+            </div>
+          </div>
+
+          <!-- Dedicated Signature / Attribution Card for Malak Kalalli -->
+          <div class="reveal reveal-delay-4 inline-block w-full max-w-xl bg-gradient-to-r from-ivory-50/10 via-gold-500/15 to-ivory-50/10 border border-gold-400/40 rounded-3xl px-8 py-6 shadow-xl">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold mb-1">
+              Merci pour votre attention
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-ivory-200/90 mb-2">
+              Présentation réalisée, conçue et présentée par
+            </p>
+            <p class="font-serif font-bold text-3xl sm:text-4xl text-ivory-50 tracking-wide">
+              Malak Kalalli
+            </p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <button onclick="goToSlide(0)" class="inline-flex items-center gap-2 bg-ivory-50/15 hover:bg-ivory-50/25 text-ivory-100 text-xs font-semibold px-4 py-2 rounded-full border border-ivory-100/20 transition-all">
+                <span>↺ Revoir depuis le début</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Spacer -->
+        <div class="text-center text-xs text-ivory-200/50">
+          El Jadida • Royaume du Maroc
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM PRESENTATION CONTROLS BAR (SLIDE COUNTER, DOTS, PREV/NEXT ARROWS) -->
+  <footer class="fixed bottom-4 left-0 right-0 z-40 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
+    <!-- Slide Counter -->
+    <div class="pointer-events-auto bg-ivory-100/90 backdrop-blur-md border border-atlantic-900/10 rounded-full px-4 py-2 shadow-sm flex items-center gap-2">
+      <span id="slideCounter" class="font-serif font-bold text-base text-atlantic-900 tracking-wider">01 / 07</span>
+      <span id="slideShortTitle" class="hidden sm:inline text-xs text-atlantic-900/65 border-l border-atlantic-900/15 pl-2">Introduction</span>
+    </div>
+
+    <!-- Pagination Dots -->
+    <div id="dotsContainer" class="pointer-events-auto flex items-center gap-2 bg-ivory-100/90 backdrop-blur-md border border-atlantic-900/10 rounded-full px-3.5 py-2 shadow-sm" aria-label="Indicateurs de diapositives">
+      <button onclick="goToSlide(0)" aria-label="Diapositive 1" class="dot-btn w-2.5 h-2.5 rounded-full bg-atlantic-900 transition-all"></button>
+      <button onclick="goToSlide(1)" aria-label="Diapositive 2" class="dot-btn w-2 h-2 rounded-full bg-atlantic-900/25 hover:bg-atlantic-900/50 transition-all"></button>
+      <button onclick="goToSlide(2)" aria-label="Diapositive 3" class="dot-btn w-2 h-2 rounded-full bg-atlantic-900/25 hover:bg-atlantic-900/50 transition-all"></button>
+      <button onclick="goToSlide(3)" aria-label="Diapositive 4" class="dot-btn w-2 h-2 rounded-full bg-atlantic-900/25 hover:bg-atlantic-900/50 transition-all"></button>
+      <button onclick="goToSlide(4)" aria-label="Diapositive 5" class="dot-btn w-2 h-2 rounded-full bg-atlantic-900/25 hover:bg-atlantic-900/50 transition-all"></button>
+      <button onclick="goToSlide(5)" aria-label="Diapositive 6" class="dot-btn w-2 h-2 rounded-full bg-atlantic-900/25 hover:bg-atlantic-900/50 transition-all"></button>
+      <button onclick="goToSlide(6)" aria-label="Diapositive 7" class="dot-btn w-2 h-2 rounded-full bg-atlantic-900/25 hover:bg-atlantic-900/50 transition-all"></button>
+    </div>
+
+    <!-- Prev / Next Arrow Buttons -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="prevBtn" onclick="prevSlide()" aria-label="Diapositive précédente" class="w-10 h-10 rounded-full bg-ivory-100/90 hover:bg-ivory-200 disabled:opacity-40 disabled:pointer-events-none backdrop-blur-md border border-atlantic-900/10 text-atlantic-900 flex items-center justify-center shadow-sm transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      <button id="nextBtn" onclick="nextSlide()" aria-label="Diapositive suivante" class="w-10 h-10 rounded-full bg-atlantic-900 hover:bg-atlantic-800 disabled:opacity-40 disabled:pointer-events-none text-ivory-50 flex items-center justify-center shadow-md transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PRESENTER NOTES DRAWER (TOGGLEABLE) -->
+  <aside id="notesDrawer" aria-label="Notes de l'oratrice" class="notes-drawer fixed bottom-0 left-0 right-0 z-50 bg-atlantic-950/95 backdrop-blur-xl text-ivory-100 border-t border-gold-400/30 shadow-2xl px-6 sm:px-12 py-5">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div class="flex-1">
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Notes de présentation • Malak Kalalli</span>
+          <span id="notesSlideLabel" class="text-xs text-ivory-200/60">— Diapositive 01</span>
+        </div>
+        <p id="notesText" class="text-sm sm:text-base text-ivory-100/90 leading-relaxed">
+          Bonjour à toutes et à tous. Aujourd’hui, j’ai le plaisir de vous présenter El Jadida, une ville emblématique de la côte atlantique marocaine, connue autrefois sous le nom de Mazagan et inscrite au patrimoine mondial de l’UNESCO.
+        </p>
+      </div>
+      <button onclick="toggleNotes()" class="self-end sm:self-start shrink-0 px-3.5 py-1.5 rounded-full bg-ivory-50/10 hover:bg-ivory-50/20 text-xs font-semibold text-ivory-100 border border-ivory-100/15 transition-all">
+        Fermer ✕
+      </button>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT: PRESENTATION ENGINE, INTERACTIVE TABS, KEYBOARD & TOUCH SWIPE -->
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (SLIDE METADATA, NOTES, PLACES, CULTURE, SEASONS)
+    // =========================================================================
+    const slideMetadata = [
+      {
+        title: "Introduction",
+        note: "Bonjour à toutes et à tous. Aujourd’hui, j’ai le plaisir de vous présenter El Jadida, une cité emblématique de la côte atlantique marocaine, connue autrefois sous le nom de Mazagan et inscrite au patrimoine mondial de l’UNESCO."
+      },
+      {
+        title: "Présentation",
+        note: "Située à 96 km au sud-ouest de Casablanca dans la région des Doukkala, El Jadida possède une histoire singulière : fondée par les Portugais en 1514 sous le nom de Mazagan, elle fut reconquise en 1769 par le Sultan Sidi Mohammed Ben Abdellah qui la baptisa El Jadida, « La Nouvelle »."
+      },
+      {
+        title: "Patrimoine historique",
+        note: "Le cœur historique de la ville est la Cité Portugaise, classée à l’UNESCO en 2004. On y découvre des fortifications en étoile, la célèbre Citerne Portugaise aux reflets hypnotiques, ainsi que des bastions tournés vers l’océan."
+      },
+      {
+        title: "Les lieux incontournables",
+        note: "Voici quatre lieux emblématiques à explorer à El Jadida et ses environs : cliquez sur chaque onglet pour découvrir la Citerne Portugaise, les Remparts de Mazagan, la plage de Sidi Bouzid et la lagune préservée de Oualidia."
+      },
+      {
+        title: "Culture et traditions",
+        note: "El Jadida est le cœur battant de la culture Doukkala. Entre le Moussem de Moulay Abdellah Amghar et ses célèbres fantasias (Tbourida), son artisanat raffiné et sa gastronomie maritime, la ville cultive un art de vivre chaleureux."
+      },
+      {
+        title: "Saisons & Ambiances",
+        note: "Grâce aux alizés atlantiques, El Jadida bénéficie d’un climat doux toute l’année. Chaque saison offre une atmosphère unique : de la clarté fleurie du printemps à l’effervescence balnéaire de l’été."
+      },
+      {
+        title: "Conclusion",
+        note: "En conclusion, El Jadida est un véritable pont entre l’histoire et la modernité, entre la pierre des remparts et l’horizon de l’Atlantique. Merci beaucoup pour votre attention."
+      }
+    ];
+
+    const placesData = [
+      {
+        badge: "Monument Classé UNESCO",
+        subtitle: "Cœur de la Cité Portugaise",
+        title: "La Citerne Portugaise",
+        description: "Ancienne salle d’armes reconvertie en réserve d’eau au XVIe siècle, la Citerne Portugaise fascine par son atmosphère mystique. La lumière du jour pénètre par une ouverture circulaire au plafond et se reflète dans l’eau calme, créant une symétrie architecturale saisissante.",
+        image: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Jeu de miroirs unique entre les 25 colonnes gothiques et le bassin d’eau.",
+          "Lieu de tournage mythique du film Othello d’Orson Welles (Palme d’Or 1952).",
+          "Acoustique et fraîcheur remarquables tout au long de l’année."
+        ],
+        location: "📍 Centre historique, El Jadida",
+        tip: "Idéal le matin pour la lumière zénithale"
+      },
+      {
+        badge: "Architecture Militaire",
+        subtitle: "Promenade Panoramique",
+        title: "Les Remparts de Mazagan",
+        description: "Édifiés en pierre taillée ocre, les remparts ceinturent la vieille ville et offrent un chemin de ronde spectaculaire surplombant l’océan Atlantique, le port de pêche et les toits de la médina.",
+        image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Vue imprenable depuis le Bastion de l’Ange et le Bastion Saint-Sébastien.",
+          "Anciens canons en bronze d’époque encore alignés face aux vagues.",
+          "Lieu privilégié pour admirer le coucher du soleil sur l’Atlantique."
+        ],
+        location: "📍 Enceinte de la Cité Portugaise",
+        tip: "Splendide en fin d’après-midi"
+      },
+      {
+        badge: "Littoral & Détente",
+        subtitle: "Station Balnéaire Prisée",
+        title: "La Plage de Sidi Bouzid",
+        description: "À quelques minutes au sud du centre-ville, Sidi Bouzid séduit par son sable fin doré, ses eaux limpides et son ambiance conviviale. C’est le rendez-vous favori des familles, des promeneurs et des amateurs de sports nautiques.",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Vaste baie protégée idéale pour la baignade et le surf.",
+          "Corniche animée bordée de cafés panoramiques et restaurants de poisson.",
+          "Panorama remarquable sur le phare de Sidi Bouafi au loin."
+        ],
+        location: "📍 5 km au sud d’El Jadida",
+        tip: "Parfait pour une promenade iodée"
+      },
+      {
+        badge: "Écotourisme & Nature",
+        subtitle: "La Perle Bleue",
+        title: "La Lagune de Oualidia",
+        description: "Située sur la route côtière entre El Jadida et Safi, la lagune de Oualidia est un sanctuaire naturel protégé des houles océaniques par un cordon rocheux, célèbre pour ses parcs à huîtres et sa biodiversité.",
+        image: "https://images.unsplash.com/photo-1505832018823-50331d70d237?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Capitale marocaine de l’ostréiculture avec dégustation d’huîtres fraîches.",
+          "Escale majeure pour les flamants roses et oiseaux migrateurs.",
+          "Balades en barque traditionnelle dans des eaux turquoise paisibles."
+        ],
+        location: "📍 Côte Atlantique, province de Sidi Bennour",
+        tip: "Escapade incontournable à la journée"
+      }
+    ];
+
+    const cultureData = [
+      {
+        tag: "Patrimoine Immatériel",
+        title: "Le Moussem de Moulay Abdellah Amghar",
+        description: "À quelques kilomètres au sud d’El Jadida se tient chaque été l’un des plus grands rassemblements culturels et spirituels du Maroc. Des milliers de cavaliers venus de tout le Royaume font vibrer la terre lors des fantasias (Tbourida), accompagnés de démonstrations ancestrales de fauconnerie des tribus Doukkala.",
+        cards: [
+          {
+            title: "La Tbourida (Fantasia)",
+            text: "Charges équestres synchronisées et salves de baroud célébrant l’art équestre marocain."
+          },
+          {
+            title: "Fauconnerie des Doukkala",
+            text: "Art séculaire de dressage transmis de génération en génération par les tribus locales."
+          }
+        ],
+        footerLeft: "✨ Inscrit au patrimoine culturel immatériel (UNESCO)",
+        footerRight: "Région Doukkala-Abda",
+        image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Création & Savoir-Faire",
+        title: "Artisanat & Architecture Luso-Marocaine",
+        description: "El Jadida cultive un artisanat riche où la pierre sculptée côtoie la céramique émaillée, la ferronnerie d’art et le tissage traditionnel des tapis des Doukkala aux motifs géométriques chaleureux.",
+        cards: [
+          {
+            title: "Zellige & Pierre Taillée",
+            text: "Alliance harmonieuse entre les voûtes manuélines et la finesse du décor géométrique marocain."
+          },
+          {
+            title: "Tissage & Poterie Locale",
+            text: "Tapis tissés à la main en laine naturelle et poteries utilitaires façonnés dans les ateliers régionaux."
+          }
+        ],
+        footerLeft: "🎨 Galeries et ateliers au cœur de la Cité Portugaise",
+        footerRight: "Transmission artisanale",
+        image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Trésors de l’Océan",
+        title: "Gastronomie Maritime & Terroir",
+        description: "Baignée par l’Atlantique et adossée aux plaines agricoles des Doukkala, El Jadida offre une cuisine généreuse : poissons fraîchement débarqués au port, tajines parfumés et produits de la mer.",
+        cards: [
+          {
+            title: "Poissons & Fruits de Mer",
+            text: "Sardines grillées, dorades royales, calamars et araignées de mer préparés à la minute près du port."
+          },
+          {
+            title: "Tajines & Huîtres de Oualidia",
+            text: "Tajines de poisson à la chermoula citronnée et plateaux d’huîtres iodées de la lagune voisine."
+          }
+        ],
+        footerLeft: "🍽️ Des produits frais issus de la pêche artisanale locale",
+        footerRight: "Saveurs Atlantiques",
+        image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Convivialité & Partage",
+        title: "Art de Vivre & Grands Rendez-vous",
+        description: "Rythmée par la brise marine, la vie quotidienne à El Jadida privilégie la promenade sur la corniche, les rencontres culturelles et de grands événements internationaux comme le Salon du Cheval.",
+        cards: [
+          {
+            title: "Le Salon du Cheval",
+            text: "Événement international majeur célébrant la culture équestre marocaine au Parc d’Exposition Mohammed VI."
+          },
+          {
+            title: "Hospitalité Côtière",
+            text: "Douceur de vivre, accueil chaleureux et soirées animées autour des cafés historiques."
+          }
+        ],
+        footerLeft: "🎶 Festivals musicaux et rencontres artistiques toute l’année",
+        footerRight: "Esprit d’ouverture",
+        image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    const seasonsData = [
+      {
+        eyebrow: "Saison 01 • Renouveau Atlantique",
+        title: "Printemps : Douceur & Lumière Cristalline",
+        description: "Au printemps, la plaine des Doukkala verdoie et la brise océanique apporte une fraîcheur idéale. C’est la saison privilégiée pour flâner sur les remparts de Mazagan, explorer la Citerne Portugaise sans affluence et profiter des terrasses face à l’océan.",
+        temp: "19°C — 23°C",
+        moodBadge: "Brise fleurie & clarté",
+        activity: "Promenade architecturale dans la Cité Portugaise et dégustation de thé à la menthe sur les bastions.",
+        palette: "Pierre ocre baignée de soleil doux, ciel azur limpide et océan turquoise calme.",
+        idealFor: "Idéal pour : Culture & Photographie",
+        image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 02 • Effervescence Estivale",
+        title: "Été : Plages Dorées & Grands Festivals",
+        description: "En été, El Jadida devient la destination balnéaire favorite des familles marocaines et des voyageurs. Tandis que l’intérieur des terres connaît de fortes chaleurs, les alizés tempèrent agréablement la côte de Sidi Bouzid à Haouzia.",
+        temp: "24°C — 28°C",
+        moodBadge: "Soleil & animation côtière",
+        activity: "Baignade à Sidi Bouzid, sports nautiques, soirées sur la corniche et spectacle du Moussem.",
+        palette: "Sable doré lumineux, bleu profond de l’océan et soirées animées sous les étoiles.",
+        idealFor: "Idéal pour : Plage & Festivités",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 03 • Sérénité Dorée",
+        title: "Automne : Lumières d’Or & Douceur Marine",
+        description: "L’automne prolonge la belle saison dans une atmosphère apaisée. L’océan conserve sa douceur, les couchers de soleil embrasent les remparts historiques et le Salon du Cheval anime la ville en octobre.",
+        temp: "21°C — 25°C",
+        moodBadge: "Couleurs ambrées & calme",
+        activity: "Visite du Salon du Cheval, balades au coucher du soleil sur les remparts et escapade à Oualidia.",
+        palette: "Reflets ambrés sur les murailles anciennes et horizon atlantique teinté de cuivre.",
+        idealFor: "Idéal pour : Détente & Événements",
+        image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 04 • Quiétude Océane",
+        title: "Hiver : Brume Atlantique & Charme Intime",
+        description: "L’hiver à El Jadida reste très doux comparé à l’Europe. Les vagues de l’Atlantique offrent un spectacle puissant contre les bastions, tandis que les ruelles paisibles de la Cité Portugaise invitent à la contemplation.",
+        temp: "14°C — 18°C",
+        moodBadge: "Vagues majestueuses & paix",
+        activity: "Observation de l’océan depuis le Phare de Sidi Bouafi et dégustation de poissons grillés au port.",
+        palette: "Écume blanche sur pierre ancienne, lumière argentée et atmosphère poétique.",
+        idealFor: "Idéal pour : Ressourcement & Histoire",
+        image: "https://images.unsplash.com/photo-1505832018823-50331d70d237?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    // =========================================================================
+    // 2. SLIDE NAVIGATION & UI STATE MANAGEMENT
+    // =========================================================================
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const navPills = document.querySelectorAll('.nav-pill');
+    const dotBtns = document.querySelectorAll('.dot-btn');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideShortTitle = document.getElementById('slideShortTitle');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const notesSlideLabel = document.getElementById('notesSlideLabel');
+
+    function updateUI() {
+      // Update active slide class
+      slides.forEach((slide, index) => {
+        if (index === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Update top quick-jump pills
+      navPills.forEach((pill, index) => {
+        if (index === currentSlide) {
+          pill.classList.add('bg-atlantic-900', 'text-ivory-50', 'shadow-sm');
+          pill.classList.remove('text-atlantic-900', 'hover:bg-ivory-200');
+        } else {
+          pill.classList.remove('bg-atlantic-900', 'text-ivory-50', 'shadow-sm');
+          pill.classList.add('text-atlantic-900', 'hover:bg-ivory-200');
+        }
+      });
+
+      // Update bottom pagination dots
+      dotBtns.forEach((dot, index) => {
+        if (index === currentSlide) {
+          dot.classList.add('w-6', 'bg-atlantic-900');
+          dot.classList.remove('w-2', 'bg-atlantic-900/25');
+        } else {
+          dot.classList.remove('w-6', 'bg-atlantic-900');
+          dot.classList.add('w-2', 'bg-atlantic-900/25');
+        }
+      });
+
+      // Update progress bar
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      // Update counter & title
+      const formattedCurrent = String(currentSlide + 1).padStart(2, '0');
+      const formattedTotal = String(totalSlides).padStart(2, '0');
+      slideCounter.textContent = `${formattedCurrent} / ${formattedTotal}`;
+      slideShortTitle.textContent = slideMetadata[currentSlide].title;
+
+      // Update arrow button disabled states
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      // Update Presenter Notes content
+      notesSlideLabel.textContent = `— Diapositive ${formattedCurrent} (${slideMetadata[currentSlide].title})`;
+      notesText.textContent = slideMetadata[currentSlide].note;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      updateUI();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE SELECTORS (SLIDES 04, 05, 06)
+    // =========================================================================
+    function selectPlace(index) {
+      const data = placesData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-place-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('placeDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('placeImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('placeBadge').textContent = data.badge;
+        document.getElementById('placeSubtitle').textContent = data.subtitle;
+        document.getElementById('placeTitle').textContent = data.title;
+        document.getElementById('placeDescription').textContent = data.description;
+        document.getElementById('placeLocation').textContent = data.location;
+        document.getElementById('placeTip').textContent = data.tip;
+
+        const listEl = document.getElementById('placeHighlights');
+        listEl.innerHTML = data.highlights
+          .map(
+            (item) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span>${item}</span>
+            </li>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectCulture(index) {
+      const data = cultureData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-culture-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('cultureDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('cultureImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('cultureTag').textContent = data.tag;
+        document.getElementById('cultureTitle').textContent = data.title;
+        document.getElementById('cultureDescription').textContent = data.description;
+        document.getElementById('cultureFooterLeft').textContent = data.footerLeft;
+        document.getElementById('cultureFooterRight').textContent = data.footerRight;
+
+        const cardsEl = document.getElementById('cultureCards');
+        cardsEl.innerHTML = data.cards
+          .map(
+            (c) => `
+            <div class="bg-ivory-50/10 border border-ivory-100/15 rounded-2xl p-4">
+              <p class="font-serif font-bold text-lg text-gold-400">${c.title}</p>
+              <p class="text-xs text-ivory-200/80 mt-1 leading-relaxed">${c.text}</p>
+            </div>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectSeason(index) {
+      const data = seasonsData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-season-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('seasonDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('seasonImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('seasonEyebrow').textContent = data.eyebrow;
+        document.getElementById('seasonTitle').textContent = data.title;
+        document.getElementById('seasonDescription').textContent = data.description;
+        document.getElementById('seasonTemp').textContent = data.temp;
+        document.getElementById('seasonMoodBadge').textContent = data.moodBadge;
+        document.getElementById('seasonActivity').textContent = data.activity;
+        document.getElementById('seasonPalette').textContent = data.palette;
+        document.getElementById('seasonIdealFor').textContent = data.idealFor;
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    // =========================================================================
+    // 4. PRESENTER NOTES DRAWER & FULLSCREEN CONTROLS
+    // =========================================================================
+    function toggleNotes() {
+      notesDrawer.classList.toggle('open');
+      const btn = document.getElementById('notesToggleBtn');
+      const isOpen = notesDrawer.classList.contains('open');
+      btn.classList.toggle('ring-2', isOpen);
+      btn.classList.toggle('ring-gold-500', isOpen);
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        // Graceful fallback if restricted by iframe sandbox
+      }
+    }
+
+    // =========================================================================
+    // 5. KEYBOARD & TOUCH SWIPE NAVIGATION
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape' && notesDrawer.classList.contains('open')) {
+        notesDrawer.classList.remove('open');
+      }
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const viewport = document.getElementById('deckViewport');
+
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchend',
+      (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const touchEndY = e.changedTouches[0].screenY;
+        const diffX = touchStartX - touchEndX;
+        const diffY = touchStartY - touchEndY;
+
+        // Trigger horizontal slide change only if swipe is predominantly horizontal
+        if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+          if (diffX > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    // Initialize initial UI state
+    updateUI();
+  </script>
+</body>
+</html>

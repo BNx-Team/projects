@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copenhague – Danemark 🇩🇰 — Présentation Interactive | Adam Jamil</title>
+
+  <!-- Google Fonts: Refined Editorial Serif + Clean Nordic Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              950: '#0B1924',
+              900: '#142B3B',
+              800: '#1E3E54',
+              700: '#2A5573',
+              100: '#E8EFF4',
+            },
+            ivory: {
+              50: '#FDFCFA',
+              100: '#FAF8F5',
+              200: '#EFECE6',
+              300: '#E2DDD3',
+            },
+            brass: {
+              400: '#D6AE5E',
+              500: '#C59A45',
+              600: '#A37B2E',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --surface-birch: #EFECE6;
+      --accent-navy: #142B3B;
+      --accent-brass: #C59A45;
+      --text-ink: #16222B;
+      --text-muted: #55626D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Slide Viewport & Smooth Deck Transitions */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.992);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.65s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(20, 43, 59, 0.25) transparent;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(20, 43, 59, 0.22);
+      border-radius: 999px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Staggered Entrance Animations */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .reveal-delay-1 { transition-delay: 0.1s; }
+    .slide.active .reveal-delay-2 { transition-delay: 0.2s; }
+    .slide.active .reveal-delay-3 { transition-delay: 0.3s; }
+    .slide.active .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Nordic Luxury Editorial Backgrounds */
+    .editorial-paper {
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(197, 154, 69, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(20, 43, 59, 0.06) 0px, transparent 55%);
+    }
+
+    .editorial-dark {
+      background-color: #142B3B;
+      background-image:
+        radial-gradient(at 80% 20%, rgba(197, 154, 69, 0.18) 0px, transparent 48%),
+        radial-gradient(at 15% 85%, rgba(11, 25, 36, 0.88) 0px, transparent 60%);
+    }
+
+    .brass-rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(197, 154, 69, 0.95), rgba(197, 154, 69, 0.15));
+    }
+
+    /* Photo Container with Fallback Gradient & Smooth Hover Zoom */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #142B3B 0%, #2A5573 55%, #C59A45 100%);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    /* Interactive Selector Tab Pills */
+    .selector-pill {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .selector-pill.active {
+      background-color: #142B3B;
+      color: #FAF8F5;
+      border-color: #142B3B;
+      box-shadow: 0 10px 24px -8px rgba(20, 43, 59, 0.4);
+    }
+
+    .selector-pill.active .pill-index {
+      color: #D6AE5E;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-drawer {
+      transform: translateY(105%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notes-drawer.open {
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Slow Breathing Motion */
+    @keyframes slowBreath {
+      0%, 100% { transform: scale(1.02); }
+      50% { transform: scale(1.07); }
+    }
+
+    .hero-zoom {
+      animation: slowBreath 22s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brass-500/25 selection:text-nordic-900">
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-nordic-900/10">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-nordic-900 via-brass-500 to-brass-400 transition-all duration-500 ease-out" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- TOP EDITORIAL HEADER / QUICK-JUMP NAVIGATION -->
+  <header id="topChrome" class="fixed top-1 left-0 right-0 z-40 px-4 sm:px-8 py-3 flex items-center justify-between pointer-events-none transition-colors duration-300">
+    <!-- Brand / Presenter Badge -->
+    <div class="pointer-events-auto flex items-center gap-3 bg-ivory-100/90 backdrop-blur-md border border-nordic-900/10 rounded-full px-3.5 py-1.5 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-brass-500"></span>
+      <span class="font-serif font-semibold tracking-wider text-sm text-nordic-900 uppercase">Copenhague 🇩🇰</span>
+      <span class="hidden md:inline text-nordic-900/25">|</span>
+      <span class="hidden md:inline text-xs font-medium text-nordic-900/75">Adam Jamil</span>
+    </div>
+
+    <!-- Quick-Jump Navigation Pills (Desktop & Tablet) -->
+    <nav aria-label="Navigation rapide des diapositives" class="pointer-events-auto hidden lg:flex items-center gap-1 bg-ivory-100/90 backdrop-blur-md border border-nordic-900/10 rounded-full p-1 shadow-sm">
+      <button onclick="goToSlide(0)" data-nav="0" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-nordic-900 hover:bg-ivory-200">01. Intro</button>
+      <button onclick="goToSlide(1)" data-nav="1" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-nordic-900 hover:bg-ivory-200">02. Présentation</button>
+      <button onclick="goToSlide(2)" data-nav="2" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-nordic-900 hover:bg-ivory-200">03. Monuments</button>
+      <button onclick="goToSlide(3)" data-nav="3" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-nordic-900 hover:bg-ivory-200">04. Beaux Endroits</button>
+      <button onclick="goToSlide(4)" data-nav="4" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-nordic-900 hover:bg-ivory-200">05. Art de Vivre</button>
+      <button onclick="goToSlide(5)" data-nav="5" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-nordic-900 hover:bg-ivory-200">06. Saisons</button>
+      <button onclick="goToSlide(6)" data-nav="6" class="nav-pill px-3 py-1 rounded-full text-xs font-medium transition-all text-nordic-900 hover:bg-ivory-200">07. Conclusion</button>
+    </nav>
+
+    <!-- Right Utilities: Notes & Fullscreen -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="notesToggleBtn" onclick="toggleNotes()" title="Afficher / Masquer les notes de présentation (N)" class="flex items-center gap-1.5 bg-ivory-100/90 hover:bg-ivory-200 backdrop-blur-md border border-nordic-900/10 text-nordic-900 rounded-full px-3.5 py-1.5 text-xs font-medium shadow-sm transition-all">
+        <svg class="w-3.5 h-3.5 text-brass-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        <span>Notes</span>
+      </button>
+
+      <button id="fullscreenBtn" onclick="toggleFullscreen()" title="Mode Plein Écran (F)" class="flex items-center justify-center bg-ivory-100/90 hover:bg-ivory-200 backdrop-blur-md border border-nordic-900/10 text-nordic-900 rounded-full w-8 h-8 shadow-sm transition-all" aria-label="Plein écran">
+        <svg id="fullscreenIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION DECK VIEWPORT -->
+  <main id="deckViewport" class="deck-viewport">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 01: INTRODUCTION (HERO)                                         -->
+    <!-- ===================================================================== -->
+    <section class="slide active editorial-dark text-ivory-100" data-slide="0">
+      <!-- Full-bleed Hero Background Image -->
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1920&q=85"
+          alt="Canal historique de Nyhavn et maisons colorées à Copenhague, Danemark"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover object-center hero-zoom opacity-60"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-nordic-950/95 via-nordic-900/80 to-nordic-900/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-nordic-950/90 via-transparent to-nordic-950/40"></div>
+      </div>
+
+      <!-- Content Container -->
+      <div class="relative z-10 min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <!-- Top Editorial Tag -->
+        <div class="reveal flex items-center gap-3">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-brass-500/20 text-brass-400 border border-brass-400/30">
+            Royaume du Danemark 🇩🇰 • Europe du Nord
+          </span>
+          <span class="hidden sm:inline-block text-xs tracking-widest uppercase text-ivory-200/75">
+            Capitale Scandinave
+          </span>
+        </div>
+
+        <!-- Center Display Title & Hook -->
+        <div class="my-auto py-8 max-w-3xl">
+          <p class="reveal reveal-delay-1 font-serif italic text-xl sm:text-2xl text-brass-400 mb-2">
+            Capitale nordique entre histoire royale, canaux colorés et douceur de vivre
+          </p>
+          <h1 class="reveal reveal-delay-2 font-serif font-bold text-5xl sm:text-7xl md:text-8xl tracking-tight text-ivory-50 leading-none mb-5">
+            COPENHAGUE
+          </h1>
+          <div class="reveal reveal-delay-2 w-24 h-0.5 bg-brass-500 mb-6 rounded-full"></div>
+          <h2 class="reveal reveal-delay-3 text-lg sm:text-2xl font-light text-ivory-100/95 leading-relaxed mb-5">
+            Copenhague – Danemark : une ville calme, propre et accueillante où l’architecture royale rencontre les canaux fleuris et l’art de vivre scandinave.
+          </h2>
+          <p class="reveal reveal-delay-3 text-sm sm:text-base text-ivory-200/80 max-w-2xl leading-relaxed mb-8">
+            Découvrez les maisons colorées de Nyhavn, les palais historiques, les jardins emblématiques de Tivoli et la culture du vélo qui font le charme unique de la capitale danoise.
+          </p>
+
+          <div class="reveal reveal-delay-4 flex flex-wrap items-center gap-4">
+            <button onclick="nextSlide()" class="group inline-flex items-center gap-3 bg-brass-500 hover:bg-brass-400 text-nordic-950 font-semibold text-sm px-6 py-3.5 rounded-full shadow-lg shadow-nordic-950/40 transition-all">
+              <span>Commencer la découverte</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <button onclick="toggleNotes()" class="inline-flex items-center gap-2 bg-ivory-50/10 hover:bg-ivory-50/20 text-ivory-100 border border-ivory-100/20 text-sm px-5 py-3.5 rounded-full backdrop-blur-sm transition-all">
+              <span>Ouvrir les notes orales</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Presenter Credit Card -->
+        <div class="reveal reveal-delay-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-ivory-100/15 pt-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-brass-400 font-semibold">Présentation réalisée et présentée par</p>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-ivory-50 tracking-wide">Adam Jamil</p>
+          </div>
+          <div class="text-xs text-ivory-200/65">
+            Utilisez les flèches <kbd class="px-1.5 py-0.5 rounded bg-ivory-100/10 border border-ivory-100/20 text-ivory-100">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-ivory-100/10 border border-ivory-100/20 text-ivory-100">→</kbd> ou glissez sur mobile pour naviguer
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 02: PRÉSENTATION DE LA VILLE (PARAGRAPHE 1)                     -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="1">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Section Eyebrow & Heading -->
+        <div class="reveal mb-8">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-brass-600">02 • Identité & Découverte</span>
+            <div class="brass-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-nordic-900 leading-tight">
+            1. Présentation de la ville
+          </h2>
+          <p class="text-sm sm:text-base text-nordic-900/70 max-w-2xl mt-2">
+            Portrait d’une capitale européenne réputée pour son élégance nordique, sa propreté exemplaire et sa douceur de vivre.
+          </p>
+        </div>
+
+        <!-- Main Grid: Exact Paragraph 1 + Geography Cards + Editorial Photo -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <!-- Featured Paragraph 1 Card -->
+            <div class="reveal reveal-delay-1 bg-ivory-50 border-l-4 border-l-brass-500 border border-nordic-900/10 rounded-2xl p-6 sm:p-7 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-nordic-900 text-brass-400 flex items-center justify-center font-serif font-bold text-lg">01</div>
+                <h3 class="font-serif font-bold text-2xl text-nordic-900">La Capitale du Danemark</h3>
+              </div>
+              <p class="text-base sm:text-lg text-nordic-900/90 leading-relaxed font-normal">
+                Copenhague est la capitale du Danemark. C'est une très belle ville située au nord de l'Europe. Elle est connue pour ses rues propres, ses maisons colorées et ses beaux paysages. C'est une ville calme et agréable à visiter.
+              </p>
+            </div>
+
+            <!-- Geographical & Urban Context Card -->
+            <div class="reveal reveal-delay-2 bg-ivory-200/75 border border-nordic-900/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-brass-500 text-nordic-950 flex items-center justify-center font-serif font-bold text-lg">N</div>
+                <h3 class="font-serif font-bold text-2xl text-nordic-900">Entre Terre et Mer Baltique</h3>
+              </div>
+              <p class="text-sm sm:text-base text-nordic-900/80 leading-relaxed">
+                Située sur les îles de <strong>Seeland</strong> et d’<strong>Amager</strong>, face au détroit de l’Øresund, Copenhague séduit par son harmonie entre quartiers historiques préservés, espaces verts apaisants et ouverture permanente sur la mer.
+              </p>
+            </div>
+
+            <!-- 3 Key Stat Pills -->
+            <div class="reveal reveal-delay-3 grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="bg-nordic-900 text-ivory-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-xl sm:text-2xl text-brass-400">Danemark 🇩🇰</p>
+                <p class="text-[11px] sm:text-xs text-ivory-200/80 mt-1 uppercase tracking-wider">Capitale Nationale</p>
+              </div>
+              <div class="bg-nordic-900 text-ivory-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-xl sm:text-2xl text-brass-400">Nord</p>
+                <p class="text-[11px] sm:text-xs text-ivory-200/80 mt-1 uppercase tracking-wider">Europe du Nord</p>
+              </div>
+              <div class="bg-nordic-900 text-ivory-100 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
+                <p class="font-serif font-bold text-xl sm:text-2xl text-brass-400">100%</p>
+                <p class="text-[11px] sm:text-xs text-ivory-200/80 mt-1 uppercase tracking-wider">Calme & Propre</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Architectural Visual -->
+          <div class="lg:col-span-5 reveal reveal-delay-2 flex flex-col">
+            <div class="photo-frame rounded-3xl flex-1 min-h-[280px] lg:min-h-full shadow-md border border-nordic-900/10">
+              <img
+                src="https://images.unsplash.com/photo-1552560880-2482cef14240?auto=format&fit=crop&w=1200&q=85"
+                alt="Rues propres, architecture historique et paysages de Copenhague"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-nordic-950/85 via-nordic-950/20 to-transparent flex flex-col justify-end p-6 sm:p-8 text-ivory-50">
+                <span class="text-xs uppercase tracking-widest text-brass-400 font-semibold mb-1">Atmosphère Nordique</span>
+                <p class="font-serif text-xl sm:text-2xl leading-snug">
+                  « Des rues propres, des maisons colorées et des paysages apaisants au cœur du Nord de l’Europe. »
+                </p>
+                <p class="text-xs text-ivory-200/75 mt-2">— Copenhague, Royaume du Danemark</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 03: PATRIMOINE HISTORIQUE & MONUMENTS (PARAGRAPHE 3)            -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="2">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header & Paragraph 3 Banner -->
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-brass-600">03 • Histoire Royale & Divertissement</span>
+            <div class="brass-rule w-24"></div>
+          </div>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-nordic-900">
+              Les Monuments et les Loisirs
+            </h2>
+          </div>
+          <!-- Exact Paragraph 3 Integrated Cleanly -->
+          <div class="mt-4 bg-ivory-50 border border-nordic-900/10 rounded-2xl p-5 shadow-sm">
+            <p class="text-sm sm:text-base text-nordic-900/90 leading-relaxed">
+              Copenhague possède également de beaux monuments historiques, comme le <strong>palais d'Amalienborg</strong> et le <strong>château de Rosenborg</strong>. On peut aussi visiter les <strong>jardins de Tivoli</strong>, un célèbre parc d'attractions avec de beaux jardins et des manèges.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Landmark Cards: Amalienborg, Rosenborg, Tivoli -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Palais d'Amalienborg -->
+          <article class="reveal reveal-delay-1 group bg-ivory-50 border border-nordic-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-48 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1574007557239-acf6863bc375?auto=format&fit=crop&w=900&q=80"
+                alt="Palais d'Amalienborg à Copenhague"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-brass-600">Résidence Royale</span>
+                <h3 class="font-serif font-bold text-2xl text-nordic-900 mt-1 mb-2">Palais d'Amalienborg</h3>
+                <p class="text-sm text-nordic-900/75 leading-relaxed">
+                  Résidence officielle de la famille royale danoise, composée de quatre palais rococo entourant une place octogonale majestueuse célèbre pour la relève de la Garde Royale.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-nordic-900/10 flex items-center justify-between text-xs text-nordic-900/60">
+                <span>Architecture Rococo</span>
+                <span class="font-semibold text-nordic-900">XVIII<sup>e</sup> siècle</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Château de Rosenborg -->
+          <article class="reveal reveal-delay-2 group bg-ivory-50 border border-nordic-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-48 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=900&q=80"
+                alt="Château de Rosenborg et ses jardins royaux"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-brass-600">Trésors de la Couronne</span>
+                <h3 class="font-serif font-bold text-2xl text-nordic-900 mt-1 mb-2">Château de Rosenborg</h3>
+                <p class="text-sm text-nordic-900/75 leading-relaxed">
+                  Édifié par le roi Christian IV dans le style Renaissance hollandaise, ce château abrite les joyaux de la couronne danoise au cœur d’un magnifique parc royal.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-nordic-900/10 flex items-center justify-between text-xs text-nordic-900/60">
+                <span>Style Renaissance</span>
+                <span class="font-semibold text-nordic-900">Jardin du Roi</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Jardins de Tivoli -->
+          <article class="reveal reveal-delay-3 group bg-ivory-50 border border-nordic-900/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="photo-frame h-48 shrink-0">
+              <img
+                src="https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=900&q=80"
+                alt="Jardins de Tivoli illuminés à Copenhague"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-brass-600">Parc Historique & Loisirs</span>
+                <h3 class="font-serif font-bold text-2xl text-nordic-900 mt-1 mb-2">Les Jardins de Tivoli</h3>
+                <p class="text-sm text-nordic-900/75 leading-relaxed">
+                  Ouvert en 1843, ce célèbre parc d'attractions enchante petits et grands avec ses beaux jardins fleuris, ses manèges féeriques et ses illuminations nocturnes.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-nordic-900/10 flex items-center justify-between text-xs text-nordic-900/60">
+                <span>Fondé en 1843</span>
+                <span class="font-semibold text-nordic-900">Jardins & Manèges</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 04: LES BEAUX ENDROITS DE COPENHAGUE (PARAGRAPHE 2 + SELECTOR)  -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="3">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header -->
+        <div class="reveal mb-5">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-brass-600">04 • Exploration & Lieux Emblématiques</span>
+            <div class="brass-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-nordic-900">
+            2. Les Beaux Endroits de Copenhague
+          </h2>
+        </div>
+
+        <!-- Interactive Place Selector Tabs -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5" role="tablist" aria-label="Sélecteur des beaux endroits de Copenhague">
+          <button onclick="selectPlace(0)" data-place-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Lieu 01</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Quartier de Nyhavn</span>
+          </button>
+          <button onclick="selectPlace(1)" data-place-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Lieu 02</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Palais d'Amalienborg</span>
+          </button>
+          <button onclick="selectPlace(2)" data-place-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Lieu 03</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Château de Rosenborg</span>
+          </button>
+          <button onclick="selectPlace(3)" data-place-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Lieu 04</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Les Jardins de Tivoli</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Display Showcase -->
+        <div id="placeDisplay" class="reveal reveal-delay-2 bg-ivory-50 border border-nordic-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <!-- Image Column -->
+          <div class="lg:col-span-6 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="placeImage"
+              src="https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1200&q=85"
+              alt="Nyhavn, maisons colorées et canal à Copenhague"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute top-4 left-4 bg-nordic-950/80 backdrop-blur-md text-brass-400 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-brass-400/30">
+              <span id="placeBadge">Carte Postale de Copenhague</span>
+            </div>
+          </div>
+
+          <!-- Narrative & Highlights Column -->
+          <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-between">
+            <div>
+              <p id="placeSubtitle" class="text-xs font-bold uppercase tracking-widest text-brass-600 mb-1">
+                Canal Historique & Maisons Colorées
+              </p>
+              <h3 id="placeTitle" class="font-serif font-bold text-3xl sm:text-4xl text-nordic-900 mb-4">
+                Nyhavn
+              </h3>
+              <p id="placeDescription" class="text-sm sm:text-base text-nordic-900/85 leading-relaxed mb-6">
+                Dans cette ville, on trouve de nombreux endroits magnifiques, comme Nyhavn, un quartier célèbre pour ses maisons colorées et son joli canal. Il y a aussi des cafés, des restaurants et de nombreux bateaux.
+              </p>
+
+              <!-- 3 Key Highlights -->
+              <div class="space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-nordic-900/60">Points forts à retenir :</p>
+                <ul id="placeHighlights" class="space-y-2 text-sm text-nordic-900">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-brass-500/20 text-brass-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Façades historiques aux couleurs vives bordant un joli canal pittoresque.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-brass-500/20 text-brass-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Ambiance animée avec ses cafés chaleureux, restaurants et terrasses au bord de l’eau.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-brass-500/20 text-brass-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>De nombreux bateaux en bois anciens amarrés et point de départ de croisières sur les canaux.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-nordic-900/10 flex items-center justify-between text-xs text-nordic-900/65">
+              <span id="placeLocation">📍 Centre historique, Copenhague</span>
+              <span id="placeTip" class="font-medium text-nordic-900">Incontournable pour flâner au bord du canal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 05: CULTURE ET ART DE VIVRE DANOIS (INTERACTIVE PILLARS)        -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="4">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header -->
+        <div class="reveal mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-brass-600">05 • Esprit Scandinave</span>
+            <div class="brass-rule w-24"></div>
+          </div>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl text-nordic-900">
+            Culture et Art de Vivre Danois
+          </h2>
+        </div>
+
+        <!-- 4 Cultural Pillar Selector Buttons -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Piliers culturels de Copenhague">
+          <button onclick="selectCulture(0)" data-culture-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Mobilité Douce</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">La Culture du Vélo</span>
+          </button>
+          <button onclick="selectCulture(1)" data-culture-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Art de Vivre</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Le « Hygge » Danois</span>
+          </button>
+          <button onclick="selectCulture(2)" data-culture-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Esthétique</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Architecture & Design</span>
+          </button>
+          <button onclick="selectCulture(3)" data-culture-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Gastronomie</span>
+            <span class="font-serif font-bold text-base sm:text-lg block truncate">Saveurs & Cafés</span>
+          </button>
+        </div>
+
+        <!-- Culture Content Card -->
+        <div id="cultureDisplay" class="reveal reveal-delay-2 bg-nordic-900 text-ivory-100 rounded-3xl overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <!-- Left Editorial Content -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass-500/20 border border-brass-400/30 text-brass-400 text-xs font-semibold mb-4">
+                <span id="cultureTag">Capitale Mondiale du Vélo</span>
+              </div>
+              <h3 id="cultureTitle" class="font-serif font-bold text-3xl sm:text-4xl text-ivory-50 mb-4">
+                Une Ville Pensée pour les Vélos
+              </h3>
+              <p id="cultureDescription" class="text-sm sm:text-base text-ivory-200/85 leading-relaxed mb-6">
+                Copenhague est mondialement célèbre pour ses vélos et ses pistes cyclables sécurisées. Chaque jour, habitants et visiteurs traversent les ponts et longeant les canaux à bicyclette, contribuant au calme, à la propreté de l’air et à la sérénité des rues.
+              </p>
+
+              <!-- Cultural Highlights Grid -->
+              <div id="cultureCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="bg-ivory-50/10 border border-ivory-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-brass-400">Plus de 380 km de pistes</p>
+                  <p class="text-xs text-ivory-200/80 mt-1 leading-relaxed">Des voies cyclables larges, fluides et dédiées traversant toute la capitale danoise.</p>
+                </div>
+                <div class="bg-ivory-50/10 border border-ivory-100/15 rounded-2xl p-4">
+                  <p class="font-serif font-bold text-lg text-brass-400">Ponts Cyclables Iconiques</p>
+                  <p class="text-xs text-ivory-200/80 mt-1 leading-relaxed">Comme le célèbre Cykelslangen (« Serpent à vélo ») qui serpente au-dessus du port.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-ivory-100/15 flex items-center justify-between text-xs text-ivory-200/70">
+              <span id="cultureFooterLeft">🚲 Un modèle écologique et paisible en Europe</span>
+              <span id="cultureFooterRight" class="text-brass-400 font-semibold">Copenhague • Danemark</span>
+            </div>
+          </div>
+
+          <!-- Right Visual Frame -->
+          <div class="lg:col-span-5 photo-frame min-h-[250px] sm:min-h-[340px]">
+            <img
+              id="cultureImage"
+              src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1000&q=85"
+              alt="Vélos et rues paisibles de Copenhague"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-nordic-950/75 via-transparent to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 06: LES SAISONS / CLIMAT & AMBIANCE                             -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-paper" data-slide="5">
+      <div class="min-h-full max-w-7xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-center">
+        <!-- Header -->
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-brass-600">06 • Climat & Atmosphères</span>
+              <div class="brass-rule w-24"></div>
+            </div>
+            <h2 class="font-serif font-bold text-4xl sm:text-5xl text-nordic-900">
+              Les Saisons & Ambiances
+            </h2>
+          </div>
+          <p class="text-sm text-nordic-900/75 max-w-md">
+            Au fil des quatre saisons, Copenhague révèle des paysages variés entre jardins fleuris, canaux ensoleillés et lumières nordiques.
+          </p>
+        </div>
+
+        <!-- 4 Seasonal Mood Selector Buttons -->
+        <div class="reveal reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist" aria-label="Sélecteur des saisons de Copenhague">
+          <button onclick="selectSeason(0)" data-season-tab="0" class="selector-pill active text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Mars — Mai</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Printemps • Fleuri</span>
+          </button>
+          <button onclick="selectSeason(1)" data-season-tab="1" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Juin — Août</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Été • Lumineux</span>
+          </button>
+          <button onclick="selectSeason(2)" data-season-tab="2" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Sept. — Nov.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Automne • Doré</span>
+          </button>
+          <button onclick="selectSeason(3)" data-season-tab="3" class="selector-pill text-left px-4 py-3 rounded-2xl border border-nordic-900/15 bg-ivory-50 hover:bg-ivory-200/70">
+            <span class="pill-index block text-[11px] font-bold uppercase tracking-wider text-brass-600">Déc. — Fév.</span>
+            <span class="font-serif font-bold text-base sm:text-lg block">Hiver • Féerique</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Seasonal Showcase -->
+        <div id="seasonDisplay" class="reveal reveal-delay-2 bg-ivory-50 border border-nordic-900/10 rounded-3xl overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 transition-opacity duration-300">
+          <!-- Photo Side -->
+          <div class="lg:col-span-5 photo-frame min-h-[240px] sm:min-h-[330px]">
+            <img
+              id="seasonImage"
+              src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1000&q=85"
+              alt="Printemps fleuri dans les jardins de Copenhague"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute bottom-4 left-4 right-4 bg-ivory-100/95 backdrop-blur-md rounded-2xl p-4 border border-nordic-900/10 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-nordic-900/60 font-semibold">Température moyenne</p>
+                <p id="seasonTemp" class="font-serif font-bold text-2xl text-nordic-900">10°C — 16°C</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-wider text-nordic-900/60 font-semibold">Ambiance</p>
+                <p id="seasonMoodBadge" class="text-xs font-bold text-brass-600">Parcs en fleurs & renouveau</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative & Activities Side -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span id="seasonEyebrow" class="text-xs font-bold uppercase tracking-widest text-brass-600">Saison 01 • Éveil des Jardins</span>
+              <h3 id="seasonTitle" class="font-serif font-bold text-3xl sm:text-4xl text-nordic-900 mt-1 mb-4">
+                Printemps : Jardins Fleuris & Douceur Nordique
+              </h3>
+              <p id="seasonDescription" class="text-sm sm:text-base text-nordic-900/80 leading-relaxed mb-6">
+                Au printemps, Copenhague s’éveille sous une lumière claire. Les cerisiers en fleurs ornent les parcs royaux, les jardins de Tivoli rouvrent leurs allées fleuries et les habitants retrouvent les terrasses des cafés le long de Nyhavn.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-ivory-200/75 rounded-2xl p-4 border border-nordic-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-nordic-900 mb-1">Expérience recommandée</p>
+                  <p id="seasonActivity" class="text-sm text-nordic-900/80">Promenade à vélo dans les jardins du château de Rosenborg et visite des jardins de Tivoli.</p>
+                </div>
+                <div class="bg-ivory-200/75 rounded-2xl p-4 border border-nordic-900/5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-nordic-900 mb-1">Atmosphère visuelle</p>
+                  <p id="seasonPalette" class="text-sm text-nordic-900/80">Fleurs pastel, reflets limpides sur les canaux et façades colorées éclatantes.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-nordic-900/10 flex items-center justify-between text-xs text-nordic-900/65">
+              <span>Climat maritime tempéré</span>
+              <span id="seasonIdealFor" class="font-semibold text-nordic-900">Idéal pour : Jardins & Balades à vélo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 07: CONCLUSION — LA BEAUTÉ DE COPENHAGUE (PARAGRAPHE 4 + ADAM)  -->
+    <!-- ===================================================================== -->
+    <section class="slide editorial-dark text-ivory-100" data-slide="6">
+      <!-- Subtle Background Texture -->
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1920&q=80"
+          alt="Copenhague au crépuscule"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-nordic-950/90 via-nordic-900/92 to-nordic-950/95"></div>
+      </div>
+
+      <div class="relative z-10 min-h-full max-w-6xl mx-auto px-6 sm:px-12 pt-24 pb-24 flex flex-col justify-between">
+        <!-- Top Eyebrow -->
+        <div class="reveal text-center">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-[0.22em] uppercase bg-brass-500/20 text-brass-400 border border-brass-400/30">
+            07 • Conclusion & Synthèse
+          </span>
+        </div>
+
+        <!-- Center Closing Statement (Paragraph 4) & Takeaways -->
+        <div class="my-auto py-6 text-center max-w-4xl mx-auto">
+          <h2 class="reveal reveal-delay-1 font-serif font-bold text-4xl sm:text-6xl text-ivory-50 leading-tight mb-5">
+            4. La Beauté de Copenhague
+          </h2>
+
+          <!-- Exact Paragraph 4 Prominently Highlighted -->
+          <div class="reveal reveal-delay-2 bg-ivory-50/10 backdrop-blur-md border border-brass-400/30 rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto mb-8 shadow-lg">
+            <p class="text-base sm:text-xl text-ivory-50/95 leading-relaxed font-normal">
+              Enfin, Copenhague est une ville moderne et accueillante. Elle est célèbre pour ses vélos, ses jardins et son architecture. C'est une destination idéale pour découvrir la culture, l'histoire et la beauté du Danemark.
+            </p>
+          </div>
+
+          <!-- 3 Pillar Summary Cards -->
+          <div class="reveal reveal-delay-3 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-8">
+            <div class="bg-ivory-50/10 backdrop-blur-sm border border-ivory-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-brass-400 mb-1">01. Harmonie</p>
+              <p class="font-serif font-semibold text-xl text-ivory-50">Vélos & Jardins</p>
+              <p class="text-xs text-ivory-200/75 mt-1.5 leading-relaxed">Une ville calme, propre et verdoyante où l’on circule paisiblement à vélo.</p>
+            </div>
+            <div class="bg-ivory-50/10 backdrop-blur-sm border border-ivory-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-brass-400 mb-1">02. Patrimoine</p>
+              <p class="font-serif font-semibold text-xl text-ivory-50">Histoire & Architecture</p>
+              <p class="text-xs text-ivory-200/75 mt-1.5 leading-relaxed">De Nyhavn aux palais royaux d’Amalienborg et de Rosenborg.</p>
+            </div>
+            <div class="bg-ivory-50/10 backdrop-blur-sm border border-ivory-100/15 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-brass-400 mb-1">03. Accueil</p>
+              <p class="font-serif font-semibold text-xl text-ivory-50">Beauté du Danemark</p>
+              <p class="text-xs text-ivory-200/75 mt-1.5 leading-relaxed">Une capitale moderne et chaleureuse idéale pour découvrir la culture danoise.</p>
+            </div>
+          </div>
+
+          <!-- Dedicated Signature / Attribution Card for ADAM JAMIL -->
+          <div class="reveal reveal-delay-4 inline-block w-full max-w-xl bg-gradient-to-r from-ivory-50/10 via-brass-500/20 to-ivory-50/10 border border-brass-400/45 rounded-3xl px-8 py-6 shadow-xl">
+            <p class="text-xs uppercase tracking-[0.25em] text-brass-400 font-semibold mb-1">
+              Merci pour votre attention
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-ivory-200/90 mb-1">
+              Présentation réalisée et présentée par
+            </p>
+            <p class="font-serif font-bold text-3xl sm:text-4xl text-ivory-50 tracking-wider uppercase">
+              Adam Jamil
+            </p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <button onclick="goToSlide(0)" class="inline-flex items-center gap-2 bg-ivory-50/15 hover:bg-ivory-50/25 text-ivory-100 text-xs font-semibold px-4 py-2 rounded-full border border-ivory-100/20 transition-all">
+                <span>↺ Revoir depuis le début</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Spacer -->
+        <div class="text-center text-xs text-ivory-200/50">
+          Copenhague – Danemark 🇩🇰 • Présentation par Adam Jamil
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM PRESENTATION CONTROLS BAR (SLIDE COUNTER, DOTS, PREV/NEXT ARROWS) -->
+  <footer class="fixed bottom-4 left-0 right-0 z-40 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
+    <!-- Slide Counter -->
+    <div class="pointer-events-auto bg-ivory-100/90 backdrop-blur-md border border-nordic-900/10 rounded-full px-4 py-2 shadow-sm flex items-center gap-2">
+      <span id="slideCounter" class="font-serif font-bold text-base text-nordic-900 tracking-wider">01 / 07</span>
+      <span id="slideShortTitle" class="hidden sm:inline text-xs text-nordic-900/65 border-l border-nordic-900/15 pl-2">Introduction</span>
+    </div>
+
+    <!-- Pagination Dots -->
+    <div id="dotsContainer" class="pointer-events-auto flex items-center gap-2 bg-ivory-100/90 backdrop-blur-md border border-nordic-900/10 rounded-full px-3.5 py-2 shadow-sm" aria-label="Indicateurs de diapositives">
+      <button onclick="goToSlide(0)" aria-label="Diapositive 1" class="dot-btn w-2.5 h-2.5 rounded-full bg-nordic-900 transition-all"></button>
+      <button onclick="goToSlide(1)" aria-label="Diapositive 2" class="dot-btn w-2 h-2 rounded-full bg-nordic-900/25 hover:bg-nordic-900/50 transition-all"></button>
+      <button onclick="goToSlide(2)" aria-label="Diapositive 3" class="dot-btn w-2 h-2 rounded-full bg-nordic-900/25 hover:bg-nordic-900/50 transition-all"></button>
+      <button onclick="goToSlide(3)" aria-label="Diapositive 4" class="dot-btn w-2 h-2 rounded-full bg-nordic-900/25 hover:bg-nordic-900/50 transition-all"></button>
+      <button onclick="goToSlide(4)" aria-label="Diapositive 5" class="dot-btn w-2 h-2 rounded-full bg-nordic-900/25 hover:bg-nordic-900/50 transition-all"></button>
+      <button onclick="goToSlide(5)" aria-label="Diapositive 6" class="dot-btn w-2 h-2 rounded-full bg-nordic-900/25 hover:bg-nordic-900/50 transition-all"></button>
+      <button onclick="goToSlide(6)" aria-label="Diapositive 7" class="dot-btn w-2 h-2 rounded-full bg-nordic-900/25 hover:bg-nordic-900/50 transition-all"></button>
+    </div>
+
+    <!-- Prev / Next Arrow Buttons -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="prevBtn" onclick="prevSlide()" aria-label="Diapositive précédente" class="w-10 h-10 rounded-full bg-ivory-100/90 hover:bg-ivory-200 disabled:opacity-40 disabled:pointer-events-none backdrop-blur-md border border-nordic-900/10 text-nordic-900 flex items-center justify-center shadow-sm transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      <button id="nextBtn" onclick="nextSlide()" aria-label="Diapositive suivante" class="w-10 h-10 rounded-full bg-nordic-900 hover:bg-nordic-800 disabled:opacity-40 disabled:pointer-events-none text-ivory-50 flex items-center justify-center shadow-md transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PRESENTER NOTES DRAWER (TOGGLEABLE) -->
+  <aside id="notesDrawer" aria-label="Notes de présentation" class="notes-drawer fixed bottom-0 left-0 right-0 z-50 bg-nordic-950/95 backdrop-blur-xl text-ivory-100 border-t border-brass-400/30 shadow-2xl px-6 sm:px-12 py-5">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div class="flex-1">
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <span class="w-2 h-2 rounded-full bg-brass-400"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-brass-400">Notes de présentation • Adam Jamil</span>
+          <span id="notesSlideLabel" class="text-xs text-ivory-200/60">— Diapositive 01</span>
+        </div>
+        <p id="notesText" class="text-sm sm:text-base text-ivory-100/90 leading-relaxed">
+          Bonjour à toutes et à tous. Aujourd’hui, je vais vous présenter Copenhague, la magnifique capitale du Danemark située au nord de l’Europe.
+        </p>
+      </div>
+      <button onclick="toggleNotes()" class="self-end sm:self-start shrink-0 px-3.5 py-1.5 rounded-full bg-ivory-50/10 hover:bg-ivory-50/20 text-xs font-semibold text-ivory-100 border border-ivory-100/15 transition-all">
+        Fermer ✕
+      </button>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT: PRESENTATION ENGINE, INTERACTIVE TABS, KEYBOARD & TOUCH SWIPE -->
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (SLIDE METADATA, NOTES, PLACES, CULTURE, SEASONS)
+    // =========================================================================
+    const slideMetadata = [
+      {
+        title: "Introduction",
+        note: "Bonjour à toutes et à tous. Aujourd’hui, je vais vous présenter Copenhague, la magnifique capitale du Danemark située au nord de l’Europe."
+      },
+      {
+        title: "Présentation de la ville",
+        note: "Copenhague est la capitale du Danemark. C'est une très belle ville située au nord de l'Europe. Elle est connue pour ses rues propres, ses maisons colorées et ses beaux paysages. C'est une ville calme et agréable à visiter."
+      },
+      {
+        title: "Monuments et loisirs",
+        note: "Copenhague possède également de beaux monuments historiques, comme le palais d'Amalienborg et le château de Rosenborg. On peut aussi visiter les jardins de Tivoli, un célèbre parc d'attractions avec de beaux jardins et des manèges."
+      },
+      {
+        title: "Les beaux endroits",
+        note: "Dans cette ville, on trouve de nombreux endroits magnifiques, comme Nyhavn, un quartier célèbre pour ses maisons colorées et son joli canal. Il y a aussi des cafés, des restaurants et de nombreux bateaux."
+      },
+      {
+        title: "Culture et art de vivre",
+        note: "Copenhague est réputée pour sa culture du vélo, son art de vivre chaleureux appelé Hygge, son design nordique et ses cafés au bord de l'eau."
+      },
+      {
+        title: "Les saisons & Ambiances",
+        note: "Chaque saison donne un charme différent à Copenhague : les jardins fleuris au printemps, les longues journées d'été sur les canaux, les parcs dorés en automne et les lumières féeriques en hiver."
+      },
+      {
+        title: "La beauté de Copenhague",
+        note: "Enfin, Copenhague est une ville moderne et accueillante. Elle est célèbre pour ses vélos, ses jardins et son architecture. C'est une destination idéale pour découvrir la culture, l'histoire et la beauté du Danemark. Merci pour votre attention !"
+      }
+    ];
+
+    const placesData = [
+      {
+        badge: "Carte Postale de Copenhague",
+        subtitle: "Canal Historique & Maisons Colorées",
+        title: "Nyhavn",
+        description: "Dans cette ville, on trouve de nombreux endroits magnifiques, comme Nyhavn, un quartier célèbre pour ses maisons colorées et son joli canal. Il y a aussi des cafés, des restaurants et de nombreux bateaux.",
+        image: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Façades historiques aux couleurs vives bordant un joli canal pittoresque.",
+          "Ambiance animée avec ses cafés chaleureux, restaurants et terrasses au bord de l’eau.",
+          "De nombreux bateaux en bois anciens amarrés et point de départ de croisières sur les canaux."
+        ],
+        location: "📍 Centre historique, Copenhague",
+        tip: "Incontournable pour flâner au bord du canal"
+      },
+      {
+        badge: "Monarchie Danoise",
+        subtitle: "Résidence Royale",
+        title: "Le Palais d'Amalienborg",
+        description: "Situé à quelques pas de Nyhavn, le palais d'Amalienborg est la résidence d'hiver de la famille royale du Danemark. Ses quatre façades élégantes entourent une vaste place historique.",
+        image: "https://images.unsplash.com/photo-1574007557239-acf6863bc375?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Ensemble harmonieux de quatre palais rococo autour d’une place octogonale.",
+          "Célèbre cérémonie quotidienne de la relève de la Garde Royale à midi.",
+          "Vue dégagée sur l’Opéra de Copenhague de l’autre côté du port."
+        ],
+        location: "📍 Quartier de Frederiksstaden",
+        tip: "À voir à midi pour la relève de la garde"
+      },
+      {
+        badge: "Patrimoine Royal",
+        subtitle: "Trésors & Jardins du Roi",
+        title: "Le Château de Rosenborg",
+        description: "Construit au début du XVIIe siècle comme résidence royale d'été, le château de Rosenborg séduit par ses tours élégantes en brique rouge et ses somptueux jardins.",
+        image: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "Abrite les joyaux et couronnes de la monarchie danoise dans ses salles historiques.",
+          "Entouré par Kongens Have (le Jardin du Roi), le plus ancien parc royal du pays.",
+          "Architecture Renaissance emblématique avec ses toits de cuivre patiné."
+        ],
+        location: "📍 Øster Voldgade, Copenhague",
+        tip: "Idéal pour une promenade dans les jardins royaux"
+      },
+      {
+        badge: "Loisirs & Féerie",
+        subtitle: "Parc d'Attractions Historique",
+        title: "Les Jardins de Tivoli",
+        description: "En plein cœur de la ville, les jardins de Tivoli constituent un célèbre parc d'attractions avec de beaux jardins fleuris, des pavillons exotiques et des manèges pour toute la famille.",
+        image: "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=1200&q=85",
+        highlights: [
+          "L’un des plus anciens parcs d’attractions au monde, inauguré en 1843.",
+          "Alliance unique entre jardins botaniques soignés, lacs et manèges spectaculaires.",
+          "Atmosphère magique à la tombée de la nuit grâce à des milliers de lumières."
+        ],
+        location: "📍 Vesterbrogade, Copenhague",
+        tip: "Magnifique en fin de journée quand les lumières s’allument"
+      }
+    ];
+
+    const cultureData = [
+      {
+        tag: "Capitale Mondiale du Vélo",
+        title: "Une Ville Pensée pour les Vélos",
+        description: "Copenhague est mondialement célèbre pour ses vélos et ses pistes cyclables sécurisées. Chaque jour, habitants et visiteurs traversent les ponts et longent les canaux à bicyclette, contribuant au calme, à la propreté de l’air et à la sérénité des rues.",
+        cards: [
+          {
+            title: "Plus de 380 km de pistes",
+            text: "Des voies cyclables larges, fluides et dédiées traversant toute la capitale danoise."
+          },
+          {
+            title: "Ponts Cyclables Iconiques",
+            text: "Comme le célèbre Cykelslangen (« Serpent à vélo ») qui serpente au-dessus du port."
+          }
+        ],
+        footerLeft: "🚲 Un modèle écologique et paisible en Europe",
+        footerRight: "Copenhague • Danemark",
+        image: "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Philosophie Danoise",
+        title: "Le « Hygge » & la Douceur de Vivre",
+        description: "Au cœur de la culture danoise se trouve le « Hygge », un art de vivre fondé sur le bien-être, la convivialité, le calme et le plaisir des moments simples partagés autour d’un café ou d’une promenade au bord de l’eau.",
+        cards: [
+          {
+            title: "Convivialité & Chaleur",
+            text: "Une atmosphère accueillante dans les cafés illuminés de bougies et les espaces publics."
+          },
+          {
+            title: "Équilibre & Sérénité",
+            text: "Le Danemark figure régulièrement parmi les pays les plus heureux et paisibles du monde."
+          }
+        ],
+        footerLeft: "🕯️ L’hospitalité chaleureuse au quotidien",
+        footerRight: "Art de vivre nordique",
+        image: "https://images.unsplash.com/photo-1552560880-2482cef14240?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Patrimoine & Modernité",
+        title: "Architecture & Design Scandinave",
+        description: "Copenhague marie avec élégance ses palais royaux historiques et son architecture contemporaine durable : lignes épurées, matériaux naturels, façades colorées et espaces ouverts sur le port.",
+        cards: [
+          {
+            title: "Maisons Colorées & Palais",
+            text: "Des quais historiques de Nyhavn aux demeures royales d’Amalienborg et Rosenborg."
+          },
+          {
+            title: "Design Contemporain",
+            text: "Bibliothèque Royale (le Diamant Noir), Opéra et quartiers écologiques tournés vers l’avenir."
+          }
+        ],
+        footerLeft: "🏛️ Capitale mondiale de l’architecture",
+        footerRight: "Design Danois",
+        image: "https://images.unsplash.com/photo-1574007557239-acf6863bc375?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        tag: "Plaisirs Gourmands",
+        title: "Gastronomie & Cafés du Canal",
+        description: "Le long des canaux et dans les rues paisibles du centre, les cafés et restaurants de Copenhague invitent à savourer les spécialités danoises, des célèbres tartines Smørrebrød aux viennoiseries feuilletées.",
+        cards: [
+          {
+            title: "Smørrebrød & Produits de la Mer",
+            text: "Tartines traditionnelles de pain de seigle garnies de poissons frais, crevettes et herbes."
+          },
+          {
+            title: "Pâtisseries Danoises (Wienerbrød)",
+            text: "Brioches à la cannelle (Kanelsnegle) et cafés artisanaux dégustés en terrasse."
+          }
+        ],
+        footerLeft: "☕ Une pause gourmande face aux bateaux de Nyhavn",
+        footerRight: "Saveurs du Nord",
+        image: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    const seasonsData = [
+      {
+        eyebrow: "Saison 01 • Éveil des Jardins",
+        title: "Printemps : Jardins Fleuris & Douceur Nordique",
+        description: "Au printemps, Copenhague s’éveille sous une lumière claire. Les cerisiers en fleurs ornent les parcs royaux, les jardins de Tivoli rouvrent leurs allées fleuries et les habitants retrouvent les terrasses des cafés le long de Nyhavn.",
+        temp: "10°C — 16°C",
+        moodBadge: "Parcs en fleurs & renouveau",
+        activity: "Promenade à vélo dans les jardins du château de Rosenborg et visite des jardins de Tivoli.",
+        palette: "Fleurs pastel, reflets limpides sur les canaux et façades colorées éclatantes.",
+        idealFor: "Idéal pour : Jardins & Balades à vélo",
+        image: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 02 • Soleil de Minuit Nordique",
+        title: "Été : Longues Journées & Vie sur les Canaux",
+        description: "En été, les journées s’étirent tard dans la soirée. Les quais de Nyhavn s’animent autour des bateaux, des cafés et des restaurants, tandis que les habitants profitent des parcs verdoyants et des bains portuaires.",
+        temp: "18°C — 23°C",
+        moodBadge: "Lumière dorée & convivialité",
+        activity: "Croisière en bateau sur les canaux, détente au bord de l’eau et soirée à Tivoli.",
+        palette: "Ciel bleu nordique, eau scintillante et terrasses animées jusqu’au crépuscule.",
+        idealFor: "Idéal pour : Canaux, Cafés & Découverte",
+        image: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 03 • Palette Ambrée",
+        title: "Automne : Parcs Dorés & Quiétude Royale",
+        description: "À l’automne, les arbres des jardins de Rosenborg et de Tivoli se parent d’or et de cuivre. L’atmosphère devient particulièrement paisible, idéale pour visiter les musées, les palais royaux et profiter des cafés.",
+        temp: "9°C — 14°C",
+        moodBadge: "Feuillages d’or & sérénité",
+        activity: "Visite du palais d’Amalienborg et promenade photographique dans les parcs royaux.",
+        palette: "Feuilles ambrées, pierre historique et lumière douce sur les canaux.",
+        idealFor: "Idéal pour : Monuments & Culture",
+        image: "https://images.unsplash.com/photo-1552560880-2482cef14240?auto=format&fit=crop&w=1000&q=85"
+      },
+      {
+        eyebrow: "Saison 04 • Magie du Nord",
+        title: "Hiver : Illuminations Féeriques & Esprit Hygge",
+        description: "En hiver, Copenhague se transforme en un décor de conte d’Andersen. Les jardins de Tivoli brillent de milliers de guirlandes lumineuses et l’ambiance chaleureuse des cafés réchauffe l’atmosphère.",
+        temp: "1°C — 5°C",
+        moodBadge: "Lumières féeriques & chaleur",
+        activity: "Découverte des illuminations de Tivoli et dégustation de pâtisseries danoises au chaud.",
+        palette: "Lumières dorées dans la nuit bleue, architecture royale et ambiance feutrée.",
+        idealFor: "Idéal pour : Féerie & Art de vivre Hygge",
+        image: "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=1000&q=85"
+      }
+    ];
+
+    // =========================================================================
+    // 2. SLIDE NAVIGATION & UI STATE MANAGEMENT
+    // =========================================================================
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const navPills = document.querySelectorAll('.nav-pill');
+    const dotBtns = document.querySelectorAll('.dot-btn');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideShortTitle = document.getElementById('slideShortTitle');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const notesSlideLabel = document.getElementById('notesSlideLabel');
+
+    function updateUI() {
+      slides.forEach((slide, index) => {
+        if (index === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      navPills.forEach((pill, index) => {
+        if (index === currentSlide) {
+          pill.classList.add('bg-nordic-900', 'text-ivory-50', 'shadow-sm');
+          pill.classList.remove('text-nordic-900', 'hover:bg-ivory-200');
+        } else {
+          pill.classList.remove('bg-nordic-900', 'text-ivory-50', 'shadow-sm');
+          pill.classList.add('text-nordic-900', 'hover:bg-ivory-200');
+        }
+      });
+
+      dotBtns.forEach((dot, index) => {
+        if (index === currentSlide) {
+          dot.classList.add('w-6', 'bg-nordic-900');
+          dot.classList.remove('w-2', 'bg-nordic-900/25');
+        } else {
+          dot.classList.remove('w-6', 'bg-nordic-900');
+          dot.classList.add('w-2', 'bg-nordic-900/25');
+        }
+      });
+
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      const formattedCurrent = String(currentSlide + 1).padStart(2, '0');
+      const formattedTotal = String(totalSlides).padStart(2, '0');
+      slideCounter.textContent = `${formattedCurrent} / ${formattedTotal}`;
+      slideShortTitle.textContent = slideMetadata[currentSlide].title;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      notesSlideLabel.textContent = `— Diapositive ${formattedCurrent} (${slideMetadata[currentSlide].title})`;
+      notesText.textContent = slideMetadata[currentSlide].note;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      updateUI();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE SELECTORS (SLIDES 04, 05, 06)
+    // =========================================================================
+    function selectPlace(index) {
+      const data = placesData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-place-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('placeDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('placeImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('placeBadge').textContent = data.badge;
+        document.getElementById('placeSubtitle').textContent = data.subtitle;
+        document.getElementById('placeTitle').textContent = data.title;
+        document.getElementById('placeDescription').textContent = data.description;
+        document.getElementById('placeLocation').textContent = data.location;
+        document.getElementById('placeTip').textContent = data.tip;
+
+        const listEl = document.getElementById('placeHighlights');
+        listEl.innerHTML = data.highlights
+          .map(
+            (item) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-brass-500/20 text-brass-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span>${item}</span>
+            </li>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectCulture(index) {
+      const data = cultureData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-culture-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('cultureDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('cultureImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('cultureTag').textContent = data.tag;
+        document.getElementById('cultureTitle').textContent = data.title;
+        document.getElementById('cultureDescription').textContent = data.description;
+        document.getElementById('cultureFooterLeft').textContent = data.footerLeft;
+        document.getElementById('cultureFooterRight').textContent = data.footerRight;
+
+        const cardsEl = document.getElementById('cultureCards');
+        cardsEl.innerHTML = data.cards
+          .map(
+            (c) => `
+            <div class="bg-ivory-50/10 border border-ivory-100/15 rounded-2xl p-4">
+              <p class="font-serif font-bold text-lg text-brass-400">${c.title}</p>
+              <p class="text-xs text-ivory-200/80 mt-1 leading-relaxed">${c.text}</p>
+            </div>`
+          )
+          .join('');
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function selectSeason(index) {
+      const data = seasonsData[index];
+      if (!data) return;
+
+      document.querySelectorAll('[data-season-tab]').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const container = document.getElementById('seasonDisplay');
+      container.style.opacity = '0.45';
+
+      setTimeout(() => {
+        const img = document.getElementById('seasonImage');
+        img.style.display = 'block';
+        img.src = data.image;
+        img.alt = data.title;
+
+        document.getElementById('seasonEyebrow').textContent = data.eyebrow;
+        document.getElementById('seasonTitle').textContent = data.title;
+        document.getElementById('seasonDescription').textContent = data.description;
+        document.getElementById('seasonTemp').textContent = data.temp;
+        document.getElementById('seasonMoodBadge').textContent = data.moodBadge;
+        document.getElementById('seasonActivity').textContent = data.activity;
+        document.getElementById('seasonPalette').textContent = data.palette;
+        document.getElementById('seasonIdealFor').textContent = data.idealFor;
+
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    // =========================================================================
+    // 4. PRESENTER NOTES DRAWER & FULLSCREEN CONTROLS
+    // =========================================================================
+    function toggleNotes() {
+      notesDrawer.classList.toggle('open');
+      const btn = document.getElementById('notesToggleBtn');
+      const isOpen = notesDrawer.classList.contains('open');
+      btn.classList.toggle('ring-2', isOpen);
+      btn.classList.toggle('ring-brass-500', isOpen);
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        // Graceful fallback if restricted by iframe sandbox
+      }
+    }
+
+    // =========================================================================
+    // 5. KEYBOARD & TOUCH SWIPE NAVIGATION
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape' && notesDrawer.classList.contains('open')) {
+        notesDrawer.classList.remove('open');
+      }
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const viewport = document.getElementById('deckViewport');
+
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchend',
+      (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const touchEndY = e.changedTouches[0].screenY;
+        const diffX = touchStartX - touchEndX;
+        const diffY = touchStartY - touchEndY;
+
+        if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+          if (diffX > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    // Initialize initial UI state
+    updateUI();
+  </script>
+</body>
+</html>
